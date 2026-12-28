@@ -1,0 +1,90 @@
+# CLAUDE.md
+
+Context for Claude Code. This repository holds design documentation only. There is no firmware or PC software in it yet.
+
+## The machine
+
+A gantry CNC, called "Automated Ladder Machine" on the drawing, that drills aluminium and then rivets the holes. It works at fixed, known points, not on free-form G-code paths.
+
+- **X** moves the gantry. **Y_A** (left) and **Y_B** (right) are independent axes on that gantry, with 1 m of travel each on a 1.5 m gantry, so their zones overlap and the plates can collide.
+- Each Y axis carries a plate with two **Z** units. That makes 7 stepper motors: X, Y_A, Y_B, Z_A_1, Z_A_2, Z_B_1, Z_B_2.
+- **Motor 1 is the rivet gun and motor 2 is the spindle. Sensors and limits 1 and 2 are on the spindle, and 3 and 4 on the rivet gun.** The numbers do not line up, which makes this the easiest mistake to make in this project.
+- Spindles are 2.2 kW, water cooled, each with its own VFD and pump.
+
+## Who does what
+
+| Board | Role | Toolchain |
+| --- | --- | --- |
+| Master_Ctrl (PC) | ROS 2, job sequence, UI, database. One Python script per board owns its serial port and sets up its ROS node | ROS 2, Python |
+| Ctrl_A (STM32F407VET6) | 7 motors, 15 proximity sensors, 15 limit switches | STM32CubeIDE, ST-LINK |
+| Ctrl_B (NUCLEO-L073RZ) | Rivet guns, spindle VFDs over RS485, lights, buzzer, 2 secondary pendants | STM32CubeIDE |
+| Pendent (ESP32 WROOM) | Main hand control, USB serial to the PC | Not decided |
+
+## Decisions by avi, the project owner
+
+Treat these as settled. Do not reopen them unless avi asks.
+
+| Decision | Why |
+| --- | --- |
+| Event-based control: the PC sends an event, the board runs it, reports back, then the PC sends the next | Drilling and riveting take variable time, so steps follow events, not a fixed timeline |
+| X moves first, then Y_A and Y_B together. Z runs as separate drill and rivet events | X and Y only position the heads |
+| ROS 2 runs only on the PC. The boards use plain USB serial, not micro-ROS | Keeps the firmware simple |
+| STM32F407VET6 for motion | Faster, with more pins and timers than the Nucleo, and cheaper |
+| Keep the Nucleo L073RZ, used as Ctrl_B | It was already bought, and its pins are enough for this job |
+| **No wire between Ctrl_A and Ctrl_B** | All data goes through Master_Ctrl |
+| **No safety relay status input and no hold input on Ctrl_A** | Ctrl_A has only driver and sensor signals, plus serial and debug |
+| Limit switches are end limits tied to the emergency stop. Homing and positions use the proximity sensors | A limit hit must stop the whole system |
+| Limit switches also connect to Ctrl_A | The log must show which limit was hit |
+| Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
+| Emergency stop cuts power on the AC side | Shown on drawing v1.2 |
+| All sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
+| Rivet VFD run signals and solenoids go through a relay module | – |
+| Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
+
+## Recommendations, not decisions
+
+avi has not confirmed these. Keep them labelled as recommendations or proposals wherever they appear.
+
+- A two-channel safety relay with contactors K1 and K2, instead of a plain relay module.
+- Three NC contacts on every limit switch and pendant e-stop: two for the relay, one for status.
+- A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
+- 24 V power-off brakes on the Z axes.
+- 74ACT245 buffers for the driver signals, and opto-isolators for all 24 V inputs.
+- ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
+- The Z sensor self-checks and the cable sizes.
+
+## Safety rules
+
+These hold for any firmware, software or wiring work here. Details are in [docs/safety.md](docs/safety.md).
+
+1. The emergency stop is hardwired. Never make it depend on a board, the PC, ROS or serial.
+2. X and Y move only when all four Z units are at their upper sensors.
+3. Stops are local: Ctrl_A stops the motor when a sensor or limit triggers, then tells the PC. It never waits for the PC.
+4. Ctrl_A cannot see a power cut. After an emergency stop the PC must tell it to stop pulses and require homing. Nothing restarts by itself.
+5. If serial messages stop, Ctrl_A stops its motors and Ctrl_B switches its outputs off.
+6. Never release a Z driver (ENA) while its plate is raised, because the plate can fall.
+7. Never connect 24 V or a coil directly to an STM32 pin, and never join the safety circuit to the STM32 circuit.
+8. Never insert a microSD card in the Ctrl_A board. Its pins are used by limit switches.
+9. Hold goes through the PC, so it is not a safety function.
+
+## Where things are
+
+| File | Content |
+| --- | --- |
+| [README.md](README.md) | Overview |
+| [docs/architecture.md](docs/architecture.md) | System design, ROS interfaces, functions, Z homing |
+| [docs/ctrl-a-pins.md](docs/ctrl-a-pins.md) | Ctrl_A pin map and CubeIDE settings |
+| [docs/ctrl-b-pins.md](docs/ctrl-b-pins.md) | Ctrl_B pin map and CubeIDE settings |
+| [docs/wiring.md](docs/wiring.md) | Wire tags and destinations |
+| [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
+| [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
+| [docs/files/](docs/files/) | avi's drawing v1.2 and parts list, and the wiring workbook |
+
+## Working on these docs
+
+- Check [docs/open-questions.md](docs/open-questions.md) before relying on a detail. If the answer is not there, ask avi. Do not guess part models, pins or contact types.
+- When a question is answered, update every page it affects, remove it from the open questions, and add it to the decisions above if it is one.
+- A pin change touches the pin map, `docs/wiring.md` and the workbook. Keep all three the same.
+- Use the names from the drawing and parts list exactly, such as `L_ZA1`, `Sensor_L_ZA1`, `LS_ZA1_OUT` and "Pendent".
+- Draw diagrams in Mermaid, so GitHub shows them.
+- The pins were checked against ST's pin data, not yet in a CubeIDE project.
