@@ -78,6 +78,7 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/wiring.md](docs/wiring.md) | Wire tags and destinations |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
+| [docs/sheets/](docs/sheets/README.md) | CSV copies of avi's Google Sheet, and how to sync them |
 | [docs/files/](docs/files/) | avi's drawing v1.2 and parts list, and the wiring workbook |
 
 ## Working on these docs
@@ -85,6 +86,8 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 - Check [docs/open-questions.md](docs/open-questions.md) before relying on a detail. If the answer is not there, ask avi. Do not guess part models, pins or contact types.
 - When a question is answered, update every page it affects, remove it from the open questions, and add it to the decisions above if it is one.
 - A pin change touches the pin map, `docs/wiring.md` and the workbook. Keep all three the same.
+- `docs/sheets/` mirrors avi's Google Sheet. When a value in it changes, change the same cells in the real sheet too, following [docs/sheets/README.md](docs/sheets/README.md). Compare with the live sheet first and never overwrite avi's edits.
+- This repository is public. Never commit the Google Sheet link.
 - Use the names from the drawing and parts list exactly, such as `L_ZA1`, `Sensor_L_ZA1`, `LS_ZA1_OUT` and "Pendent".
 - Draw diagrams in Mermaid, so GitHub shows them.
 - The pins were checked against ST's pin data, not yet in a CubeIDE project.

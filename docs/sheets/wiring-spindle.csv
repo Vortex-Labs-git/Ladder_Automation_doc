@@ -1,0 +1,23 @@
+,,,,,,,,
+,Pinouts & Wiring Spindle,,,,,,,
+,Connection ID,Component Tag,Pin / Terminal,Pin / Wire Tag,Connected To,Destination Pin,Notes,Axis / Zone
+,,Spindle_A,U,SPD_A_U,S_VFD_A,U,Spindle A 3-phase power,Plate A
+,,,V,SPD_A_V,,V,,
+,,,W,SPD_A_W,,W,,
+,,,PE (Ground),SPD_A_PE,,PE,,
+,,Spindle_B,U,SPD_B_U,S_VFD_B,U,Spindle B 3-phase power,Plate B
+,,,V,SPD_B_V,,V,,
+,,,W,SPD_B_W,,W,,
+,,,PE (Ground),SPD_B_PE,,PE,,
+,,W_Pump_A,L,PMP_A_L,S_VFD_A,FA,Water pump A power,
+,,,N,PMP_A_N,,T,Water pump A neutral,
+,,W_Pump_B,L,PMP_B_L,S_VFD_B,FA,Water pump B power,
+,,,N,PMP_B_N,,N,Water pump B neutral,
+,,S_VFD_A,RS - ,VFD_A_RS(-),Ctrl_B,,VFD A RS485 negative,
+,,,RS +,VFD_A_RS(+),,,VFD A RS485 positive,
+,,,R / FB,VFD_A_R,,L,VFD A 220V AC supply,
+,,,T,VFD_A_T,,N,VFD A 220V AC supply,
+,,S_VFD_B,RS - ,VFD_B_RS(-),Ctrl_B,,VFD B RS485 negative,
+,,,RS +,VFD_B_RS(+),,,VFD B RS485 positive,
+,,,R / FB,VFD_B_R,,L,VFD B 220V AC supply,
+,,,T,VFD_B_T,,N,VFD B 220V AC supply,
