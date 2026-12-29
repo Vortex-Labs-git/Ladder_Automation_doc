@@ -40,7 +40,7 @@ The STM32F407 has 16 interrupt lines for pins, numbered 0 to 15. The line number
 | P_ZB3 | PE14 | 14 | EXTI15_10 |
 | P_ZB4 | PE15 | 15 | EXTI15_10 |
 
-Sensor and limit switch names follow the Automated Ladder Machine design v1.2 drawing and the parts list.
+Sensor and limit switch names follow the Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md).
 
 **Z motor and sensor numbers do not match: motor 1 is the rivet gun and motor 2 is the spindle, but sensors 1 and 2 are on the spindle.** Use this table when writing the stop logic:
 
@@ -121,7 +121,8 @@ A broken wire is safe on both sensors. The NO upper sensor then reads “not up�
 - **Test at start:** if the upper sensor is already triggered, move down a few millimetres and check that it releases. Then move up until it triggers, and set that point as Z zero. If it never releases, report a sensor fault and keep X and Y locked.
 - **Test on every cycle:** the upper sensor must release when the plate goes down. If it does not, stop and report a fault.
 - **Two conditions for X and Y:** the upper sensor is triggered, and the step count says the plate is at or above Z zero.
-- **Travel limit:** if the upper sensor does not trigger within the full Z travel, stop and report a fault. Home slowly, because a broken wire would otherwise drive the plate into the top limit switch.
+
+**Decided by avi:** no separate travel limit for homing. If the upper sensor never triggers, the plate reaches the top limit switch, which causes an emergency stop. Home slowly for this reason.
 
 The upper sensor must stay triggered all the way from its position to the top, so the metal target has to be long enough.
 
@@ -131,7 +132,7 @@ Five pins stay free. PC0 can use the last interrupt line, and a timer reads sens
 
 | Free pins | Note |
 | --- | --- |
-| PA3, PB1 | 5 V tolerant, use these first |
+| PA3, PB1 | 5 V tolerant, use these first. PB1 is proposed for the /OE pins of the driver buffers |
 | PC0 | 5 V tolerant. Recommended for a status wire from the emergency stop relay, if that is ever added. The current decision is no such wire |
 | PA4, PA5 | 3.3 V only, never connect 5 V |
 
@@ -156,7 +157,7 @@ The map does use pins that go to the LCD connector on some boards, so do not plu
 
 ## Wiring rules
 
-**Drivers: use 74ACT245 buffers, not 74HCT245.** The YKD2608MH manual asks for 4 to 5 V on its inputs and lists 220 Ω inside each one. That works out to about 16 mA per signal at 5 V. The 74ACT245 is rated for 24 mA per output, while the 74HCT245 is specified at only 6 mA.
+**Drivers: use 74ACT245 buffers, not 74HCT245.** avi chose the buffers for now. The YKD2608MH manual asks for 4 to 5 V on its inputs and lists 220 Ω inside each one. That works out to about 16 mA per signal at 5 V. The 74ACT245 is rated for 24 mA per output, while the 74HCT245 is specified at only 6 mA.
 
 ```
 STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−
@@ -166,7 +167,16 @@ STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−
 - Three 74ACT245 chips cover the 21 signals.
 - Fit a 10 kΩ pull-up to 3.3 V on every buffer input. The STM32 pins float during reset, and this keeps all driver inputs off.
 - PUL is active low: the pin rests high and pulses low.
+- **Never connect PUL−, DIR− or ENA− directly to an STM32 pin.** At low, the pin would sink about 16 mA per signal, up to 21 signals at once. At high, 3.3 V against the 5 V on the + side may not switch the driver input fully off.
 - **ENA low releases the motor**, according to the YKD2608MH and DM860 manuals. Never pull a Z ENA low while that Z axis is up, because the head can drop.
+
+**Start-up (proposed).** The STM32 pins float during power-up and reset, so three things keep the drivers quiet:
+
+1. The 10 kΩ pull-ups hold every buffer input high, so no step pulse is sent.
+2. Join the /OE pins of the three buffers, fit a 10 kΩ pull-up to 5 V, and drive them from a free 5 V tolerant pin, such as PB1, set as open-drain. The buffers stay off until the firmware has set all driver pins high and pulls /OE low. This also covers the 5 V supply rising before the 3.3 V supply, and a reset or a firmware upload.
+3. Start Ctrl_A first. PSU_1 to PSU_4 get power only after the emergency stop circuit is reset.
+
+With the driver inputs off, the motor gets no pulses, but a powered driver still holds its position. This is what the Z axes need. It does not release the motor.
 
 | Driver | Motors | PUL and DIR input | Shortest pulse | ENA low |
 | --- | --- | --- | --- | --- |

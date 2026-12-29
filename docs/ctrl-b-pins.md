@@ -1,6 +1,6 @@
 # Ctrl_B pin map (NUCLEO-L073RZ)
 
-Everything the v1.2 drawing and the parts list put on Ctrl_B fits on the NUCLEO-L073RZ. They need 29 of the 43 usable pins, one proposed signal makes 30, and 13 stay free. Ctrl_B connects only to the master PC, with no wire to Ctrl_A.
+Everything the parts list puts on Ctrl_B fits on the NUCLEO-L073RZ, with 4 solenoids per rivet gun. It needs 29 of the 43 usable pins, one proposed signal makes 30, and 13 stay free. Ctrl_B connects only to the master PC, with no wire to Ctrl_A.
 
 ## Rivet guns (14 pins)
 
@@ -20,7 +20,7 @@ The Connector column gives the position on the board’s two long outer pin rows
 - **VFD run:** the relay gives a run/stop command only. Speed is set on the VFD itself.
 - **Sensors:** RVT_1 and RVT_2 are normally closed (NC). The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
 
-The drawing shows 4 solenoids per gun and the parts list shows 3. The map keeps 4 until that is settled. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption.
+Drawing v1.3 shows 5 solenoids per gun, with R_trigger added, and the parts sheet lists 4. The map still has pins for 4 per gun until that is settled. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption.
 
 ## Spindle VFDs over RS485 (3 pins)
 
@@ -156,7 +156,7 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - [ ] Spindle VFD model: that it supports RS485, plus its address, baud rate and parity settings.
 - [ ] Relay module: model, 3.3 V input, high or low trigger, and contact rating.
 - [ ] Rivet sensor type: NPN or PNP. They are normally closed.
-- [ ] Solenoids: voltage, current and number. The drawing shows 4 per rivet gun, the parts list 3.
+- [ ] Solenoids: voltage, current and number. Drawing v1.3 shows 5 per rivet gun, the parts sheet 4.
 - [ ] E-stop buttons: 3 contacts each, 2 NC for the safety relay and 1 for Ctrl_B.
 - [ ] CubeIDE: enter this map in a project once. The pins were checked against ST’s data files, not in CubeIDE itself.
 
@@ -167,4 +167,4 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - Connector positions and reserved pins: [ST Nucleo-64 user manual UM1724](https://www.st.com/resource/en/user_manual/DM00105823-.pdf)
 - RS485 chip: [MAX3485](https://www.analog.com/en/MAX3485)
 - The other board: [Ctrl_A pin map](ctrl-a-pins.md)
-- Signal names and wire tags: Automated Ladder Machine design v1.2 drawing and the CNC Machine Parts list
+- Signal names and wire tags: Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md)

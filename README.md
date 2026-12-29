@@ -2,7 +2,7 @@
 
 Design documentation for the Automated Ladder Machine, a gantry CNC that drills and rivets aluminium. Two heads work side by side, each with a spindle and a rivet gun.
 
-**Status:** design v1.2. Pins are assigned, but wiring has not started and there is no firmware yet. Several parts are still to be chosen, see [open questions](docs/open-questions.md).
+**Status:** design v1.3. Pins are assigned, but wiring has not started and there is no firmware yet. Several parts are still to be chosen, see [open questions](docs/open-questions.md).
 
 ## How it works
 
@@ -39,13 +39,15 @@ Ctrl_A and Ctrl_B are not connected to each other. All data goes through Master_
 | [Architecture](docs/architecture.md) | System design, links, ROS interfaces, functions and Z homing |
 | [Ctrl_A pins](docs/ctrl-a-pins.md) | STM32F407VET6 pin map, wiring rules and CubeIDE settings |
 | [Ctrl_B pins](docs/ctrl-b-pins.md) | NUCLEO-L073RZ pin map, wiring rules and CubeIDE settings |
-| [Wiring](docs/wiring.md) | Every wire tag and where it goes |
+| [Parts list](docs/parts.md) | Every part, its tag and what is still to choose |
+| [Wiring](docs/wiring.md) | Every wire tag, pin and pin type, by axis |
 | [Sheet copies](docs/sheets/README.md) | CSV copies of the parts and wiring Google Sheet |
+| [Power](docs/power.md) | Proposed distribution board, breakers and power supplies |
 | [Safety](docs/safety.md) | Emergency stop, limit switches, Z axes and rules before power-on |
 | [Open questions](docs/open-questions.md) | What still needs an answer |
 | [CLAUDE.md](CLAUDE.md) | Context and decisions, read automatically by Claude Code |
 
-**Source files:** [design drawing v1.2](docs/files/CNC_High_level_design_v1.2.pdf), [parts list](docs/files/CNC_Machine_Parts.pdf) and [wiring workbook](docs/files/CNC_wiring_list_with_pins.xlsx).
+**Source files:** [design drawing v1.3](CNC_High_level_design_v1.3.png) and avi's parts and wiring Google Sheet, copied in [docs/sheets](docs/sheets/README.md).
 
 > [!WARNING]
 > This machine uses mains voltage and has moving heads that can fall. Read [Safety](docs/safety.md) before wiring or powering anything.

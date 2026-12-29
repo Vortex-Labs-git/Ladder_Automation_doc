@@ -1,6 +1,6 @@
 # CNC Machine – High-Level Architecture
 
-Master_Ctrl (PC) decides what happens and when. Ctrl_A (STM32F407VET6) runs all motion and Ctrl_B (NUCLEO-L073RZ) runs the tools; each executes events locally and reports back over USB serial. There is no wire between Ctrl_A and Ctrl_B, so all data between them passes through Master_Ctrl. ROS 2 runs only on Master_Ctrl, where one Python bridge script per controller handles its serial port and sets up its ROS node. This doc follows the Automated Ladder Machine design v1.2 drawing and the current parts list; pin-level detail stays in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
+Master_Ctrl (PC) decides what happens and when. Ctrl_A (STM32F407VET6) runs all motion and Ctrl_B (NUCLEO-L073RZ) runs the tools; each executes events locally and reports back over USB serial. There is no wire between Ctrl_A and Ctrl_B, so all data between them passes through Master_Ctrl. ROS 2 runs only on Master_Ctrl, where one Python bridge script per controller handles its serial port and sets up its ROS node. This doc follows the Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md); pin-level detail stays in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
 
 The ROS interfaces, function names, serial protocol and database below are the proposed design. No firmware or PC software exists yet. Decisions already made are listed in [CLAUDE.md](../CLAUDE.md), and unanswered points in [open-questions.md](open-questions.md).
 
@@ -18,7 +18,7 @@ The ROS interfaces, function names, serial protocol and database below are the p
 
 **X length:** the design was first described with about 2.5 m of X travel. A later description gives a 4 m axis: a 3 m bed with 0.5 m of free space at each end, so the gantry can leave the bed. The final travel is an [open question](open-questions.md).
 
-The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own HY VFD (S_VFD_A, S_VFD_B) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor is out of scope for now.
+The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own VFD (S_VFD_A HS320, S_VFD_B HS321) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor will be added at the end, see [power.md](power.md).
 
 **Design principles**
 
@@ -59,7 +59,7 @@ flowchart TB
     PEND <-->|USB serial| PC
     PC <-->|USB serial| A
     PC <-->|USB serial| B
-    A -->|ENA, DIR, PUL| DRV
+    A -->|ENA, DIR, PUL through 74ACT245 buffers| DRV
     PROX -->|24 V, opto-isolated| A
     LIM -->|status contact| A
     B <-->|relay module, opto-isolated inputs| RIV
@@ -84,7 +84,7 @@ Ctrl_A and Ctrl_B never talk directly. The Emergency Stop relay module sits outs
 | Master_Ctrl ↔ monitor, mouse, keyboard | HDMI and USB | Operator UI |
 | Ctrl_A → 7 stepper drivers | ENA, DIR, PUL at 5 V through 74ACT245 buffers | Motion commands; one hardware timer per PUL |
 | Motor_X → M_Driver_X | Encoder | Closed loop inside the driver only |
-| 15 proximity sensors → Ctrl_A | 24 V through opto-isolators | X and Y home/end, Z upper and lower sensors; all NC except the four Z upper sensors, which are NO |
+| 15 proximity sensors → Ctrl_A | 24 V through opto-isolators | X and Y home/end, Z upper (home) and lower (max travel) sensors; all NC except the four Z upper sensors, which are NO |
 | 15 limit switches → Ctrl_A | 24 V NC contact through opto-isolators | Which switch was hit (separate NC contacts go to the safety relay) |
 | Ctrl_B ↔ S_VFD_A, S_VFD_B | RS-485 Modbus, one shared bus, addresses 1 and 2 | Spindle run/stop, speed, read-back and fault codes |
 | S_VFD_A/B → Spindle_A/B, W_Pump_A/B | Power | Spindle 3-phase power; pump power |
@@ -184,8 +184,8 @@ Each event from the master maps to one firmware function that runs to completion
 flowchart TD
     S([Start]) --> R{"Upper sensor<br/>triggered?"}
     R -->|No| U["Move plate up slowly"]
-    U --> C{"Triggered within<br/>full Z travel?"}
-    C -->|No| F["Stop, report fault"]
+    U --> C{"Triggers before the<br/>top limit switch?"}
+    C -->|No| F["Limit switch causes<br/>an emergency stop"]
     C -->|Yes| K["Plate is out of the critical zone"]
     R -->|Yes| K
     K --> A4{"All four Z units up?"}
@@ -201,7 +201,7 @@ The Z checks that are still proposals, such as testing that the upper sensor rel
 | --- | --- | --- |
 | home_all() | /ctrl_a/home, axis=ALL | All four Z units up to their upper sensors, then Y_A and Y_B to P_YA1 and P_YB1, then X to P_X1. This order avoids crashes |
 | home_axis(axis) | /ctrl_a/home, one axis | Fast seek to the home sensor, back off, slow re-approach, set zero. Fault if a limit switch trips first |
-| home_z(unit) | home_all(), /ctrl_a/home | Moves up slowly until the upper sensor triggers; fault if it never triggers within full Z travel |
+| home_z(unit) | home_all(), /ctrl_a/home | Moves up slowly until the upper sensor triggers; if it never triggers, the top limit switch causes an emergency stop |
 | move_xy(x, y_a, y_b, feed) | /ctrl_a/move_xy | Check homed, soft limits, Y gap and Z interlock; plan one profile so X, Y_A and Y_B arrive together; run; report position |
 | move_z(unit, target) | /ctrl_a/move_z | Check X and Y stopped; move down to target (stop at the lower sensor) or up until the upper sensor triggers |
 | jog(axis, dir, speed or step) | /ctrl_a/jog_cmd | Same checks as a move; stops if no jog message arrives for about 200 ms |

@@ -28,7 +28,7 @@ Nothing syncs by itself. Claude does it, through the Google Sheets connector, wh
 **Pulling changes made in the sheet**
 
 1. Read every tab and compare it with its CSV.
-2. Update the CSV files, tell avi what changed, and update the docs pages it affects.
+2. Update the CSV files, tell avi what changed, and update the docs pages it affects. Parts & Specs feeds [parts.md](../parts.md), and the wiring tabs feed [wiring.md](../wiring.md).
 
 **Notes for writing**
 

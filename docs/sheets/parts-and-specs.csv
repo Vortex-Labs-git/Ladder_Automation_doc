@@ -1,76 +1,165 @@
-,,,,,,,,,,
-,,,,,,,,,,
-,No,Part,Category,Product name,Tag Name,Link Component Tag,Item Code,Voltage / Specs,Axis / Zone,Notes
-,,Master controller PC,Desktop PC,,Master_Ctrl,,,,,
-,,axis control MCU,MCU,STM32F407VET6 STM32 ARM Cortex-M4 Development Board,Ctrl_A,,,,,
-,,"Spindle, rivert contol MCU",MCU,STM32 nucleo-64 L073RZ,Ctrl_B,,,,,
-,,,,,,,,,,
+,,,,,,,,,
+,,,,,,,,,
+,No,Part,Category,Product name,Tag Name,Link Component Tag,Voltage / Specs,Axis / Zone,Notes
+,,Master controller PC,Desktop PC,,Master_Ctrl,,,,
+,,axis control MCU,MCU,STM32F407VET6 STM32 ARM Cortex-M4 Development Board,Ctrl_A,Master_Ctrl,,,
+,,"Spindle, rivert contol MCU",MCU,STM32 nucleo-64 L073RZ,Ctrl_B,Master_Ctrl,,,
+,,22 inch HDMI monitor,monitor,,monitor,Master_Ctrl,,,
+,,PC Keyboard,keyboard,,M_Ctrl_keyboard,Master_Ctrl,,,
+,,PC Mouse,mouse,,M_Ctrl_mouse,Master_Ctrl,,,
+,,,,,,,,,
+,,,,,,,,,
 ,,X -Axis Stepper Motor,Stepper Motor,"NEMA 34 12.5Nm 6A 86EBP181ALC-
-TK0 (Shaft 14mm Key) Closed Loop",Motor_X,M_Driver_X,EL_STM_N34_0115_01,48V DC / 6.0A,X-Axis,
+TK0 (Shaft 14mm Key) Closed Loop",Motor_X,M_Driver_X,48V DC / 6.0A,X-Axis,
 ,,Y_A plate Stepper Motor,Stepper Motor,"23HS10028-8.0 NEMA 23 Stepper
 with wire 2.6-3Nm (D Shaft
-8x22mm)",Motor_Y_A,M_Driver_Y_A,EL_STM_N34_0030_01,,Y_A-Axis,
+8x22mm)",Motor_Y_A,M_Driver_Y_A,,Y_A-Axis,
 ,,Y_B plate Stepper Motor,Stepper Motor,"23HS10028-8.0 NEMA 23 Stepper
 with wire 2.6-3Nm (D Shaft
-8x22mm)",Motor_Y_B,M_Driver_Y_B,EL_STM_N34_0030_02,,Y_B-Axis,
+8x22mm)",Motor_Y_B,M_Driver_Y_B,,Y_B-Axis,
 ,,Z_A Rivert Gun plate stepper Motor,Stepper Motor,"CW ChuangWei NEMA 34 3Nm
 (Shaft 14mm Key)
 86BHH76-400B-35J 450A Stepper
-Motor",Motor_Z_A_1,M_Driver_Z_A_1,ME_PLT_MS_0050_01,,Z_A-Axis,
+Motor",Motor_Z_A_1,M_Driver_Z_A_1,,Z_A-Axis,
 ,,Z_A spindle plate stepper Motor,Stepper Motor,"CW ChuangWei NEMA 34 3Nm
 (Shaft 14mm Key)
 86BHH76-400B-35J 450A Stepper
-Motor",Motor_Z_A_2,M_Driver_Z_A_2,ME_PLT_MS_0050_02,,Z_A-Axis,
-,,Z_B Rivert Gun plate stepper Motor,Stepper Motor,,Motor_Z_B_1,M_Driver_Z_B_1,ME_PLT_MS_0050_03,,Z_B-Axis,
-,,Z_B spindle plate stepper Motor,Stepper Motor,,Motor_Z_B_2,M_Driver_Z_B_2,ME_PLT_MS_0050_04,,Z_B-Axis,
-,,,,,,,,,,
+Motor",Motor_Z_A_2,M_Driver_Z_A_2,,Z_A-Axis,
+,,Z_B Rivert Gun plate stepper Motor,Stepper Motor,,Motor_Z_B_1,M_Driver_Z_B_1,,Z_B-Axis,
+,,Z_B spindle plate stepper Motor,Stepper Motor,,Motor_Z_B_2,M_Driver_Z_B_2,,Z_B-Axis,
+,,,,,,,,,
 ,,X motor power unit,power supply,"GUAN YANG GY 70V 12A GY800W
-Power Supply for CNC",PSU_1,M_Driver_X,, ,,
+Power Supply for CNC",PSU_1,M_Driver_X, 70V 12A,,
 ,,Y motor power unit,power supply,"GUAN YANG GY 48V 16A GY800W
-Power Supply for CNC",PSU_2,M_Driver_Y,,,,
-,,Z_A motors power unit,power supply,,PSU_3,M_Driver_Z_A,,,,
-,,Z_B motors power unit,power supply,,PSU_4,M_Driver_Z_B,,,,
-,,,,,,,,,,
-,,X axis motor driver,Stepper driver,ZDM-2HA865,M_Driver_X,Ctrl_A,,,,
+Power Supply for CNC",PSU_2,M_Driver_Y,48V 16A,,
+,,Z_A motors power unit,power supply,,PSU_3,M_Driver_Z_A,70V 12A,,
+,,Z_B motors power unit,power supply,,PSU_4,M_Driver_Z_B,70V 12A,,
+,,"Sensors, limit status contacts, safty relay. 2nd pendeny",power supply,,PSU_5,,24V 10A,,
+,,"indicators, buzzer, main pendent",power supply,,PSU_6,,24V 10A,,
+,,MCU side 5v operations,power supply,,PSU 7,,12V 10 A,,
+,,,,,,,,,
+,,,,,,,,,
+,,X axis motor driver,Stepper driver,ZDM-2HA865,M_Driver_X,Ctrl_A,,,
 ,,Y_A plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
 Motor Driver 18-80VAC 24-110VDC
-7.2A",M_Driver_Y_A,Ctrl_A,,,,
+7.2A",M_Driver_Y_A,Ctrl_A,,,
 ,,Y_B plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
 Motor Driver 18-80VAC 24-110VDC
-7.2A",M_Driver_Y_B,Ctrl_A,,,,
-,,Z_A Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_A_1,Ctrl_A,,,,
-,,Z_A Spindle plate motor driver,Stepper driver,,M_Driver_Z_A_2,Ctrl_A,,,,
-,,Z_B Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_B_1,Ctrl_A,,,,
-,,Z_B Spindle plate motor driver,Stepper driver,,M_Driver_Z_B_2,Ctrl_A,,,,
-,,,,,,,,,,
-,,X axis start limit switch,Limit Switch (NC),,Sensor_L_X1,Ctrl_A,,,,X aixs min limit
-,,X axis end limit switch,Limit Switch (NC),,Sensor_L_X2,Ctrl_A,,,,X aixs max limit
-,,Y axis impact limit switch,Limit Switch (NC),,Sensor_L_Y1,Ctrl_A,,,,Y axis 2 plate impact trigger limit switch
-,,Y_A axis start limit switch ,Limit Switch (NC),,Sensor_L_YA1,Ctrl_A,,,,Y_A axis min limit
-,,Y_A axis end limit switch ,Limit Switch (NC),,Sensor_L_YA2,Ctrl_A,,,,Y_A axis max limit
-,,Y_B axis start limit switch ,Limit Switch (NC),,Sensor_L_YB1,Ctrl_A,,,,Y_B axis min limit
-,,Y_B axis end limit switch ,Limit Switch (NC),,Sensor_L_YB2,Ctrl_A,,,,Y_B axis max limit
-,,Z_A plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZA1,Ctrl_A,,,,Z_A spindle plate min limit
-,,Z_A plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA2,Ctrl_A,,,,Z_A spindle plate max limit
-,,Z_A plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZA3,Ctrl_A,,,,Z_A rivert plate min limit
-,,Z_A plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA4,Ctrl_A,,,,Z_A rivert plate  max limit
-,,Z_B plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZB1,Ctrl_A,,,,Z_B spindle plate min limit
-,,Z_B plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB2,Ctrl_A,,,,Z_B spindle plate max limit
-,,Z_B plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZB3,Ctrl_A,,,,Z_B rivert plate min limit
-,,Z_B plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB4,Ctrl_A,,,,Z_B rivert plate  max limit
-,,,,,,,,,,
-,,X axis home proximity sensor,Proximity Sensor (NC),,Sensor_P_X1,Ctrl_A,,,,X axis gantry at bed start position
-,,X axis start proximity sensor,Proximity Sensor (NC),,Sensor_P_X2,Ctrl_A,,,,"X axis gantry at end of bed from start dir, "
-,,X axis end proximity sensor,Proximity Sensor (NC),,Sensor_P_X3,Ctrl_A,,,,"X axis gantry at end of bed from end dir, "
-,,Y_A axis home proximity sen,Proximity Sensor (NC),,Sensor_P_YA1,Ctrl_A,,,,Y axis left screw travel start position
-,,Y_A axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YA2,Ctrl_A,,,,Y axis left screw travel end position
-,,Y_B axis home proximity sen,Proximity Sensor (NC),,Sensor_P_YB1,Ctrl_A,,,,Y axis right screw travel start position
-,,Y_B axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YB2,Ctrl_A,,,,Y axis right screw travel end position
-,,Z_A spindle plate bottom range sensor,Proximity Sensor (NO),,Sensor_P_ZA1,Ctrl_A,,,,Z_A spindle plate at bottom range detect sen
-,,Z_A spindle plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZA2,Ctrl_A,,,,Z_A spindle plae bottom end trigger
-,,Z_A rivert plate bottom range sensor,Proximity Sensor (NO),,Sensor_P_ZA3,Ctrl_A,,,,Z_A rivert plate at bottom range detect sen
-,,Z_A rivert plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZA4,Ctrl_A,,,,Z_A rivert plate bottom end trigger
-,,Z_B spindle plate bottom range sensor,Proximity Sensor (NO),,Sensor_P_ZB1,Ctrl_A,,,,Z_B spindle plate at bottom range detect sen
-,,Z_B spindle plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZB2,Ctrl_A,,,,Z_B spindle plae bottom end trigger
-,,Z_B rivert plate bottom range sensor,Proximity Sensor (NO),,Sensor_P_ZB3,Ctrl_A,,,,Z_B rivert plate at bottom range detect sen
-,,Z_B rivert plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZB4,Ctrl_A,,,,Z_B rivert plate bottom end trigger
+7.2A",M_Driver_Y_B,Ctrl_A,,,
+,,Z_A Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_A_1,Ctrl_A,,,
+,,Z_A Spindle plate motor driver,Stepper driver,,M_Driver_Z_A_2,Ctrl_A,,,
+,,Z_B Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_B_1,Ctrl_A,,,
+,,Z_B Spindle plate motor driver,Stepper driver,,M_Driver_Z_B_2,Ctrl_A,,,
+,,,,,,,,,
+,,X axis start limit switch,Limit Switch (NC),,Sensor_L_X1,Ctrl_A,,,X aixs min limit
+,,X axis end limit switch,Limit Switch (NC),,Sensor_L_X2,Ctrl_A,,,X aixs max limit
+,,Y axis impact limit switch,Limit Switch (NC),,Sensor_L_Y1,Ctrl_A,,,Y axis 2 plate impact trigger limit switch
+,,Y_A axis start limit switch ,Limit Switch (NC),,Sensor_L_YA1,Ctrl_A,,,Y_A axis min limit
+,,Y_A axis end limit switch ,Limit Switch (NC),,Sensor_L_YA2,Ctrl_A,,,Y_A axis max limit
+,,Y_B axis start limit switch ,Limit Switch (NC),,Sensor_L_YB1,Ctrl_A,,,Y_B axis min limit
+,,Y_B axis end limit switch ,Limit Switch (NC),,Sensor_L_YB2,Ctrl_A,,,Y_B axis max limit
+,,Z_A plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZA1,Ctrl_A,,,Z_A spindle plate min limit
+,,Z_A plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA2,Ctrl_A,,,Z_A spindle plate max limit
+,,Z_A plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZA3,Ctrl_A,,,Z_A rivert plate min limit
+,,Z_A plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA4,Ctrl_A,,,Z_A rivert plate  max limit
+,,Z_B plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZB1,Ctrl_A,,,Z_B spindle plate min limit
+,,Z_B plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB2,Ctrl_A,,,Z_B spindle plate max limit
+,,Z_B plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZB3,Ctrl_A,,,Z_B rivert plate min limit
+,,Z_B plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB4,Ctrl_A,,,Z_B rivert plate  max limit
+,,,,,,,,,
+,,X axis home proximity sensor,Proximity Sensor (NC),,Sensor_P_X1,Ctrl_A,,,X axis gantry at bed start position
+,,X axis start proximity sensor,Proximity Sensor (NC),,Sensor_P_X2,Ctrl_A,,,"X axis gantry at end of bed from start dir, "
+,,X axis end proximity sensor,Proximity Sensor (NC),,Sensor_P_X3,Ctrl_A,,,"X axis gantry at end of bed from end dir, "
+,,Y_A axis home proximity sen,Proximity Sensor (NC),,Sensor_P_YA1,Ctrl_A,,,Y axis left screw travel start position
+,,Y_A axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YA2,Ctrl_A,,,Y axis left screw travel end position
+,,Y_B axis home proximity sen,Proximity Sensor (NC),,Sensor_P_YB1,Ctrl_A,,,Y axis right screw travel start position
+,,Y_B axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YB2,Ctrl_A,,,Y axis right screw travel end position
+,,Z_A spindle plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZA1,Ctrl_A,,,"Triggered = Z_A spindle plate is at home (top) . Not triggered = plate is down, X and Y must not move"
+,,Z_A spindle plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZA2,Ctrl_A,,,Triggered = Z_A spindle plate reached the max distance set by the user. Stop moving down
+,,Z_A rivert plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZA3,Ctrl_A,,,"Triggered = Z_A rivert plate is at home (top). Not triggered = plate is down, X and Y must not move"
+,,Z_A rivert plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZA4,Ctrl_A,,,Triggered = Z_A rivert plate reached the max distance set by the user. Stop moving down
+,,Z_B spindle plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZB1,Ctrl_A,,,"Triggered = Z_B spindle plate is at home (top). Not triggered = plate is down, X and Y must not move"
+,,Z_B spindle plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZB2,Ctrl_A,,,Triggered = Z_B spindle plate reached the max distance set by the user. Stop moving down
+,,Z_B rivert plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZB3,Ctrl_A,,,"Triggered = Z_B rivert plate is at home (top). Not triggered = plate is down, X and Y must not move"
+,,Z_B rivert plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZB4,Ctrl_A,,,Triggered = Z_B rivert plate reached the max distance set by the user. Stop moving down
+,,,,,,,,,
+,,,,,,,,,
+,,Z_A plate Spindle ,Spindle,2.2kW ER20 water cooled 4 bearing spindle,Spindle_A,S_VFD_A,,,
+,,Z_B plate spindle,Spindle,2.2kW ER20 water cooled 4 bearing spindle,Spindle_B,S_VFD_B,,,
+,,,,,,,,,
+,,Spindle A VFD,VFD,2.2 KW 220v HS320,S_VFD_A,Ctrl_B,,,
+,,Spindle A Water pump,Pump,220V 80W,W_Pump_A,S_VFD_A,,,
+,,Spindle B VFD,VFD,2.2 KW 220v HS321,S_VFD_B,Ctrl_B,,,
+,,Spindle B Water pump,Pump,220V 80W,W_Pump_B,S_VFD_B,,,
+,,,,,,,,,
+,,,,,,,,,
+,,Z_A plate Rivet Gun,Rivet Gun,,RVT_A,RVT_A_VFD,,Z_A-Axis,
+,,Z_B plate Rivet Gun,Rivet Gun,,RVT_B,RVT_B_VFD,,Z_B-Axis,
+,,,,,,,,,
+,,Rivet Gun A VFD,VFD,,RVT_A_VFD,Ctrl_B,,Z_A-Axis,
+,,Rivet Gun A solenoid 1,Solenoid,,SOL_RVT_A_1,Ctrl_B,,Z_A-Axis,Rivet holder move forward and grabs rivet
+,,Rivet Gun A solenoid 2,Solenoid,,SOL_RVT_A_2,Ctrl_B,,Z_A-Axis,Get rivet from chamber
+,,Rivet Gun A solenoid 3,Solenoid,,SOL_RVT_A_3,Ctrl_B,,Z_A-Axis,Open chamber
+,,Rivet Gun A click sensor,Rivet Sensor (NC),,Sensor_RVT_A_1,Ctrl_B,,Z_A-Axis,Rivet gun click detection sensor
+,,Rivet Gun A load sensor,Rivet Sensor (NC),,Sensor_RVT_A_2,Ctrl_B,,Z_A-Axis,Rivet load full detection sensor
+,,Rivet Gun A triggered solenoid,Solenoid,,SOL_RVT_A_4,Ctrl_B,,Z_A-Axis,
+,,,,,,,,,
+,,Rivet Gun B VFD,VFD,,RVT_B_VFD,Ctrl_B,,Z_B-Axis,
+,,Rivet Gun B solenoid 1,Solenoid,,SOL_RVT_B_1,Ctrl_B,,Z_B-Axis,Rivet holder move forward and grabs rivet
+,,Rivet Gun B solenoid 2,Solenoid,,SOL_RVT_B_2,Ctrl_B,,Z_B-Axis,Get rivet from chamber
+,,Rivet Gun B solenoid 3,Solenoid,,SOL_RVT_B_3,Ctrl_B,,Z_B-Axis,Open chamber
+,,Rivet Gun B click sensor,Rivet Sensor (NC),,Sensor_RVT_B_1,Ctrl_B,,Z_B-Axis,Rivet gun click detection sensor
+,,Rivet Gun B load sensor,Rivet Sensor (NC),,Sensor_RVT_B_2,Ctrl_B,,Z_B-Axis,Rivet load full detection sensor
+,,Rivet Gun B triggered solenoid,Solenoid,,SOL_RVT_B_4,Ctrl_B,,Z_B-Axis,
+,,,,,,,,,
+,,,,,,,,,
+,,Main Pendent controller,MCU,ESP32 WROOM,Pendent,Master_Ctrl,,,USB serial to the PC
+,,Main Pendent display,Display,3.5 inch TFT,PEND_M_TFT,Pendent,,,
+,,Main Pendent menu selection,Push Button,,PEND_M_MENU,Pendent,,,
+,,Main Pendent arrow keys,Push Button,,PEND_M_ARROW,Pendent,,,
+,,Main Pendent axis selector,Selector Switch,,PEND_M_AXIS,Pendent,,,"X, Y_A, Y_B, Z_A_1, Z_A_2, Z_B_1, Z_B_2"
+,,Main Pendent speed selector,Selector Switch,,PEND_M_SPEED,Pendent,,,
+,,Main Pendent hand wheel,Hand Wheel,,PEND_M_WHEEL,Pendent,,,
+,,Main Pendent emergency stop,Emergency Stop Button (NC),,PEND_M_ESTOP,ES_RELAY,,,Wired directly to the Emergency Stop relay
+,,,,,,,,,
+,,,,,,,,,
+,,Emergency Stop relay,Safety,,ES_RELAY,,,,Cuts the AC side. Proposed: two-channel safety relay
+,,Safety contactor 1,Safety,,K1,ES_RELAY,,,
+,,Safety contactor 2,Safety,,K2,ES_RELAY,,,
+,,,,,,,,,
+,,Red light,Indicator,,IND_RED,Ctrl_B,24V,,
+,,Yellow light,Indicator,,IND_YELLOW,Ctrl_B,24V,,
+,,Green light,Indicator,,IND_GREEN,Ctrl_B,24V,,
+,,Indicator light 4,Indicator,,IND_4,Ctrl_B,24V,,To confirm: not in the drawing
+,,Indicator light 5,Indicator,,IND_5,Ctrl_B,24V,,To confirm: not in the drawing
+,,Buzzer,Buzzer,,Buzzer 1,Ctrl_B,24V,,
+,,,,,,,,,
+,,Secondary Pendent 1 start button,Push Button (NO),,PEND_1_START,Ctrl_B,24V,,
+,,Secondary Pendent 1 hold button,Push Button (NC),,PEND_1_HOLD,Ctrl_B,24V,,
+,,Secondary Pendent 1 emergency stop,Emergency Stop Button (NC),,PEND_1_ESTOP,"Ctrl_B, ES_RELAY",24V,,Separate contacts for Ctrl_B and the Emergency Stop relay
+,,Secondary Pendent 2 start button,Push Button (NO),,PEND_2_START,Ctrl_B,24V,,
+,,Secondary Pendent 2 hold button,Push Button (NC),,PEND_2_HOLD,Ctrl_B,24V,,
+,,Secondary Pendent 2 emergency stop,Emergency Stop Button (NC),,PEND_2_ESTOP,"Ctrl_B, ES_RELAY",24V,,Separate contacts for Ctrl_B and the Emergency Stop relay
+,,,,,,,,,
+,,,,,,,,,
+,,4 pole lockable Main switch,Main Switch,,AC_SW_MAIN,CB_MAIN,63A,,"Three-phase supply input: L1, L2, L3, N"
+,,"4 pole, C-curve Main MCB",MCB,,CB_MAIN,EM_MAIN,40A,,Size to confirm
+,,3 phase + N type 2 surge protector,SPD,,SPD_MAIN,CB_MAIN,,,Backup fuse as its manual asks
+,,3 phase 4 wire Energy Meter with RS485,Energy meter,,EM_MAIN,CB_MAIN,At least 40A,,
+,,"K1 and K2, 3 pole with 24V DC coil",Contactor,,"K1, K2",ES_RELAY,40A,,Same 2 contactors as in the safety section. With auxiliary contacts
+,,2 pole RCCB for plate A,RCCB,,RCCB_A,"CB_S_VFD_A, CB_RVT_A","40A, 100 or 300mA",,"Phase L1, after K1 and K2. Type (A, F or B) from the VFD manual"
+,,2 pole RCCB for plate B,RCCB,,RCCB_B,"CB_S_VFD_B, CB_RVT_B","40A, 100 or 300mA",,"Phase L2, after K1 and K2. Type (A, F or B) from the VFD manual"
+,,2 pole RCCB for motor supplies,RCCB,,RCCB_M,"CB_PSU_1, CB_PSU_2, CB_PSU_3, CB_PSU_4","40A, 100 or 300mA",,"Phase L3, after K1 and K2. Type to confirm"
+,,2 pole RCCB for controls,RCCB,,RCCB_C,"CB_PC, CB_CTRL","40A, 30mA",,"Phase L3, before K1 and K2. Stays on in an emergency stop"
+,,1 pole MCB for spindle A VFD,MCB,,CB_S_VFD_A,S_VFD_A,32A,,Phase L1. Confirm with the VFD input current
+,,1 pole MCB for rivet gun A VFD,MCB,,CB_RVT_A,RVT_A_VFD,,,Phase L1. Size needs the VFD input current
+,,1 pole MCB for spindle B VFD,MCB,,CB_S_VFD_B,S_VFD_B,32A,,Phase L2. Confirm with the VFD input current
+,,1 pole MCB for rivet gun B VFD,MCB,,CB_RVT_B,RVT_B_VFD,,,Phase L2. Size needs the VFD input current
+,,1 pole MCB for X motor supply,MCB,,CB_PSU_1,PSU_1,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Y motor supply,MCB,,CB_PSU_2,PSU_2,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Z_A motor supply,MCB,,CB_PSU_3,PSU_3,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Z_B motor supply,MCB,,CB_PSU_4,PSU_4,10A,,Phase L3. Size to confirm
+,,1 pole MCB for PC and monitor,MCB,,CB_PC,"Master_Ctrl, monitor",6A,,Phase L3. Size to confirm
+,,1 pole MCB for control supplies,MCB,,CB_CTRL,"PSU_5, PSU_6, PSU 7",10A,,Phase L3. Size to confirm
+,,EMI filter for spindle A VFD,EMI Filter,,EMI_A,S_VFD_A,32A,,Between CB_S_VFD_A and the VFD. Size to confirm
+,,EMI filter for spindle B VFD,EMI Filter,,EMI_B,S_VFD_B,32A,,Between CB_S_VFD_B and the VFD. Size to confirm

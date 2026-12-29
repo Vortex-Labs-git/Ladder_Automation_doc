@@ -36,10 +36,15 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Limit switches are end limits tied to the emergency stop. Homing and positions use the proximity sensors | A limit hit must stop the whole system |
 | Limit switches also connect to Ctrl_A | The log must show which limit was hit |
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
-| Emergency stop cuts power on the AC side | Shown on drawing v1.2 |
+| Emergency stop cuts power on the AC side | Shown on drawing v1.3 |
 | All sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
+| The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
+| Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
+| For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
 | Rivet VFD run signals and solenoids go through a relay module | – |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
+| P_ZA1, P_ZA3, P_ZB1 and P_ZB3 are the upper (home) sensors, triggered while the plate is at home. P_ZA2, P_ZA4, P_ZB2 and P_ZB4 detect the maximum travel distance set by the user | X and Y move only when every Z plate is at home |
+| No separate travel limit in Z homing. If the home sensor never triggers, the top limit switch causes an emergency stop | The limit switches already cover this |
 
 ## Recommendations, not decisions
 
@@ -49,9 +54,11 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - Three NC contacts on every limit switch and pendant e-stop: two for the relay, one for status.
 - A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
 - 24 V power-off brakes on the Z axes.
-- 74ACT245 buffers for the driver signals, and opto-isolators for all 24 V inputs.
+- The buffer start-up circuit on Ctrl_A: 10 kΩ pull-ups, and /OE held off until the firmware is ready.
+- Opto-isolators for the 24 V inputs on Ctrl_B.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
 - The Z sensor self-checks and the cable sizes.
+- The distribution board in [docs/power.md](docs/power.md), including all breaker sizes.
 
 ## Safety rules
 
@@ -75,17 +82,20 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/architecture.md](docs/architecture.md) | System design, ROS interfaces, functions, Z homing |
 | [docs/ctrl-a-pins.md](docs/ctrl-a-pins.md) | Ctrl_A pin map and CubeIDE settings |
 | [docs/ctrl-b-pins.md](docs/ctrl-b-pins.md) | Ctrl_B pin map and CubeIDE settings |
-| [docs/wiring.md](docs/wiring.md) | Wire tags and destinations |
+| [docs/parts.md](docs/parts.md) | Readable parts list, and parts missing from the sheet |
+| [docs/wiring.md](docs/wiring.md) | Wire tags, pins and pin types, by axis |
+| [docs/power.md](docs/power.md) | Proposed distribution board, breakers and DC supplies |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
 | [docs/sheets/](docs/sheets/README.md) | CSV copies of avi's Google Sheet, and how to sync them |
-| [docs/files/](docs/files/) | avi's drawing v1.2 and parts list, and the wiring workbook |
+| [CNC_High_level_design_v1.3.png](CNC_High_level_design_v1.3.png) | avi's latest drawing |
 
 ## Working on these docs
 
 - Check [docs/open-questions.md](docs/open-questions.md) before relying on a detail. If the answer is not there, ask avi. Do not guess part models, pins or contact types.
 - When a question is answered, update every page it affects, remove it from the open questions, and add it to the decisions above if it is one.
-- A pin change touches the pin map, `docs/wiring.md` and the workbook. Keep all three the same.
+- A pin change touches the pin map, `docs/wiring.md`, the sheet and its CSV. Keep all four the same.
+- A part change touches the sheet, its CSV and `docs/parts.md`.
 - `docs/sheets/` mirrors avi's Google Sheet. When a value in it changes, change the same cells in the real sheet too, following [docs/sheets/README.md](docs/sheets/README.md). Compare with the live sheet first and never overwrite avi's edits.
 - This repository is public. Never commit the Google Sheet link.
 - Use the names from the drawing and parts list exactly, such as `L_ZA1`, `Sensor_L_ZA1`, `LS_ZA1_OUT` and "Pendent".
