@@ -128,7 +128,7 @@ Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spin
 
 ## Rivet guns
 
-Each gun has 4 solenoids. Drawing v1.3 still shows 5.
+Each gun has 4 solenoids, and solenoid 4 is `R_trigger` in the drawing. Drawing v1.3 also shows `R_punch`, which is not in the sheet.
 
 | Tag | Part | Type | Connects to | Notes |
 | --- | --- | --- | --- | --- |
