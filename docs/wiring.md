@@ -226,7 +226,7 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 | SOL_RVT_A_1 | Y2 | `SOL_RVT_A_Y2` | PC2 (CN7-35) | GPIO Write (start OFF) | Rivet holder move forward and grabs rivet | Relay module, one channel |
 | SOL_RVT_A_2 | Y3 | `SOL_RVT_A_Y3` | PC3 (CN7-37) | GPIO Write (start OFF) | Get rivet from chamber | Relay module, one channel |
 | SOL_RVT_A_3 | Y4 | `SOL_RVT_A_Y4` | PC1 (CN7-36) | GPIO Write (start OFF) | Open chamber | Relay module, one channel |
-| SOL_RVT_A_4 | SIG | `SOL_RVT_A_4_SIG` | PC4 (CN10-34) | GPIO Write (start OFF) | Rivet Gun A triggered solenoid | Relay module, one channel |
+| SOL_RVT_A_4 | SIG | `SOL_RVT_A_4_SIG` | PC4 (CN10-34) | GPIO Write (start OFF) | Rivet Gun A punch solenoid | Relay module, one channel |
 | Sensor_RVT_A_1 | X0 | `PS_RVT_A_X0` | PB0 (CN7-34) | Interrupt (EXTI0) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 | Sensor_RVT_A_2 | X2 | `PS_RVT_A_X2` | PB1 (CN10-24) | Interrupt (EXTI1) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 | RVT_B_VFD | SIG / Y5 | `VFD_RVT_B_Y5` | PC5 (CN10-6) | GPIO Write (start OFF) | Rivet Gun VFD SIG | Relay module, NO contact to VFD run input |
@@ -234,11 +234,11 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 | SOL_RVT_B_1 | Y2 | `SOL_RVT_B_Y2` | PC7 (CN10-19) | GPIO Write (start OFF) | Rivet holder move forward and grabs rivet | Relay module, one channel |
 | SOL_RVT_B_2 | Y3 | `SOL_RVT_B_Y3` | PC8 (CN10-2) | GPIO Write (start OFF) | Get rivet from chamber | Relay module, one channel |
 | SOL_RVT_B_3 | Y4 | `SOL_RVT_B_Y4` | PC6 (CN10-4) | GPIO Write (start OFF) | Open chamber | Relay module, one channel |
-| SOL_RVT_B_4 | SIG | `SOL_RVT_B_4_SIG` | PC9 (CN10-1) | GPIO Write (start OFF) | Rivet Gun B triggered solenoid | Relay module, one channel |
+| SOL_RVT_B_4 | SIG | `SOL_RVT_B_4_SIG` | PC9 (CN10-1) | GPIO Write (start OFF) | Rivet Gun B punch solenoid | Relay module, one channel |
 | Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Interrupt (EXTI2) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 | Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Interrupt (EXTI10) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 
-Each gun has 4 solenoids, as in the parts sheet. Drawing v1.3 still shows 5, see [open-questions.md](open-questions.md). The Y number of solenoid 4 is not known, so its terminal is called SIG.
+Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. The Y number of solenoid 4 is not known, so its terminal is called SIG.
 
 ## Lights and buzzer
 

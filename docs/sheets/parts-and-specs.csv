@@ -102,7 +102,7 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Rivet Gun A solenoid 3,Solenoid,,SOL_RVT_A_3,Ctrl_B,,Z_A-Axis,Open chamber
 ,,Rivet Gun A click sensor,Rivet Sensor (NC),,Sensor_RVT_A_1,Ctrl_B,,Z_A-Axis,Rivet gun click detection sensor
 ,,Rivet Gun A load sensor,Rivet Sensor (NC),,Sensor_RVT_A_2,Ctrl_B,,Z_A-Axis,Rivet load full detection sensor
-,,Rivet Gun A triggered solenoid,Solenoid,,SOL_RVT_A_4,Ctrl_B,,Z_A-Axis,
+,,Rivet Gun A punch solenoid,Solenoid,,SOL_RVT_A_4,Ctrl_B,,Z_A-Axis,
 ,,,,,,,,,
 ,,Rivet Gun B VFD,VFD,,RVT_B_VFD,Ctrl_B,,Z_B-Axis,
 ,,Rivet Gun B solenoid 1,Solenoid,,SOL_RVT_B_1,Ctrl_B,,Z_B-Axis,Rivet holder move forward and grabs rivet
@@ -110,7 +110,7 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Rivet Gun B solenoid 3,Solenoid,,SOL_RVT_B_3,Ctrl_B,,Z_B-Axis,Open chamber
 ,,Rivet Gun B click sensor,Rivet Sensor (NC),,Sensor_RVT_B_1,Ctrl_B,,Z_B-Axis,Rivet gun click detection sensor
 ,,Rivet Gun B load sensor,Rivet Sensor (NC),,Sensor_RVT_B_2,Ctrl_B,,Z_B-Axis,Rivet load full detection sensor
-,,Rivet Gun B triggered solenoid,Solenoid,,SOL_RVT_B_4,Ctrl_B,,Z_B-Axis,
+,,Rivet Gun B punch solenoid,Solenoid,,SOL_RVT_B_4,Ctrl_B,,Z_B-Axis,
 ,,,,,,,,,
 ,,,,,,,,,
 ,,Main Pendent controller,MCU,ESP32 WROOM,Pendent,Master_Ctrl,,,USB serial to the PC
