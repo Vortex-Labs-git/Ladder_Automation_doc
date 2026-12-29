@@ -36,7 +36,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Limit switches are end limits tied to the emergency stop. Homing and positions use the proximity sensors | A limit hit must stop the whole system |
 | Limit switches also connect to Ctrl_A | The log must show which limit was hit |
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
-| Emergency stop cuts power on the AC side | Shown on drawing v1.2 |
+| Emergency stop cuts power on the AC side | Shown on drawing v1.3 |
 | All sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
 | The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
 | Rivet VFD run signals and solenoids go through a relay module | – |
@@ -82,7 +82,8 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
 | [docs/sheets/](docs/sheets/README.md) | CSV copies of avi's Google Sheet, and how to sync them |
-| [docs/files/](docs/files/) | avi's drawing v1.2 and parts list, and the wiring workbook |
+| [docs/files/](docs/files/) | avi's parts list and the wiring workbook |
+| [CNC_High_level_design_v1.3.png](CNC_High_level_design_v1.3.png) | avi's latest drawing |
 
 ## Working on these docs
 

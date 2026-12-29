@@ -20,7 +20,7 @@ The Connector column gives the position on the board’s two long outer pin rows
 - **VFD run:** the relay gives a run/stop command only. Speed is set on the VFD itself.
 - **Sensors:** RVT_1 and RVT_2 are normally closed (NC). The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
 
-The drawing shows 4 solenoids per gun and the parts list shows 3. The map keeps 4 until that is settled. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption.
+Drawing v1.3 shows 5 solenoids per gun, with R_trigger added, and the parts sheet lists 4. The map still has pins for 4 per gun until that is settled. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption.
 
 ## Spindle VFDs over RS485 (3 pins)
 
@@ -156,7 +156,7 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - [ ] Spindle VFD model: that it supports RS485, plus its address, baud rate and parity settings.
 - [ ] Relay module: model, 3.3 V input, high or low trigger, and contact rating.
 - [ ] Rivet sensor type: NPN or PNP. They are normally closed.
-- [ ] Solenoids: voltage, current and number. The drawing shows 4 per rivet gun, the parts list 3.
+- [ ] Solenoids: voltage, current and number. Drawing v1.3 shows 5 per rivet gun, the parts sheet 4.
 - [ ] E-stop buttons: 3 contacts each, 2 NC for the safety relay and 1 for Ctrl_B.
 - [ ] CubeIDE: enter this map in a project once. The pins were checked against ST’s data files, not in CubeIDE itself.
 

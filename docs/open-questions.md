@@ -11,7 +11,7 @@ These decide what to buy or can change the wiring.
 | 1 | Which safety relay and contactors will be used? | Sets how many contacts each switch needs, and the terminals for `PEND_1_ES_CH` and `PEND_2_ES_CH` | Two-channel relay with K1 and K2 |
 | 2 | Will the limit switches and e-stop buttons have 3 NC contacts? | The parts list shows fewer | 3 NC with a two-channel relay |
 | 3 | Will the Z axes get brakes? | A raised plate can fall when power is cut. A brake also needs a control output, and no pin is reserved | Recommended, not in the parts list |
-| 4 | Does each rivet gun have 3 or 4 solenoids? | Drawing v1.2 shows 4, the parts list 3 | Pins kept for 4 |
+| 4 | Does each rivet gun have 4 or 5 solenoids? | Drawing v1.3 shows 5, with the new R_trigger. The sheet lists 4, including a "triggered solenoid". A fifth one needs 2 more Ctrl_B pins and 2 more relays | Pins kept for 4 |
 | 5 | Is Y2 the same as R_L_handle, and Y3 the same as R_L_Gun? | Decides the pins for Y3: PC3 and PC8, or PC4 and PC9 | Yes to both |
 | 6 | Are there 3 or 5 indicator lights, and what do IND_4 and IND_5 show? | The drawing says "PIN X5" with 3 lights and a buzzer, the parts list has 5 lights and a buzzer | 6 outputs, with IND_4 on PA8 and IND_5 on PA7 |
 | 7 | Should P_X2 and P_X3 be NO? | The bed rotation motor will be added at the end. If these sensors prove that the gantry is clear of the bed, a broken wire on an NC sensor would read as "clear" | NC, as in the parts list. NO is recommended |
