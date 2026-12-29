@@ -74,14 +74,14 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Y_A axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YA2,Ctrl_A,,,Y axis left screw travel end position
 ,,Y_B axis home proximity sen,Proximity Sensor (NC),,Sensor_P_YB1,Ctrl_A,,,Y axis right screw travel start position
 ,,Y_B axis end proximity sen,Proximity Sensor (NC),,Sensor_P_YB2,Ctrl_A,,,Y axis right screw travel end position
-,,Z_A spindle plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZA1,Ctrl_A,,,"Triggered = Z_A spindle plate is at home (top). Not triggered = plate is down, X and Y must not move"
-,,Z_A spindle plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZA2,Ctrl_A,,,Z_A spindle plae bottom end trigger
+,,Z_A spindle plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZA1,Ctrl_A,,,"Triggered = Z_A spindle plate is at home (top) . Not triggered = plate is down, X and Y must not move"
+,,Z_A spindle plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZA2,Ctrl_A,,,Triggered = Z_A spindle plate reached the max distance set by the user. Stop moving down
 ,,Z_A rivert plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZA3,Ctrl_A,,,"Triggered = Z_A rivert plate is at home (top). Not triggered = plate is down, X and Y must not move"
-,,Z_A rivert plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZA4,Ctrl_A,,,Z_A rivert plate bottom end trigger
+,,Z_A rivert plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZA4,Ctrl_A,,,Triggered = Z_A rivert plate reached the max distance set by the user. Stop moving down
 ,,Z_B spindle plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZB1,Ctrl_A,,,"Triggered = Z_B spindle plate is at home (top). Not triggered = plate is down, X and Y must not move"
-,,Z_B spindle plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZB2,Ctrl_A,,,Z_B spindle plae bottom end trigger
+,,Z_B spindle plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZB2,Ctrl_A,,,Triggered = Z_B spindle plate reached the max distance set by the user. Stop moving down
 ,,Z_B rivert plate home position sensor,Proximity Sensor (NO),,Sensor_P_ZB3,Ctrl_A,,,"Triggered = Z_B rivert plate is at home (top). Not triggered = plate is down, X and Y must not move"
-,,Z_B rivert plate travel end sensor,Proximity Sensor (NC),,Sensor_P_ZB4,Ctrl_A,,,Z_B rivert plate bottom end trigger
+,,Z_B rivert plate max travel sensor,Proximity Sensor (NC),,Sensor_P_ZB4,Ctrl_A,,,Triggered = Z_B rivert plate reached the max distance set by the user. Stop moving down
 ,,,,,,,,,
 ,,,,,,,,,
 ,,Z_A plate Spindle ,Spindle,2.2kW ER20 water cooled 4 bearing spindle,Spindle_A,S_VFD_A,,,

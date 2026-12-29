@@ -167,7 +167,16 @@ STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−
 - Three 74ACT245 chips cover the 21 signals.
 - Fit a 10 kΩ pull-up to 3.3 V on every buffer input. The STM32 pins float during reset, and this keeps all driver inputs off.
 - PUL is active low: the pin rests high and pulses low.
+- **Never connect PUL−, DIR− or ENA− directly to an STM32 pin.** At low, the pin would sink about 16 mA per signal, up to 21 signals at once. At high, 3.3 V against the 5 V on the + side may not switch the driver input fully off.
 - **ENA low releases the motor**, according to the YKD2608MH and DM860 manuals. Never pull a Z ENA low while that Z axis is up, because the head can drop.
+
+**Start-up (proposed).** The STM32 pins float during power-up and reset, so three things keep the drivers quiet:
+
+1. The 10 kΩ pull-ups hold every buffer input high, so no step pulse is sent.
+2. Join the /OE pins of the three buffers, fit a 10 kΩ pull-up to 5 V, and drive them from a free 5 V tolerant pin, such as PB1, set as open-drain. The buffers stay off until the firmware has set all driver pins high and pulls /OE low. This also covers the 5 V supply rising before the 3.3 V supply, and a reset or a firmware upload.
+3. Start Ctrl_A first. PSU_1 to PSU_4 get power only after the emergency stop circuit is reset.
+
+With the driver inputs off, the motor gets no pulses, but a powered driver still holds its position. This is what the Z axes need. It does not release the motor.
 
 | Driver | Motors | PUL and DIR input | Shortest pulse | ENA low |
 | --- | --- | --- | --- | --- |
