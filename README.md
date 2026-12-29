@@ -40,6 +40,7 @@ Ctrl_A and Ctrl_B are not connected to each other. All data goes through Master_
 | [Ctrl_A pins](docs/ctrl-a-pins.md) | STM32F407VET6 pin map, wiring rules and CubeIDE settings |
 | [Ctrl_B pins](docs/ctrl-b-pins.md) | NUCLEO-L073RZ pin map, wiring rules and CubeIDE settings |
 | [Wiring](docs/wiring.md) | Every wire tag and where it goes |
+| [Sheet copies](docs/sheets/README.md) | CSV copies of the parts and wiring Google Sheet |
 | [Safety](docs/safety.md) | Emergency stop, limit switches, Z axes and rules before power-on |
 | [Open questions](docs/open-questions.md) | What still needs an answer |
 | [CLAUDE.md](CLAUDE.md) | Context and decisions, read automatically by Claude Code |
