@@ -1,5 +1,5 @@
 ,,,,,,,,
-,PiNCuts & Wiring Z-axis,,,,,,,
+,Pinouts & Wiring Z-axis,,,,,,,
 ,Connection ID,Component Tag,Pin / Terminal,Pin / Wire Tag,Connected To,Destination Pin,Notes,Axis / Zone
 ,,Motor_Z_A_1,Coil A+,M_ZA1_A(+),M_Driver_Z_A_1,A+,Plate A Z-axis motor 1 phase A+,Z_A-Axis
 ,,,Coil A-,M_ZA1_A(-),,A-,Plate A Z-axis motor 1 phase A-,

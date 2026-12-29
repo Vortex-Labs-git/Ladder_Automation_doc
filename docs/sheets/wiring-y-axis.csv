@@ -1,5 +1,5 @@
 ,,,,,,,,
-,PiNCuts & Wiring Y-axis,,,,,,,
+,Pinouts & Wiring Y-axis,,,,,,,
 ,Connection ID,Component Tag,Pin / Terminal,Pin / Wire Tag,Connected To,Destination Pin,Notes,Axis / Zone
 ,,Motor_Y_A,Coil A+,M_YA_A(+),M_Driver_Y_A,A+,Y_A-axis motor phase A+,Y_A-Axis
 ,,,Coil A-,M_YA_A(-),,A-,Y_A-axis motor phase A-,
