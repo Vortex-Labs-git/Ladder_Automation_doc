@@ -16,6 +16,8 @@ The ROS interfaces, function names, serial protocol and database below are the p
 | Plate A | – | Rivet gun A on Z_A_1, Spindle_A on Z_A_2 | NEMA34 3 Nm each; M_Driver_Z_A_1 DM860, M_Driver_Z_A_2 model not chosen; PSU_3 |
 | Plate B | – | Rivet gun B on Z_B_1, Spindle_B on Z_B_2 | NEMA34 3 Nm each; M_Driver_Z_B_1 DM860, M_Driver_Z_B_2 model not chosen; PSU_4 |
 
+**Layout:** X has one motor, on the left side, with two rails on the left and one on the right. On both plates the rivet gun is on the left and the spindle on the right. The rivet machines stand near the controllers and send rivets to the guns through tubes, see [rivet-process.md](rivet-process.md).
+
 **X length:** the design was first described with about 2.5 m of X travel. A later description gives a 4 m axis: a 3 m bed with 0.5 m of free space at each end, so the gantry can leave the bed. The final travel is an [open question](open-questions.md).
 
 The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own VFD (S_VFD_A HS320, S_VFD_B HS321) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor will be added at the end, see [power.md](power.md).

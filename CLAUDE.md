@@ -7,6 +7,9 @@ Context for Claude Code. This repository holds design documentation only. There 
 A gantry CNC, called "Automated Ladder Machine" on the drawing, that drills aluminium and then rivets the holes. It works at fixed, known points, not on free-form G-code paths.
 
 - **X** moves the gantry. **Y_A** (left) and **Y_B** (right) are independent axes on that gantry, with 1 m of travel each on a 1.5 m gantry, so their zones overlap and the plates can collide.
+- X has one motor, on the left side. There are two rails on the left and one on the right.
+- On both plates the rivet gun is on the left and the spindle on the right.
+- The rivet guns are solenoid guns. Each gun is on its Z plate, but the rivet machine stands near the controllers and sends rivets to the gun through a tube.
 - Each Y axis carries a plate with two **Z** units. That makes 7 stepper motors: X, Y_A, Y_B, Z_A_1, Z_A_2, Z_B_1, Z_B_2.
 - **Motor 1 is the rivet gun and motor 2 is the spindle. Sensors and limits 1 and 2 are on the spindle, and 3 and 4 on the rivet gun.** The numbers do not line up, which makes this the easiest mistake to make in this project.
 - Spindles are 2.2 kW, water cooled, each with its own VFD and pump.

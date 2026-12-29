@@ -4,6 +4,8 @@ How one rivet gun loads and fires a rivet. It comes from avi's note, [rivet_mach
 
 **The manual press in the note is now done by the punch solenoid**, `SOL_RVT_A_4` and `SOL_RVT_B_4`. avi may replace it with a stepper motor later.
 
+**Where the parts are:** the solenoid rivet gun is on its Z plate. The rivet machine stands near the controllers, and the rivets go to the gun through a tube.
+
 ## Signals
 
 "To COM" in the note means the wire is shorted to COM, which switches that output on. "To OPEN" switches it off.
