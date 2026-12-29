@@ -128,7 +128,7 @@ Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spin
 
 ## Rivet guns
 
-Drawing v1.3 shows a fifth solenoid per gun, `R_trigger`. The sheet lists 4 per gun.
+Each gun has 4 solenoids. Drawing v1.3 still shows 5.
 
 | Tag | Part | Type | Connects to | Notes |
 | --- | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ The docs use these parts, but the sheet has no row for them.
 | 10 kΩ pull-up resistors for the buffers | 22 | One per signal to 3.3 V, one for /OE to 5 V | Recommended |
 | Optocoupler board, 24 V in and 3.3 V out | 30 channels | 15 proximity sensors and 15 limit switches on Ctrl_A | Decided, model not chosen |
 | Opto-isolator channels for Ctrl_B | 10 | 4 rivet sensors and 6 pendant contacts | Recommended |
-| Relay module, 3.3 V input | 16 or 18 channels | Rivet VFD run, solenoids, lights and buzzer | Decided, model not chosen |
+| Relay module, 3.3 V input | 16 channels | Rivet VFD run, solenoids, lights and buzzer | Decided, model not chosen |
 | RS485 module, 3.3 V | 1 | Spindle VFDs | Model not chosen |
 | USB-serial adapter | 1 | Ctrl_A to the PC | Model not chosen |
 | Reset button | 1 | Emergency Stop relay | Recommended |

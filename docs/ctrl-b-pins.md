@@ -12,7 +12,7 @@ The Connector column gives the position on the board’s two long outer pin rows
 | R_L_chamber | SOL_RVT_x_Y4 | PC1 | CN7-36 | PC6 | CN10-4 | Output |
 | R_L_handle | SOL_RVT_x_Y2 | PC2 | CN7-35 | PC7 | CN10-19 | Output |
 | R_L_Gun | SOL_RVT_x_Y3 | PC3 | CN7-37 | PC8 | CN10-2 | Output |
-| R_punch | No tag in the parts list | PC4 | CN10-34 | PC9 | CN10-1 | Output |
+| R_punch or R_trigger, solenoid 4 | SOL_RVT_x_4_SIG | PC4 | CN10-34 | PC9 | CN10-1 | Output |
 | RVT_1, gun click | PS_RVT_x_X0 | PB0 | CN7-34 | PB2 | CN10-22 | Input |
 | RVT_2, rivet load full | PS_RVT_x_X2 | PB1 | CN10-24 | PB10 | CN10-25 | Input |
 
@@ -20,7 +20,7 @@ The Connector column gives the position on the board’s two long outer pin rows
 - **VFD run:** the relay gives a run/stop command only. Speed is set on the VFD itself.
 - **Sensors:** RVT_1 and RVT_2 are normally closed (NC). The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
 
-Drawing v1.3 shows 5 solenoids per gun, with R_trigger added, and the parts sheet lists 4. The map still has pins for 4 per gun until that is settled. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption.
+Each gun has 4 solenoids, as in the parts sheet. Drawing v1.3 still shows 5, with both R_punch and R_trigger. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption, but it affects only the names, not the pins.
 
 ## Spindle VFDs over RS485 (3 pins)
 
@@ -156,7 +156,7 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - [ ] Spindle VFD model: that it supports RS485, plus its address, baud rate and parity settings.
 - [ ] Relay module: model, 3.3 V input, high or low trigger, and contact rating.
 - [ ] Rivet sensor type: NPN or PNP. They are normally closed.
-- [ ] Solenoids: voltage, current and number. Drawing v1.3 shows 5 per rivet gun, the parts sheet 4.
+- [ ] Solenoids: voltage and current.
 - [ ] E-stop buttons: 3 contacts each, 2 NC for the safety relay and 1 for Ctrl_B.
 - [ ] CubeIDE: enter this map in a project once. The pins were checked against ST’s data files, not in CubeIDE itself.
 
