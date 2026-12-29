@@ -89,7 +89,7 @@ Ctrl_A and Ctrl_B never talk directly. The Emergency Stop relay module sits outs
 | Ctrl_B ↔ S_VFD_A, S_VFD_B | RS-485 Modbus, one shared bus, addresses 1 and 2 | Spindle run/stop, speed, read-back and fault codes |
 | S_VFD_A/B → Spindle_A/B, W_Pump_A/B | Power | Spindle 3-phase power; pump power |
 | Ctrl_B → rivet gun setups A, B | Relay module | R_VFD run signal and solenoids per gun |
-| RVT_1, RVT_2 per gun → Ctrl_B | 24 V NC through opto-isolators | Gun click detected; rivet load full |
+| RVT_1 (NO), RVT_2 (NC) per gun → Ctrl_B | 24 V through opto-isolators | Gun click detected; rivet load full |
 | Ctrl_B → lights and buzzer | Relay module | Red, yellow, green lights, buzzer, indicators 4 and 5 (provisional) |
 | 2 secondary control pendants → Ctrl_B | 24 V through opto-isolators | Start, hold, e-stop status |
 | E-stop buttons, limit switches → Emergency Stop relay module | Hardwired | Cuts the AC side directly; no software involved |
@@ -136,7 +136,7 @@ Each controller’s Python bridge on the PC exposes a small set of actions (long
 | --- | --- | --- | --- |
 | /ctrl_b/spindle_run | Action (SpindleRun) | Master → Ctrl_B | Sends run and speed to that plate’s S_VFD over RS-485, waits until actual speed reaches set; result = at speed or fault |
 | /ctrl_b/spindle_stop | Service | Master → Ctrl_B | Stops that plate’s VFD over RS-485 |
-| /ctrl_b/rivet_cycle | Action (RivetCycle) | Master → Ctrl_B | Checks the rivet load, runs R_VFD and the solenoid sequence, waits for the RVT_1 click or a timeout |
+| /ctrl_b/rivet_cycle | Action (RivetCycle) | Master → Ctrl_B | Loads a rivet, checks the load, fires the punch solenoid, waits for the RVT_1 click or a timeout |
 | /ctrl_b/indicator_set | Service | Master → Ctrl_B | Sets each light (red, yellow, green, indicators 4 and 5) and the buzzer to off, on or blink |
 | /ctrl_b/outputs_off | Service | Master → Ctrl_B | Stops both spindles and switches every solenoid and R_VFD relay off |
 | /ctrl_b/reset_fault | Service | Master → Ctrl_B | Clears a latched VFD or rivet fault |
@@ -226,7 +226,7 @@ The Z checks that are still proposals, such as testing that the upper sensor rel
 | spindle_run(plate, rpm) | /ctrl_b/spindle_run | Writes run and speed to S_VFD_A or S_VFD_B over Modbus; waits until actual speed reaches set |
 | spindle_stop(plate) | /ctrl_b/spindle_stop, faults | Writes stop to that VFD and waits for spin-down |
 | vfd_poll() | Internal, periodic | Reads actual speed, current and fault code from both VFDs on the shared bus |
-| rivet_cycle(plate) | /ctrl_b/rivet_cycle | Checks RVT_2 (load), switches R_VFD and the solenoids in sequence, waits for the RVT_1 click with a timeout |
+| rivet_cycle(plate) | /ctrl_b/rivet_cycle | Runs the sequence in [rivet-process.md](rivet-process.md): load the rivet, check RVT_2, fire the punch, wait for the RVT_1 click with a timeout |
 | indicator_set(pattern) | /ctrl_b/indicator_set | Drives the lights and buzzer through the relay module |
 | outputs_off() | /ctrl_b/outputs_off, power cut, lost heartbeat | Stops both spindles, switches all solenoids and R_VFD relays off |
 | read_panel_inputs() | Internal, 1 ms timer and interrupts | Reads start, hold and e-stop status from both secondary pendants; sends hold before any other frame |

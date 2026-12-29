@@ -1,6 +1,6 @@
 # Wiring
 
-The X, Y and Z tables match the wiring tabs of avi's Google Sheet, copied in [sheets](sheets/README.md). The Ctrl_B pins in the other sections are not in the sheet yet. The tags are the wire labels, and the parts are in [parts.md](parts.md). Pin choices are explained in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
+The tables follow the wiring tabs of avi's Google Sheet, copied in [sheets](sheets/README.md). The tags are the wire labels, and the parts are in [parts.md](parts.md). Pin choices are explained in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
 
 > [!WARNING]
 > Never connect 24 V, a solenoid or a relay coil directly to an STM32 pin. Read [safety.md](safety.md) before wiring, and check [open-questions.md](open-questions.md), because some wiring depends on parts that are not chosen yet.
@@ -219,37 +219,39 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 
 ## Rivet guns
 
-| Component | Terminal | Wire tag | Ctrl_B pin | Purpose | Connects through |
-| --- | --- | --- | --- | --- | --- |
-| RVT_A_VFD | SIG / Y5 | `VFD_RVT_A_Y5` | PC0 (CN7-38) | Rivet Gun VFD SIG | Relay module, NO contact to VFD run input |
-| RVT_A_VFD | COM | `VFD_RVT_A_COM` | Relay module COM contact | Rivet Gun VFD COM | Other side of the same relay contact |
-| SOL_RVT_A_1 | Y2 | `SOL_RVT_A_Y2` | PC2 (CN7-35) | Rivet holder move forward and grabs rivet | Relay module, one channel |
-| SOL_RVT_A_2 | Y3 | `SOL_RVT_A_Y3` | OPEN: PC3 or PC4 | Get rivet from chamber | Relay module, one channel |
-| SOL_RVT_A_3 | Y4 | `SOL_RVT_A_Y4` | PC1 (CN7-36) | Open chamber | Relay module, one channel |
-| Sensor_RVT_A_1 | X0 | `PS_RVT_A_X0` | PB0 (CN7-34) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
-| Sensor_RVT_A_2 | X2 | `PS_RVT_A_X2` | PB1 (CN10-24) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
-| RVT_B_VFD | SIG / Y5 | `VFD_RVT_B_Y5` | PC5 (CN10-6) | Rivet Gun VFD SIG | Relay module, NO contact to VFD run input |
-| RVT_B_VFD | COM | `VFD_RVT_B_COM` | Relay module COM contact | Rivet Gun VFD COM | Other side of the same relay contact |
-| SOL_RVT_B_1 | Y2 | `SOL_RVT_B_Y2` | PC7 (CN10-19) | Rivet holder move forward and grabs rivet | Relay module, one channel |
-| SOL_RVT_B_2 | Y3 | `SOL_RVT_B_Y3` | OPEN: PC8 or PC9 | Get rivet from chamber | Relay module, one channel |
-| SOL_RVT_B_3 | Y4 | `SOL_RVT_B_Y4` | PC6 (CN10-4) | Open chamber | Relay module, one channel |
-| Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
-| Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
+| Component | Terminal | Wire tag | Ctrl_B pin | Pin type | Purpose | Connects through |
+| --- | --- | --- | --- | --- | --- | --- |
+| RVT_A_VFD | SIG / Y5 | `VFD_RVT_A_Y5` | PC0 (CN7-38) | GPIO Write (start OFF) | Rivet Gun VFD SIG | Relay module, one channel. Its NO contact closes SIG/Y5 to COM |
+| RVT_A_VFD | COM | `VFD_RVT_A_COM` | Relay module COM contact | – | Rivet Gun VFD COM | Other side of the same relay contact |
+| SOL_RVT_A_1 | Y2 | `SOL_RVT_A_Y2` | PC2 (CN7-35) | GPIO Write (start OFF) | Rivet holder move forward and grabs rivet | Relay module, one channel |
+| SOL_RVT_A_2 | Y3 | `SOL_RVT_A_Y3` | PC3 (CN7-37) | GPIO Write (start OFF) | Get rivet from chamber | Relay module, one channel |
+| SOL_RVT_A_3 | Y4 | `SOL_RVT_A_Y4` | PC1 (CN7-36) | GPIO Write (start OFF) | Open chamber | Relay module, one channel |
+| SOL_RVT_A_4 | SIG | `SOL_RVT_A_4_SIG` | PC4 (CN10-34) | GPIO Write (start OFF) | Rivet Gun A punch solenoid | Relay module, one channel |
+| Sensor_RVT_A_1 | X0 | `PS_RVT_A_X0` | PB0 (CN7-34) | Interrupt (EXTI0) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NO sensor) |
+| Sensor_RVT_A_2 | X2 | `PS_RVT_A_X2` | PB1 (CN10-24) | Interrupt (EXTI1) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
+| RVT_B_VFD | SIG / Y5 | `VFD_RVT_B_Y5` | PC5 (CN10-6) | GPIO Write (start OFF) | Rivet Gun VFD SIG | Relay module, one channel. Its NO contact closes SIG/Y5 to COM |
+| RVT_B_VFD | COM | `VFD_RVT_B_COM` | Relay module COM contact | – | Rivet Gun VFD COM | Other side of the same relay contact |
+| SOL_RVT_B_1 | Y2 | `SOL_RVT_B_Y2` | PC7 (CN10-19) | GPIO Write (start OFF) | Rivet holder move forward and grabs rivet | Relay module, one channel |
+| SOL_RVT_B_2 | Y3 | `SOL_RVT_B_Y3` | PC8 (CN10-2) | GPIO Write (start OFF) | Get rivet from chamber | Relay module, one channel |
+| SOL_RVT_B_3 | Y4 | `SOL_RVT_B_Y4` | PC6 (CN10-4) | GPIO Write (start OFF) | Open chamber | Relay module, one channel |
+| SOL_RVT_B_4 | SIG | `SOL_RVT_B_4_SIG` | PC9 (CN10-1) | GPIO Write (start OFF) | Rivet Gun B punch solenoid | Relay module, one channel |
+| Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Interrupt (EXTI2) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NO sensor) |
+| Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Interrupt (EXTI10) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 
-The parts sheet has 4 solenoids per gun, the Rivet-Gun tab wires only 3 (`SOL_RVT_A_4` and `SOL_RVT_B_4` are missing), and drawing v1.3 has 5. The Ctrl_B pin map reserves pins for 4: Y3 is provisionally R_L_Gun on PC3 and PC8, and R_punch has PC4 and PC9.
+Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. The order they switch in is in [rivet-process.md](rivet-process.md). The Y number of solenoid 4 is not known, so its terminal is called SIG.
 
 ## Lights and buzzer
 
 Each + terminal is switched to 24 V by one relay channel, and each - terminal goes to 0 V.
 
-| Component | Wire tag | Ctrl_B pin |
-| --- | --- | --- |
-| IND_RED | `IND_RED_SIG` | PA0 (CN7-28) |
-| IND_YELLOW | `IND_YEL_SIG` | PA1 (CN7-30) |
-| IND_GREEN | `IND_GRN_SIG` | PA4 (CN7-32) |
-| IND_4 | `IND_4_SIG` | PA8 (CN10-23) |
-| IND_5 | `IND_5_SIG` | PA7 (CN10-15) |
-| Buzzer 1 | `BUZ_1_SIG` | PA6 (CN10-13) |
+| Component | Wire tag | Ctrl_B pin | Pin type |
+| --- | --- | --- | --- |
+| IND_RED | `IND_RED_SIG` | PA0 (CN7-28) | GPIO Write (start OFF) |
+| IND_YELLOW | `IND_YEL_SIG` | PA1 (CN7-30) | GPIO Write (start OFF) |
+| IND_GREEN | `IND_GRN_SIG` | PA4 (CN7-32) | GPIO Write (start OFF) |
+| IND_4 | `IND_4_SIG` | PA8 (CN10-23) | GPIO Write (start OFF) |
+| IND_5 | `IND_5_SIG` | PA7 (CN10-15) | GPIO Write (start OFF) |
+| Buzzer 1 | `BUZ_1_SIG` | PA6 (CN10-13) | GPIO Write (start OFF) |
 
 IND_4 and IND_5 are in the parts list but not in the drawing.
 
@@ -257,16 +259,16 @@ IND_4 and IND_5 are in the parts list but not in the drawing.
 
 COM of each button goes to 24 V, except for the contacts that go to the safety relay.
 
-| Component | Contact | Wire tag | Connects to |
-| --- | --- | --- | --- |
-| PEND_1_START | NO | `PEND_1_START` | PB4 (CN10-27) |
-| PEND_1_HOLD | NC | `PEND_1_HOLD` | PB5 (CN10-29) |
-| PEND_1_ESTOP | NC 1 | `PEND_1_ES` | PB6 (CN10-17) |
-| PEND_1_ESTOP | NC 2 | `PEND_1_ES_CH` | Safety relay, terminal open |
-| PEND_2_START | NO | `PEND_2_START` | PB7 (CN7-21) |
-| PEND_2_HOLD | NC | `PEND_2_HOLD` | PB8 (CN10-3) |
-| PEND_2_ESTOP | NC 1 | `PEND_2_ES` | PB9 (CN10-5) |
-| PEND_2_ESTOP | NC 2 | `PEND_2_ES_CH` | Safety relay, terminal open |
+| Component | Contact | Wire tag | Connects to | Pin type |
+| --- | --- | --- | --- | --- |
+| PEND_1_START | NO | `PEND_1_START` | PB4 (CN10-27) | GPIO Read (timer, every 1 ms) |
+| PEND_1_HOLD | NC | `PEND_1_HOLD` | PB5 (CN10-29) | Interrupt (EXTI5) |
+| PEND_1_ESTOP | NC 1 | `PEND_1_ES` | PB6 (CN10-17) | GPIO Read (timer, every 1 ms) |
+| PEND_1_ESTOP | NC 2 | `PEND_1_ES_CH` | Safety relay, terminal open | – |
+| PEND_2_START | NO | `PEND_2_START` | PB7 (CN7-21) | GPIO Read (timer, every 1 ms) |
+| PEND_2_HOLD | NC | `PEND_2_HOLD` | PB8 (CN10-3) | Interrupt (EXTI8) |
+| PEND_2_ESTOP | NC 1 | `PEND_2_ES` | PB9 (CN10-5) | GPIO Read (timer, every 1 ms) |
+| PEND_2_ESTOP | NC 2 | `PEND_2_ES_CH` | Safety relay, terminal open | – |
 
 `PEND_1_ES_CH` and `PEND_2_ES_CH` each need their own pair of wires and must not share the 24 V COM. A two-channel safety relay needs one more NC contact on each button than the parts list shows.
 
@@ -275,9 +277,9 @@ COM of each button goes to 24 V, except for the contacts that go to the safety r
 | Load | Channels |
 | --- | --- |
 | Rivet VFD run | 2 |
-| Rivet solenoids | 8 with 4 per gun, 10 with 5 per gun |
+| Rivet solenoids | 8, 4 per gun |
 | Lights and buzzer | 6 |
-| **Total** | **16 or 18** |
+| **Total** | **16** |
 
 The module must accept 3.3 V signals and need 4 mA or less per input.
 
