@@ -47,7 +47,7 @@ Ctrl_A and Ctrl_B are not connected to each other. All data goes through Master_
 | [Open questions](docs/open-questions.md) | What still needs an answer |
 | [CLAUDE.md](CLAUDE.md) | Context and decisions, read automatically by Claude Code |
 
-**Source files:** [design drawing v1.3](CNC_High_level_design_v1.3.png) and avi's parts and wiring Google Sheet, copied in [docs/sheets](docs/sheets/README.md).
+**Source files:** [design drawing v1.3](CNC_High_level_design.v1.3.png) and avi's parts and wiring Google Sheet, copied in [docs/sheets](docs/sheets/README.md).
 
 > [!WARNING]
 > This machine uses mains voltage and has moving heads that can fall. Read [Safety](docs/safety.md) before wiring or powering anything.

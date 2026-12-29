@@ -20,7 +20,7 @@ The Connector column gives the position on the board’s two long outer pin rows
 - **VFD run:** the relay gives a run/stop command only. Speed is set on the VFD itself.
 - **Sensors:** RVT_1 and RVT_2 are normally closed (NC). The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
 
-Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch. Drawing v1.3 also shows a fifth one, R_trigger, which avi is removing. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption, but it affects only the names, not the pins.
+Each gun has 4 solenoids, as in the parts sheet and drawing v1.3. Solenoid 4 is R_punch. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption, but it affects only the names, not the pins.
 
 ## Spindle VFDs over RS485 (3 pins)
 
