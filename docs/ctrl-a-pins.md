@@ -40,7 +40,7 @@ The STM32F407 has 16 interrupt lines for pins, numbered 0 to 15. The line number
 | P_ZB3 | PE14 | 14 | EXTI15_10 |
 | P_ZB4 | PE15 | 15 | EXTI15_10 |
 
-Sensor and limit switch names follow the Automated Ladder Machine design v1.2 drawing and the parts list.
+Sensor and limit switch names follow the Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md).
 
 **Z motor and sensor numbers do not match: motor 1 is the rivet gun and motor 2 is the spindle, but sensors 1 and 2 are on the spindle.** Use this table when writing the stop logic:
 
@@ -132,7 +132,7 @@ Five pins stay free. PC0 can use the last interrupt line, and a timer reads sens
 
 | Free pins | Note |
 | --- | --- |
-| PA3, PB1 | 5 V tolerant, use these first |
+| PA3, PB1 | 5 V tolerant, use these first. PB1 is proposed for the /OE pins of the driver buffers |
 | PC0 | 5 V tolerant. Recommended for a status wire from the emergency stop relay, if that is ever added. The current decision is no such wire |
 | PA4, PA5 | 3.3 V only, never connect 5 V |
 
@@ -157,7 +157,7 @@ The map does use pins that go to the LCD connector on some boards, so do not plu
 
 ## Wiring rules
 
-**Drivers: use 74ACT245 buffers, not 74HCT245.** The YKD2608MH manual asks for 4 to 5 V on its inputs and lists 220 Ω inside each one. That works out to about 16 mA per signal at 5 V. The 74ACT245 is rated for 24 mA per output, while the 74HCT245 is specified at only 6 mA.
+**Drivers: use 74ACT245 buffers, not 74HCT245.** avi chose the buffers for now. The YKD2608MH manual asks for 4 to 5 V on its inputs and lists 220 Ω inside each one. That works out to about 16 mA per signal at 5 V. The 74ACT245 is rated for 24 mA per output, while the 74HCT245 is specified at only 6 mA.
 
 ```
 STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−

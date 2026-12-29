@@ -1,6 +1,6 @@
 # Wiring
 
-These tables come from the [wiring workbook](files/CNC_wiring_list_with_pins.xlsx), which follows the [parts list](files/CNC_Machine_Parts.pdf). The tags are the wire labels. Pin choices are explained in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
+The X, Y and Z tables match the wiring tabs of avi's Google Sheet, copied in [sheets](sheets/README.md). The Ctrl_B pins in the other sections are not in the sheet yet. The tags are the wire labels, and the parts are in [parts.md](parts.md). Pin choices are explained in the [Ctrl_A](ctrl-a-pins.md) and [Ctrl_B](ctrl-b-pins.md) pin maps.
 
 > [!WARNING]
 > Never connect 24 V, a solenoid or a relay coil directly to an STM32 pin. Read [safety.md](safety.md) before wiring, and check [open-questions.md](open-questions.md), because some wiring depends on parts that are not chosen yet.
@@ -9,13 +9,13 @@ These tables come from the [wiring workbook](files/CNC_wiring_list_with_pins.xls
 
 | Signal | Path |
 | --- | --- |
-| Driver PUL-, DIR-, ENA- | STM32 pin → 74ACT245 buffer with 5 V supply → driver. PUL+, DIR+ and ENA+ go to 5 V |
+| Driver PUL-, DIR-, ENA- | STM32 pin → 74ACT245 buffer with 5 V supply → driver. PUL+, DIR+ and ENA+ go to 5 V from PSU 7, not to an STM32 pin |
 | 24 V sensors, limit status contacts, pendant buttons | 24 V side of an opto-isolator → 3.3 V output side → STM32 pin |
 | Solenoids, rivet VFD run, lights, buzzer | STM32 pin → relay module → load |
 | Spindle VFDs | STM32 USART → 3.3 V RS485 module → both VFDs on one cable |
 | E-stop and limit safety contacts | Own wires to the safety relay, never joined to the STM32 circuit |
 
-Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 V. The limit switch signal uses the NC and COM terminals.
+Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 V, both from PSU_5. The limit switch signal uses the NC and COM terminals.
 
 **Optocoupler board tags:** both sides use the sensor's name, with `_OPTO_IN` on the 24 V side and `_OPTO_OUT` on the 3.3 V side. For example, `PS_X3_OPTO_IN` and `PS_X3_OPTO_OUT`. The Google Sheet does not list these tags.
 
@@ -30,26 +30,34 @@ Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 
 | Motor_X | Coil B+ | M_X_B(+) | M_Driver_X | B+ |
 | Motor_X | Coil B- | M_X_B(-) | M_Driver_X | B- |
 
-**Drivers to Ctrl_A and power**
+**Driver signals to Ctrl_A, through the 74ACT245 buffers**
 
-| Driver | PUL- | DIR- | ENA- | Supply | AC1 to V+, AC2 to V- |
+| Driver | Terminal | Wire tag | Ctrl_A pin | Pin type |
+| --- | --- | --- | --- | --- |
+| M_Driver_X | ENA- | `DRV_X_ENA` | PD7 | GPIO Write (start High) |
+| M_Driver_X | DIR- | `DRV_X_DIR` | PD0 | GPIO Write (start High) |
+| M_Driver_X | PUL- | `DRV_X_PUL` | PA8 | PWM Output (TIM1_CH1, polarity Low) |
+
+**Driver power**
+
+| Driver | Supply | AC1 to V+, AC2 to V- |
+| --- | --- | --- |
+| M_Driver_X | PSU_1 | `DRV_X_V(+)`, `DRV_X_V(-)` |
+
+**Limit switches**, read by a timer every 0.1 ms
+
+| Tag | Wire tag | Ctrl_A pin | Contact | Detects |
+| --- | --- | --- | --- | --- |
+| Sensor_L_X1 | `LS_X1_OUT` | PC7 | NC | X-axis min limit |
+| Sensor_L_X2 | `LS_X2_OUT` | PC8 | NC | X-axis max limit |
+
+**Proximity sensors**, on interrupt lines
+
+| Tag | Wire tag | Ctrl_A pin | Interrupt | Type | Detects |
 | --- | --- | --- | --- | --- | --- |
-| M_Driver_X | PA8 (`DRV_X_PUL`) | PD0 (`DRV_X_DIR`) | PD7 (`DRV_X_ENA`) | PSU_1 | `DRV_X_V(+)`, `DRV_X_V(-)` |
-
-**Limit switches**
-
-| Tag | Wire tag | Ctrl_A pin | Contact |
-| --- | --- | --- | --- |
-| Sensor_L_X1 | `LS_X1_OUT` | PC7 | NC |
-| Sensor_L_X2 | `LS_X2_OUT` | PC8 | NC |
-
-**Proximity sensors**
-
-| Tag | Wire tag | Ctrl_A pin | Type |
-| --- | --- | --- | --- |
-| Sensor_P_X1 | `PS_X1_OUT` | PC1 | NC |
-| Sensor_P_X2 | `PS_X2_OUT` | PC2 | NC |
-| Sensor_P_X3 | `PS_X3_OUT` | PC3 | NC |
+| Sensor_P_X1 | `PS_X1_OUT` | PC1 | EXTI1 | NC | X-axis home position |
+| Sensor_P_X2 | `PS_X2_OUT` | PC2 | EXTI2 | NC | Gantry at end of bed from start side |
+| Sensor_P_X3 | `PS_X3_OUT` | PC3 | EXTI3 | NC | Gantry at end of bed from end side |
 
 **X encoder:** EB+, EB-, EA+, EA-, VCC and EGND go from M_Driver_X to the encoder plug on Motor_X, under the wire tag `DRV_X_ENCODER`. They do not go to an STM32 pin. The plug pinout is still to be filled in.
 
@@ -68,31 +76,42 @@ Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 
 | Motor_Y_B | Coil B+ | M_YB_B(+) | M_Driver_Y_B | B+ |
 | Motor_Y_B | Coil B- | M_YB_B(-) | M_Driver_Y_B | B- |
 
-**Drivers to Ctrl_A and power**
+**Driver signals to Ctrl_A, through the 74ACT245 buffers**
 
-| Driver | PUL- | DIR- | ENA- | Supply | AC1 to V+, AC2 to V- |
+| Driver | Terminal | Wire tag | Ctrl_A pin | Pin type |
+| --- | --- | --- | --- | --- |
+| M_Driver_Y_A | ENA- | `DRV_YA_ENA` | PD9 | GPIO Write (start High) |
+| M_Driver_Y_A | DIR- | `DRV_YA_DIR` | PD1 | GPIO Write (start High) |
+| M_Driver_Y_A | PUL- | `DRV_YA_PUL` | PD12 | PWM Output (TIM4_CH1, polarity Low) |
+| M_Driver_Y_B | ENA- | `DRV_YB_ENA` | PD10 | GPIO Write (start High) |
+| M_Driver_Y_B | DIR- | `DRV_YB_DIR` | PD4 | GPIO Write (start High) |
+| M_Driver_Y_B | PUL- | `DRV_YB_PUL` | PC6 | PWM Output (TIM3_CH1, polarity Low) |
+
+**Driver power**
+
+| Driver | Supply | AC1 to V+, AC2 to V- |
+| --- | --- | --- |
+| M_Driver_Y_A | PSU_2 | `DRV_YA_V(+)`, `DRV_YA_V(-)` |
+| M_Driver_Y_B | PSU_2 | `DRV_YB_V(+)`, `DRV_YB_V(-)` |
+
+**Limit switches**, read by a timer every 0.1 ms
+
+| Tag | Wire tag | Ctrl_A pin | Contact | Detects |
+| --- | --- | --- | --- | --- |
+| Sensor_L_Y1 | `LS_Y1_OUT` | PC9 | NC | Y-axis plate impact limit |
+| Sensor_L_YA1 | `LS_YA1_OUT` | PC10 | NC | Y_A-axis min limit |
+| Sensor_L_YA2 | `LS_YA2_OUT` | PC11 | NC | Y_A-axis max limit |
+| Sensor_L_YB1 | `LS_YB1_OUT` | PC12 | NC | Y_B-axis min limit |
+| Sensor_L_YB2 | `LS_YB2_OUT` | PD2 | NC | Y_B-axis max limit |
+
+**Proximity sensors**, on interrupt lines
+
+| Tag | Wire tag | Ctrl_A pin | Interrupt | Type | Detects |
 | --- | --- | --- | --- | --- | --- |
-| M_Driver_Y_A | PD12 (`DRV_YA_PUL`) | PD1 (`DRV_YA_DIR`) | PD9 (`DRV_YA_ENA`) | PSU_2 | `DRV_YA_V(+)`, `DRV_YA_V(-)` |
-| M_Driver_Y_B | PC6 (`DRV_YB_PUL`) | PD4 (`DRV_YB_DIR`) | PD10 (`DRV_YB_ENA`) | PSU_2 | `DRV_YB_V(+)`, `DRV_YB_V(-)` |
-
-**Limit switches**
-
-| Tag | Wire tag | Ctrl_A pin | Contact |
-| --- | --- | --- | --- |
-| Sensor_L_Y1 | `LS_Y1_OUT` | PC9 | NC |
-| Sensor_L_YA1 | `LS_YA1_OUT` | PC10 | NC |
-| Sensor_L_YA2 | `LS_YA2_OUT` | PC11 | NC |
-| Sensor_L_YB1 | `LS_YB1_OUT` | PC12 | NC |
-| Sensor_L_YB2 | `LS_YB2_OUT` | PD2 | NC |
-
-**Proximity sensors**
-
-| Tag | Wire tag | Ctrl_A pin | Type |
-| --- | --- | --- | --- |
-| Sensor_P_YA1 | `PS_YA1_OUT` | PC4 | NC |
-| Sensor_P_YA2 | `PS_YA2_OUT` | PC5 | NC |
-| Sensor_P_YB1 | `PS_YB1_OUT` | PE6 | NC |
-| Sensor_P_YB2 | `PS_YB2_OUT` | PE7 | NC |
+| Sensor_P_YA1 | `PS_YA1_OUT` | PC4 | EXTI4 | NC | Y_A-axis home position |
+| Sensor_P_YA2 | `PS_YA2_OUT` | PC5 | EXTI5 | NC | Y_A-axis end position |
+| Sensor_P_YB1 | `PS_YB1_OUT` | PE6 | EXTI6 | NC | Y_B-axis home position |
+| Sensor_P_YB2 | `PS_YB2_OUT` | PE7 | EXTI7 | NC | Y_B-axis end position |
 
 ## Z axes
 
@@ -119,40 +138,57 @@ Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors a
 | Motor_Z_B_2 | Coil B+ | M_ZB2_B(+) | M_Driver_Z_B_2 | B+ |
 | Motor_Z_B_2 | Coil B- | M_ZB2_B(-) | M_Driver_Z_B_2 | B- |
 
-**Drivers to Ctrl_A and power**
+**Driver signals to Ctrl_A, through the 74ACT245 buffers**
 
-| Driver | PUL- | DIR- | ENA- | Supply | AC1 to V+, AC2 to V- |
+| Driver | Terminal | Wire tag | Ctrl_A pin | Pin type |
+| --- | --- | --- | --- | --- |
+| M_Driver_Z_A_1 | ENA- | `DRV_ZA1_ENA` | PD11 | GPIO Write (start High) |
+| M_Driver_Z_A_1 | DIR- | `DRV_ZA1_DIR` | PD5 | GPIO Write (start High) |
+| M_Driver_Z_A_1 | PUL- | `DRV_ZA1_PUL` | PB10 | PWM Output (TIM2_CH3, polarity Low) |
+| M_Driver_Z_A_2 | ENA- | `DRV_ZA2_ENA` | PD13 | GPIO Write (start High) |
+| M_Driver_Z_A_2 | DIR- | `DRV_ZA2_DIR` | PD6 | GPIO Write (start High) |
+| M_Driver_Z_A_2 | PUL- | `DRV_ZA2_PUL` | PA2 | PWM Output (TIM5_CH3, polarity Low) |
+| M_Driver_Z_B_1 | ENA- | `DRV_ZB1_ENA` | PD14 | GPIO Write (start High) |
+| M_Driver_Z_B_1 | DIR- | `DRV_ZB1_DIR` | PB12 | GPIO Write (start High) |
+| M_Driver_Z_B_1 | PUL- | `DRV_ZB1_PUL` | PE5 | PWM Output (TIM9_CH1, polarity Low) |
+| M_Driver_Z_B_2 | ENA- | `DRV_ZB2_ENA` | PD15 | GPIO Write (start High) |
+| M_Driver_Z_B_2 | DIR- | `DRV_ZB2_DIR` | PB13 | GPIO Write (start High) |
+| M_Driver_Z_B_2 | PUL- | `DRV_ZB2_PUL` | PB14 | PWM Output (TIM12_CH1, polarity Low) |
+
+**Driver power**
+
+| Driver | Supply | AC1 to V+, AC2 to V- |
+| --- | --- | --- |
+| M_Driver_Z_A_1 | PSU_3 | `DRV_ZA1_V(+)`, `DRV_ZA1_V(-)` |
+| M_Driver_Z_A_2 | PSU_3 | `DRV_ZA2_V(+)`, `DRV_ZA2_V(-)` |
+| M_Driver_Z_B_1 | PSU_4 | `DRV_ZB1_V(+)`, `DRV_ZB1_V(-)` |
+| M_Driver_Z_B_2 | PSU_4 | `DRV_ZB2_V(+)`, `DRV_ZB2_V(-)` |
+
+**Limit switches**, read by a timer every 0.1 ms
+
+| Tag | Wire tag | Ctrl_A pin | Contact | Detects |
+| --- | --- | --- | --- | --- |
+| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NC | Z_A spindle plate min limit (top end) |
+| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NC | Z_A spindle plate max limit (bottom end) |
+| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NC | Z_A rivet plate min limit (top end) |
+| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NC | Z_A rivet plate max limit (bottom end) |
+| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NC | Z_B spindle plate min limit (top end) |
+| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NC | Z_B spindle plate max limit (bottom end) |
+| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NC | Z_B rivet plate min limit (top end) |
+| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NC | Z_B rivet plate max limit (bottom end) |
+
+**Proximity sensors**, on interrupt lines
+
+| Tag | Wire tag | Ctrl_A pin | Interrupt | Type | Detects |
 | --- | --- | --- | --- | --- | --- |
-| M_Driver_Z_A_1 | PB10 (`DRV_ZA1_PUL`) | PD5 (`DRV_ZA1_DIR`) | PD11 (`DRV_ZA1_ENA`) | PSU_3 | `DRV_ZA1_V(+)`, `DRV_ZA1_V(-)` |
-| M_Driver_Z_A_2 | PA2 (`DRV_ZA2_PUL`) | PD6 (`DRV_ZA2_DIR`) | PD13 (`DRV_ZA2_ENA`) | PSU_3 | `DRV_ZA2_V(+)`, `DRV_ZA2_V(-)` |
-| M_Driver_Z_B_1 | PE5 (`DRV_ZB1_PUL`) | PB12 (`DRV_ZB1_DIR`) | PD14 (`DRV_ZB1_ENA`) | PSU_4 | `DRV_ZB1_V(+)`, `DRV_ZB1_V(-)` |
-| M_Driver_Z_B_2 | PB14 (`DRV_ZB2_PUL`) | PB13 (`DRV_ZB2_DIR`) | PD15 (`DRV_ZB2_ENA`) | PSU_4 | `DRV_ZB2_V(+)`, `DRV_ZB2_V(-)` |
-
-**Limit switches**
-
-| Tag | Wire tag | Ctrl_A pin | Contact |
-| --- | --- | --- | --- |
-| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NC |
-| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NC |
-| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NC |
-| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NC |
-| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NC |
-| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NC |
-| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NC |
-| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NC |
-
-**Proximity sensors**
-
-| Tag | Wire tag | Ctrl_A pin | Type |
-| --- | --- | --- | --- |
-| Sensor_P_ZA1 | `PS_ZA1_OUT` | PE8 | NO |
-| Sensor_P_ZA2 | `PS_ZA2_OUT` | PE9 | NC |
-| Sensor_P_ZA3 | `PS_ZA3_OUT` | PE10 | NO |
-| Sensor_P_ZA4 | `PS_ZA4_OUT` | PE11 | NC |
-| Sensor_P_ZB1 | `PS_ZB1_OUT` | PE12 | NO |
-| Sensor_P_ZB2 | `PS_ZB2_OUT` | PE13 | NC |
-| Sensor_P_ZB3 | `PS_ZB3_OUT` | PE14 | NO |
-| Sensor_P_ZB4 | `PS_ZB4_OUT` | PE15 | NC |
+| Sensor_P_ZA1 | `PS_ZA1_OUT` | PE8 | EXTI8 | NO | Z_A spindle plate home position |
+| Sensor_P_ZA2 | `PS_ZA2_OUT` | PE9 | EXTI9 | NC | Z_A spindle plate max travel distance |
+| Sensor_P_ZA3 | `PS_ZA3_OUT` | PE10 | EXTI10 | NO | Z_A rivet plate home position |
+| Sensor_P_ZA4 | `PS_ZA4_OUT` | PE11 | EXTI11 | NC | Z_A rivet plate max travel distance |
+| Sensor_P_ZB1 | `PS_ZB1_OUT` | PE12 | EXTI12 | NO | Z_B spindle plate home position |
+| Sensor_P_ZB2 | `PS_ZB2_OUT` | PE13 | EXTI13 | NC | Z_B spindle plate max travel distance |
+| Sensor_P_ZB3 | `PS_ZB3_OUT` | PE14 | EXTI14 | NO | Z_B rivet plate home position |
+| Sensor_P_ZB4 | `PS_ZB4_OUT` | PE15 | EXTI15 | NC | Z_B rivet plate max travel distance |
 
 ## Spindles and pumps
 
@@ -200,7 +236,7 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 | Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 | Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 
-The parts list has 3 solenoids per gun and the drawing has 4. The Ctrl_B pin map reserves pins for 4: Y3 is provisionally R_L_Gun on PC3 and PC8, and R_punch has PC4 and PC9.
+The parts sheet has 4 solenoids per gun, the Rivet-Gun tab wires only 3 (`SOL_RVT_A_4` and `SOL_RVT_B_4` are missing), and drawing v1.3 has 5. The Ctrl_B pin map reserves pins for 4: Y3 is provisionally R_L_Gun on PC3 and PC8, and R_punch has PC4 and PC9.
 
 ## Lights and buzzer
 
@@ -239,9 +275,9 @@ COM of each button goes to 24 V, except for the contacts that go to the safety r
 | Load | Channels |
 | --- | --- |
 | Rivet VFD run | 2 |
-| Rivet solenoids | 6 with 3 per gun, 8 with 4 per gun |
+| Rivet solenoids | 8 with 4 per gun, 10 with 5 per gun |
 | Lights and buzzer | 6 |
-| **Total** | **14 or 16** |
+| **Total** | **16 or 18** |
 
 The module must accept 3.3 V signals and need 4 mA or less per input.
 
@@ -251,10 +287,13 @@ The module must accept 3.3 V signals and need 4 mA or less per input.
 | --- | --- | --- |
 | PSU_1 | M_Driver_X | GUAN YANG GY800W, 70 V 12 A |
 | PSU_2 | M_Driver_Y_A, M_Driver_Y_B | GUAN YANG GY800W, 48 V 16 A |
-| PSU_3 | M_Driver_Z_A_1, M_Driver_Z_A_2 | Not chosen |
-| PSU_4 | M_Driver_Z_B_1, M_Driver_Z_B_2 | Not chosen |
+| PSU_3 | M_Driver_Z_A_1, M_Driver_Z_A_2 | 70 V 12 A, model not chosen |
+| PSU_4 | M_Driver_Z_B_1, M_Driver_Z_B_2 | 70 V 12 A, model not chosen |
+| PSU_5 | Sensors, limit status contacts, safety relay, secondary pendants | 24 V 10 A, model not chosen |
+| PSU_6 | Lights, buzzer, main Pendent | 24 V 10 A, model not chosen |
+| PSU 7 | Ctrl_A, 74ACT245 buffers, + side of the driver inputs | Must be 5 V. The sheet says 12 V 10 A |
 
-A separate 24 V supply feeds the sensors, and must stay on during an emergency stop.
+PSU_5, PSU_6 and PSU 7 must stay on during an emergency stop, see [power.md](power.md#dc-supplies).
 
 ## Cables (recommendations)
 

@@ -1,6 +1,6 @@
 # Ctrl_B pin map (NUCLEO-L073RZ)
 
-Everything the v1.2 drawing and the parts list put on Ctrl_B fits on the NUCLEO-L073RZ. They need 29 of the 43 usable pins, one proposed signal makes 30, and 13 stay free. Ctrl_B connects only to the master PC, with no wire to Ctrl_A.
+Everything the parts list puts on Ctrl_B fits on the NUCLEO-L073RZ, with 4 solenoids per rivet gun. It needs 29 of the 43 usable pins, one proposed signal makes 30, and 13 stay free. Ctrl_B connects only to the master PC, with no wire to Ctrl_A.
 
 ## Rivet guns (14 pins)
 
@@ -167,4 +167,4 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - Connector positions and reserved pins: [ST Nucleo-64 user manual UM1724](https://www.st.com/resource/en/user_manual/DM00105823-.pdf)
 - RS485 chip: [MAX3485](https://www.analog.com/en/MAX3485)
 - The other board: [Ctrl_A pin map](ctrl-a-pins.md)
-- Signal names and wire tags: Automated Ladder Machine design v1.2 drawing and the CNC Machine Parts list
+- Signal names and wire tags: Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md)

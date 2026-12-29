@@ -25,12 +25,12 @@ flowchart LR
     CTRL --> BRD["Ctrl_A, Ctrl_B, sensors,<br/>safety relay, red light, buzzer"]
 ```
 
-The diagram shows the recommended circuit. Drawing v1.2 shows an "Emergency Stop relay module" that cuts the AC side directly.
+The diagram shows the recommended circuit. Drawing v1.3 shows an "Emergency Stop relay module" that cuts the AC side directly.
 
 - **Why not a plain relay module:** the current surge from the power supplies and VFDs can weld its contacts shut, and then the stop does not work. Two contactors in series still cut the power if one of them sticks.
 - **Why the controls stay on:** the boards must still report which button or limit caused the stop. The PC needs its own supply ahead of the contactors too.
 - **No software in the loop:** no board, PC or serial link may be needed for the stop to work.
-- **Main pendant:** drawing v1.2 also lists the emergency stop among the ESP32 inputs. Wire the button itself directly to the safety relay. The ESP32 may read a separate contact for display only.
+- **Main pendant:** drawing v1.3 also lists the emergency stop among the ESP32 inputs. Wire the button itself directly to the safety relay. The ESP32 may read a separate contact for display only.
 - **Reset:** resetting the relay must not start any movement. The operator clears the fault, then the machine homes again.
 
 ## Contacts
