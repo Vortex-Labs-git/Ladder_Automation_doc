@@ -38,6 +38,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
 | Emergency stop cuts power on the AC side | Shown on drawing v1.2 |
 | All sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
+| The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
 | Rivet VFD run signals and solenoids go through a relay module | – |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
 
@@ -52,6 +53,7 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - 74ACT245 buffers for the driver signals, and opto-isolators for all 24 V inputs.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
 - The Z sensor self-checks and the cable sizes.
+- The distribution board in [docs/power.md](docs/power.md), including all breaker sizes.
 
 ## Safety rules
 
@@ -76,6 +78,7 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/ctrl-a-pins.md](docs/ctrl-a-pins.md) | Ctrl_A pin map and CubeIDE settings |
 | [docs/ctrl-b-pins.md](docs/ctrl-b-pins.md) | Ctrl_B pin map and CubeIDE settings |
 | [docs/wiring.md](docs/wiring.md) | Wire tags and destinations |
+| [docs/power.md](docs/power.md) | Proposed distribution board, breakers and DC supplies |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
 | [docs/sheets/](docs/sheets/README.md) | CSV copies of avi's Google Sheet, and how to sync them |

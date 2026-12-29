@@ -18,7 +18,7 @@ The ROS interfaces, function names, serial protocol and database below are the p
 
 **X length:** the design was first described with about 2.5 m of X travel. A later description gives a 4 m axis: a 3 m bed with 0.5 m of free space at each end, so the gantry can leave the bed. The final travel is an [open question](open-questions.md).
 
-The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own HY VFD (S_VFD_A, S_VFD_B) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor is out of scope for now.
+The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own HY VFD (S_VFD_A, S_VFD_B) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor will be added at the end, see [power.md](power.md).
 
 **Design principles**
 
