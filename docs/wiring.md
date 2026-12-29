@@ -17,6 +17,8 @@ These tables come from the [wiring workbook](files/CNC_wiring_list_with_pins.xls
 
 Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 V. The limit switch signal uses the NC and COM terminals.
 
+**Optocoupler board tags:** both sides use the sensor's name, with `_OPTO_IN` on the 24 V side and `_OPTO_OUT` on the 3.3 V side. For example, `PS_X3_OPTO_IN` and `PS_X3_OPTO_OUT`. The Google Sheet does not list these tags.
+
 ## X axis
 
 **Motors to drivers**

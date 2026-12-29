@@ -39,6 +39,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Emergency stop cuts power on the AC side | Shown on drawing v1.3 |
 | All sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
 | The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
+| Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | Rivet VFD run signals and solenoids go through a relay module | – |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
 
@@ -50,7 +51,7 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - Three NC contacts on every limit switch and pendant e-stop: two for the relay, one for status.
 - A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
 - 24 V power-off brakes on the Z axes.
-- 74ACT245 buffers for the driver signals, and opto-isolators for all 24 V inputs.
+- 74ACT245 buffers for the driver signals, and opto-isolators for the 24 V inputs on Ctrl_B.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
 - The Z sensor self-checks and the cable sizes.
 - The distribution board in [docs/power.md](docs/power.md), including all breaker sizes.
