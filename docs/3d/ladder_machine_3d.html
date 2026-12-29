@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ladder machine animation</title>
+<meta name="claude:search" content="Interactive 3D animation of the Automated Ladder Machine, a gantry CNC that drills and rivets an aluminium ladder, with rivets fed through tubes. Viewers play, pause, scrub and orbit the model while a panel shows the current event and all seven axis positions. Yellow gantry on a petrol-green ground. Also called a CNC simulation or machine digital mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{--g:#0f5a5f;--p:#0a4146;--l:#2b7177;--y:#ffcb2e;--a:#ff8a66;--b:#8bd8ff;color-scheme:dark;margin:0;background:var(--p);color:#fff;font:16px/1.45 Barlow,"Segoe UI",sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) 340px;overflow-x:clip}
+h1,h2{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:32px}h2{font-size:26px}
+#view{position:relative;overflow:hidden;background:var(--g);min-height:0}
+#view canvas{display:block;position:absolute;inset:0;touch-action:none}
+#view h1{position:absolute;inset:0 0 auto;padding:18px 20px 34px;background:linear-gradient(#062f33e6,#062f3300);pointer-events:none}
+#msg{position:absolute;inset:auto 20px 50%;text-align:center}
+.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:600;line-height:1.15;background:#062f33e0;padding:4px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;will-change:transform}
+.tag.a{background:var(--a);color:#2b0c03}.tag.b{background:var(--b);color:#04202e}.tag.x{background:var(--y);color:#2c2200}
+#cams{position:absolute;right:12px;bottom:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+button{font:600 15px Barlow,sans-serif;color:#fff;background:#0a4146;border:1px solid #3f8a90;border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#13595f}button[aria-pressed=true]{background:#fff;color:#0a4146;border-color:#fff}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+aside{padding:16px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:13px}
+aside>*{flex:none}#now{min-height:128px}#now p{margin:8px 0 0}#stop{color:#bfe0e2;font-weight:500}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+ol li{padding:3px 10px;border-radius:4px;color:#bfe0e2}
+ol li.on{background:var(--y);color:#2c2200;font-weight:600}ol li.done{color:#fff}
+ol li.done::after{content:"done";float:right;font-size:14px;color:#bfe0e2}
+  .ax span{white-space:nowrap}.ax{display:grid;grid-template-columns:104px 1fr 70px;gap:10px;align-items:center;font-size:15px;line-height:1.6}
+.ax i{height:8px;background:#062f33;border-radius:4px;overflow:hidden}.ax i b{display:block;height:100%;width:100%;transform-origin:0 0;background:var(--c)}
+.ax span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#lock{padding:9px 12px;border-radius:6px;font-weight:600;background:#062f33}
+#lock.ok{background:#d8f5e4;color:#07402a}
+.note{font-size:14px;color:#cfe6e7;margin:0}
+footer{grid-column:1/-1;display:flex;gap:12px;align-items:center;padding:10px 20px;background:#062f33}
+#play{min-width:86px;background:var(--y);color:#2c2200;border-color:var(--y)}
+#bar{flex:1;height:44px;margin:0;accent-color:var(--y);cursor:pointer}
+#time{font-variant-numeric:tabular-nums;white-space:nowrap}
+#speed{display:flex;gap:4px}#speed button{padding:0 11px}
+@media(max-width:860px){html,body{height:auto}body{display:flex;flex-direction:column}#view{flex:none}aside{order:3}#view{height:56vh;min-height:330px}#view h1{font-size:26px;padding:12px 16px 26px}
+footer{position:sticky;bottom:0;order:2;z-index:2;flex-wrap:wrap;padding:8px 16px}#bar{order:5;flex:1 0 100%;height:32px}#time{flex:1}aside{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+footer{gap:8px}#play{min-width:74px;padding:0 10px}#time{font-size:14px}#speed button{padding:0 7px;min-width:38px}#cams{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}#cams button{flex:none;padding:0 11px}}
+</style></head><body>
+<main id="view"><h1>Automated Ladder Machine</h1><p id="msg">Loading the 3D model…</p>
+<div id="cams" role="group" aria-label="Camera"></div></main>
+<aside>
+<section id="now" aria-label="Current event"><div id="stop"></div><h2 id="ev"></h2><p id="tx"></p></section>
+<ol id="steps" aria-label="Steps at one stop"></ol>
+<section aria-label="Axis positions"><div id="axes"></div></section>
+<div id="lock"></div>
+<p class="note">Assumed: part shapes, tool spacing, the ladder, hole positions, when the rivet goes through the tube, and the X0 and X2 checks. Rivet timing is real at 1×. Axis moves are faster than the real machine.</p>
+</aside>
+<footer><button id="play">Pause</button><input id="bar" type="range" min="0" max="1000" value="0" step="any" aria-label="Position in the job"><span id="time"></span><div id="speed" role="group" aria-label="Speed"></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+/* ---------- job: list of events, each moves the state to a new pose ---------- */
+// lengths in metres. World: x = X axis, z = Y axis across the gantry, y = up
+const OFF=.085, TX=-.24, HOLES=[...Array(9)].map((_,i)=>.3+i*.3), RA=.45, RB=1.05, X0=.1, YA0=.15, YB0=1.35, DOWN=.165;
+const start={x:1.4,ya:.45,yb:1.05,za1:.05,za2:.08,zb1:.06,zb2:.04,arm:0,get:0,lid:0,punch:0};
+const segs=[];let last={...start},T=0;
+const add=(d,to,ev,tx,o={})=>{const s={t:T,d,from:last,to:{...last,...to},ev,tx,stop:-1,...o};segs.push(s);last=s.to;T+=d};
+const up={za1:0,za2:0,zb1:0,zb2:0};
+add(1.2,{},'Power on','The machine does not know where its axes are, so it must home first.');
+add(2,up,'Home Z','All four Z units move up until their upper sensors trigger. X and Y stay locked until then.');
+add(2.2,{ya:YA0,yb:YB0},'Home Y','Plate A goes left to P_YA1 and plate B goes right to P_YB1.');
+add(2.6,{x:X0},'Home X','The gantry goes to the start of the bed, sensor P_X1.');
+HOLES.forEach((h,i)=>{const o=(step,m)=>({stop:i,step,...m});
+ add(i?1.1:1.4,{x:h-TX},'Move X','The gantry moves first. All Z units stay up.',o(0));
+ add(1,{ya:RA-OFF,yb:RB-OFF},'Move Y','Y_A and Y_B move together and put the spindles over the holes.',o(1));
+ add(.8,{za2:DOWN-.045,zb2:DOWN-.045},'Spindle down','Motors Z_A_2 and Z_B_2 lower the spindles.',o(2));
+ add(1.3,{za2:DOWN,zb2:DOWN},'Drill','Both spindles drill through the aluminium.',o(2,{drill:1}));
+ add(.8,{za2:0,zb2:0},'Spindle up','Up until the upper sensors P_ZA1 and P_ZB1 trigger.',o(2));
+ add(.8,{ya:RA+OFF,yb:RB+OFF},'Move Y','The plates shift sideways, so the rivet guns are over the new holes.',o(3));
+ add(.8,{za1:DOWN,zb1:DOWN},'Rivet gun down','Motors Z_A_1 and Z_B_1 lower the rivet guns.',o(4));
+ add(1,{arm:1,lid:1},'Load rivet','At the rivet machine, Y2 and Y4 on for 1\u00a0s: the arm moves forward and the chamber opens.',o(4));
+ add(2,{lid:0,get:1},'Load rivet','Y4 off, Y3 on for 2 s: the rivet leaves the chamber and goes through the tube to the gun.',o(4));
+ add(.3,{arm:0,get:0},'Rivet loaded','Y3 and Y2 off. Sensor X2 confirms that the rivet is loaded.',o(4));
+ add(.5,{punch:1},'Punch','The punch solenoid in the gun fires the rivet, 0.5\u00a0s. Sensor X0 confirms it.',o(4,{fire:1}));
+ add(.8,{za1:0,zb1:0,punch:0},'Rivet gun up','Up until the upper sensors P_ZA3 and P_ZB3 trigger.',o(4));
+});
+add(1.6,{ya:YA0,yb:YB0},'Return Y','The job is finished. Both plates go back to their home sides.');
+add(3,{x:X0},'Return X','The gantry goes back to the start of the bed.');
+add(2.5,{},'Job done','18 holes drilled and 18 rivets set. Ready for the next ladder.');
+const KEYS=Object.keys(start),ease=u=>u*u*(3-2*u),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const segAt=t=>{let i=segs.length-1;while(i&&segs[i].t>t)i--;return segs[i]};
+const drilled=HOLES.map((_,i)=>{const s=segs.find(s=>s.stop===i&&s.drill);return s.t+s.d*.55}),fired=HOLES.map((_,i)=>{const s=segs.find(s=>s.stop===i&&s.fire);return s.t+.15});
+const pose=t=>{const s=segAt(t),u=clamp((t-s.t)/s.d),k=s.drill?u:s.fire?clamp(u*4):ease(u),p={seg:s,u};KEYS.forEach(n=>p[n]=s.from[n]+(s.to[n]-s.from[n])*k);
+ if(s.to.lid)p.arm=ease(clamp(u*2)),p.lid=ease(clamp(u*2));return p};
+
+/* ---------- panel ---------- */
+const STEPS=['Move X','Move Y to the holes','Drill A and B','Shift Y to the rivet guns','Rivet A and B'];
+$('steps').innerHTML=STEPS.map(s=>`<li>${s}</li>`).join('');
+const AX=[['X gantry','x',X0,HOLES[8]-TX,'--y'],['Y_A plate','ya',YA0,YA0+1,'--a'],['Y_B plate','yb',YB0,YB0-1,'--b'],['Z_A_1 rivet','za1',0,.19,'--a'],['Z_A_2 spindle','za2',0,.19,'--a'],['Z_B_1 rivet','zb1',0,.19,'--b'],['Z_B_2 spindle','zb2',0,.19,'--b']];
+$('axes').innerHTML=AX.map(a=>`<div class="ax"><span>${a[0]}</span><i><b style="--c:var(${a[4]})"></b></i><span></span></div>`).join('');
+const rows=[...$('axes').children].map(r=>[r.querySelector('b'),r.lastElementChild]),lis=[...$('steps').children];
+const put=(e,v)=>{if(e.textContent!==v)e.textContent=v};
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+let t=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,speed=1,cam='Whole machine',labels=true;
+function panel(p){const s=p.seg;put($('ev'),s.ev);put($('tx'),s.tx);
+ put($('stop'),s.stop>=0?`Stop ${s.stop+1} of ${HOLES.length}`:s.t<10?'Start-up':'End of job');
+ lis.forEach((l,i)=>{l.className=s.stop<0?'':i<s.step?'done':i===s.step?'on':''});
+ AX.forEach((a,i)=>{const v=p[a[1]];rows[i][0].style.transform=`scaleX(${clamp((v-a[2])/(a[3]-a[2]))})`;put(rows[i][1],Math.round(Math.abs(v-a[2])*1000)+' mm')});
+ const ok=['za1','za2','zb1','zb2'].every(k=>p[k]<.002);$('lock').className=ok?'ok':'';put($('lock'),ok?'All Z units up: X and Y may move':'A Z unit is down: X and Y locked');
+ $('bar').value=t/T*1000;put($('time'),fmt(t)+' / '+fmt(T));put($('play'),playing?'Pause':t>=T?'Replay':'Play')}
+
+/* ---------- 3D ---------- */
+let draw=()=>{},goCam=()=>{};
+function scene3d(){
+const T3=THREE,view=$('view'),r=new T3.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T3.sRGBEncoding;r.toneMapping=T3.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=T3.PCFSoftShadowMap;view.prepend(r.domElement);
+const sc=new T3.Scene(),BG=new T3.Color('#1d7b80').convertSRGBToLinear();sc.background=BG;sc.fog=new T3.Fog(BG,7,17);
+{ // soft studio light for the metal
+ const e=new T3.Scene(),g=new T3.BoxGeometry();const bx=(c,k,p,s)=>{const m=new T3.Mesh(g,new T3.MeshBasicMaterial({color:new T3.Color(c).multiplyScalar(k),side:2}));m.position.set(...p);m.scale.set(...s);e.add(m)};
+ bx('#5d8f92',.55,[0,0,0],[20,20,20]);bx('#fff',7,[0,9,0],[9,.2,4]);bx('#fff',4,[-9,3,3],[.2,5,5]);bx('#ffe9c0',3,[5,4,-9],[6,4,.2]);
+ sc.environment=new T3.PMREMGenerator(r).fromScene(e,.04).texture}
+const sun=new T3.DirectionalLight('#fff3dc',1.7);sun.position.set(-2.2,5.5,3.1);sun.target.position.set(1.5,.6,.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-3,right:3,top:2.9,bottom:-2.9,near:1,far:12});sun.shadow.bias=-.0004;sun.shadow.normalBias=.01;sc.add(sun,sun.target);
+const L=c=>new T3.Color(c).convertSRGBToLinear();const M=(c,m=0,ro=.5)=>new T3.MeshStandardMaterial({color:L(c),metalness:m,roughness:ro}),mat={yellow:M('#f6b80a',.05,.42),dark:M('#23292d',.3,.5),steel:M('#c9d0d4',.95,.25),alu:M('#dfe4e6',.85,.38),bed:M('#8f9ba0',.6,.5),a:M('#f2643c',.05,.45),b:M('#48b5ee',.05,.45),black:M('#111417',.2,.6),copper:M('#c4622d',.9,.35),tube:new T3.MeshStandardMaterial({color:L('#e8fbff'),transparent:true,opacity:.62,roughness:.15,depthWrite:false}),brass:M('#e2b04a',.9,.3),hose:M('#2f7fd0',0,.4),glass:new T3.MeshStandardMaterial({color:'#dff4f5',transparent:true,opacity:.35,roughness:.1}),hole:new T3.MeshBasicMaterial({color:'#050708'})};
+const mesh=(p,g,m,x,y,z,sh=1)=>{const o=new T3.Mesh(g,m);o.position.set(x,y,z);o.castShadow=!!sh;o.receiveShadow=true;p.add(o);return o};
+const box=(p,m,w,h,d,x,y,z)=>mesh(p,new T3.BoxGeometry(w,h,d),m,x,y,z);
+const cyl=(p,m,rt,rb,h,x,y,z,ax)=>{const o=mesh(p,new T3.CylinderGeometry(rt,rb,h,28),m,x,y,z);if(ax==='x')o.rotation.z=Math.PI/2;if(ax==='z')o.rotation.x=Math.PI/2;return o};
+const grp=(p,x=0,y=0,z=0)=>{const g=new T3.Group();g.position.set(x,y,z);p.add(g);return g};
+const tube=(p,m,pts,rad)=>mesh(p,new T3.TubeGeometry(new T3.CatmullRomCurve3(pts.map(q=>new T3.Vector3(...q))),24,rad,8),m,0,0,0);
+// floor
+{const f=mesh(sc,new T3.PlaneGeometry(60,60),M('#1b7277',0,.95),1.5,0,.75,0);f.rotation.x=-Math.PI/2;
+ const m=M('#f6b80a',0,.8);for(const z of[-.55,2.05])box(sc,m,5.2,.004,.06,1.5,.002,z);for(const x of[-1.1,4.1])box(sc,m,.06,.004,2.66,x,.002,.75)}
+// frame, bed and X rails: rails run 0.5 m past the bed at each end
+const RAIL=.86;for(const z of[-.075,.035,1.52])box(sc,mat.steel,4.1,.03,.032,1.5,.825,z);for(const z of[-.02,1.52]){box(sc,mat.dark,4.1,.14,z<0?.21:.12,1.5,.74,z);for(const x of[-.45,.85,2.15,3.45]){box(sc,mat.dark,.1,.67,.1,x,.335,z);box(sc,mat.black,.17,.02,.17,x,.01,z)}}
+for(const x of[-.45,.85,2.15,3.45])box(sc,mat.dark,.07,.08,1.5,x,.32,.75);
+box(sc,mat.dark,3,.08,.84,1.5,.7,.75);for(const x of[.25,1.5,2.75])for(const z of[.42,1.08])box(sc,mat.dark,.09,.66,.09,x,.33,z);
+for(let i=0;i<8;i++)box(sc,mat.bed,3,.03,.094,1.5,.755,.75+(i-3.5)*.104);
+// ladder
+const TOP=.85;for(const z of[RA,RB]){box(sc,mat.alu,2.84,.055,.07,1.5,TOP-.0275,z);for(const x of[.12,2.88])box(sc,mat.black,.05,.062,.078,x,TOP-.0275,z);for(const x of[.55,1.5,2.45])box(sc,mat.a.clone(),.05,.03,.03,x,.785,z+(z<.75?-.055:.055)).material.color.copy(L('#d9c37a'))}
+HOLES.forEach(h=>cyl(sc,mat.alu,.016,.016,RB-RA-.06,h,TOP-.027,.75,'z'));
+const holes=[],rivs=[];HOLES.forEach((h,i)=>[RA,RB].forEach(z=>{const o=cyl(sc,mat.hole,.0075,.0075,.002,h,TOP+.0004,z);o.castShadow=false;holes.push([o,i]);const g=grp(sc,h,TOP,z);const d=mesh(g,new T3.SphereGeometry(.0125,20,10,0,7,0,Math.PI/2),mat.brass,0,0,0);d.scale.y=.55;rivs.push([g,i])}));
+// gantry
+const G=grp(sc),BY=1.6;for(const z of[-.02,1.52]){for(const q of z<0?[-.075,.035]:[1.52])for(const x of[-.12,.12])box(G,mat.black,.1,.05,.07,x,RAIL-.005,q);box(G,mat.dark,.36,.03,z<0?.21:.13,0,RAIL+.03,z);box(G,mat.yellow,.2,.72,.09,.02,1.24,z);box(G,mat.yellow,.3,.1,.1,.01,.93,z)}
+box(G,mat.yellow,.16,.24,1.7,.03,BY,.75);for(const y of[-.07,.07])box(G,mat.steel,.02,.022,1.5,-.06,BY+y,.75);
+// one ball screw per plate, above each other so their zones can overlap
+const scr=[[.022,.52],[-.022,.98]].map(([y,z])=>cyl(G,mat.steel,.009,.009,1.02,-.068,BY+y,z,'z'));
+for(const[s,m]of[[-1,mat.a],[1,mat.b]]){const z=.75+s*.9;box(G,mat.black,.06,.06,.1,-.066,BY-s*.022,z);box(G,m,.064,.064,.02,-.066,BY-s*.022,z+s*.05)}
+box(G,mat.black,.12,.12,.19,.02,.96,-.2);box(G,mat.yellow,.13,.13,.025,.02,.96,-.095);box(G,mat.dark,.07,.05,.05,.02,1.04,-.22);
+{const c=grp(G);for(let i=0;i<30;i++)box(c,mat.black,.07,.045,.042,.05,BY+.15,.03+i*.0497)}
+// tool plates
+let INLET;function plate(side){const m=mat[side],P=grp(G,-.085,0,0);
+ box(P,m,.022,.5,.3,-.012,BY-.02,0);for(const y of[-.07,.07])for(const z of[-.09,.09])box(P,mat.dark,.03,.04,.07,.01,BY+y,z);
+ const unit=(z,kind)=>{const U=grp(P,0,0,z);box(U,mat.black,.075,.09,.075,-.06,BY+.33,0);box(U,mat.steel,.075,.012,.075,-.06,BY+.281,0);box(U,m,.09,.018,.09,-.055,BY+.266,0);box(U,mat.dark,.02,.08,.06,-.02,BY+.24,0);
+  cyl(U,mat.steel,.007,.007,.5,-.05,BY+.01,0);for(const q of[-.045,.045])box(U,mat.steel,.014,.5,.012,-.03,BY-.02,q);
+  const led=mesh(U,new T3.SphereGeometry(.011,14,10),new T3.MeshStandardMaterial({color:'#1b3a2c',emissive:'#33ff99',emissiveIntensity:0}),-.034,BY+.2,.062*Math.sign(z));box(U,mat.black,.02,.04,.022,-.024,BY+.178,.062*Math.sign(z));
+  const Z=grp(U);box(Z,mat.dark,.022,.2,.12,-.075,BY-.09,0);const X=TX+.085; // tool centre line
+  if(kind==='spindle'){for(const y of[-.03,-.15])box(Z,mat.dark,.12,.035,.125,-.13,BY+y,0);cyl(Z,mat.steel,.05,.05,.27,X,BY-.1,0);cyl(Z,m,.0505,.0505,.05,X,BY-.09,0);cyl(Z,mat.black,.05,.044,.03,X,BY+.05,0);cyl(Z,mat.steel,.034,.05,.035,X,BY-.252,0);
+   const S=grp(Z,X,0,0);cyl(S,mat.dark,.02,.02,.05,0,BY-.29,0).geometry=new T3.CylinderGeometry(.022,.019,.05,6);const tip=TOP+.12;const L=BY-.31-tip;cyl(S,mat.steel,.0062,.0062,L-.01,0,BY-.31-(L-.01)/2,0);cyl(S,mat.steel,.0062,.0005,.01,0,tip+.005,0);for(let i=0;i<14;i++){const f=box(S,mat.black,.0136,.0035,.003,0,tip+.02+i*.013,0);f.rotation.set(.5,i*.9,0)}
+   for(const q of[-.02,.02])tube(Z,mat.hose,[[X,BY+.06,q],[X-.02,BY+.17,q*1.4],[-.03,BY+.3,q*2.3],[.07,BY+.2,q*2.6]],.0065);return{Z,S,led}}
+  box(Z,mat.dark,.09,.04,.1,-.12,BY-.1,0);cyl(Z,mat.steel,.036,.036,.2,X,BY-.12,0);cyl(Z,m,.041,.041,.045,X,BY-.05,0);
+  const tip=TOP+.12;cyl(Z,mat.dark,.03,.017,.07,X,BY-.255,0);const L=BY-.29-tip;cyl(Z,mat.steel,.016,.013,L,X,tip+L/2,0);
+  const pun=grp(Z);cyl(pun,mat.brass,.012,.012,.09,X,BY+.045,0);cyl(pun,mat.black,.02,.02,.014,X,BY+.095,0);
+  for(let i=0;i<7;i++)cyl(Z,mat.copper,.0385,.0385,.006,X,BY-.1-i*.011,0);
+  const neck=grp(Z,X,tip+.17,0);neck.rotation.z=.55;cyl(neck,mat.dark,.014,.014,.13,0,.065,0);cyl(neck,m,.018,.018,.022,0,.13,0);INLET=[X-Math.sin(.55)*.14,tip+.17+Math.cos(.55)*.14];
+  return{Z,led,pun}};
+ const sp=unit(OFF,'spindle'),rg=unit(-OFF,'rivet');return{P,sp,rg}}
+const A=plate('a'),B=plate('b');
+// chips while drilling
+const chips=[];for(const z of[RA,RB])for(let i=0;i<22;i++){const c=box(sc,mat.alu,.006,.002,.003,0,0,z);chips.push([c,z,i])}
+// control cabinet, light tower, e-stop relay: placed for illustration
+{const c=grp(sc,2.35,0,-1.05);box(c,M('#e9eeef',.1,.5),.8,1.5,.36,0,.8,0);box(c,mat.dark,.8,.06,.36,0,.03,0);box(c,mat.black,.004,1.42,.01,0,.8,.182);box(c,mat.black,.02,.14,.02,.05,.85,.19);cyl(c,mat.yellow,.04,.04,.02,-.25,1.3,.19,'z');cyl(c,M('#d3201b'),.026,.026,.04,-.25,1.3,.21,'z')}
+const feeder=(fx,m)=>{const F=grp(sc,fx,0,-1.05);box(F,M('#e9eeef',.1,.5),.36,.78,.34,0,.43,0);box(F,mat.dark,.36,.05,.34,0,.025,0);box(F,m,.004,.1,.34,-.181,.7,0);box(F,mat.dark,.4,.02,.38,0,.83,0);
+ mesh(F,new T3.BoxGeometry(.15,.14,.2),mat.glass,.08,.91,0,0);for(let i=0;i<34;i++){const v=cyl(F,mat.brass,.0065,.0065,.026,.08+Math.sin(i*2.4)*.055,.85+(i%5)*.014,Math.cos(i*3.1)*.08);v.rotation.set(i,0,i*2)}
+ const lid=grp(F,.157,.986,0);box(lid,m,.16,.01,.21,-.08,0,0);for(const z of[-.13,.13])box(F,mat.dark,.03,.36,.02,.0,1.02,z);box(F,mat.steel,.3,.02,.02,-.02,1.2,.13);box(F,mat.steel,.3,.02,.02,-.02,1.2,-.13);
+ const rod=grp(F,-.12,0,0);box(rod,m,.05,.03,.29,0,1.225,0);const grip=grp(rod);cyl(grip,mat.steel,.011,.011,.12,0,1.15,0);cyl(grip,mat.dark,.018,.012,.03,0,1.08,0);
+ cyl(F,mat.dark,.03,.03,.06,-.12,.87,0);cyl(F,m,.016,.016,.03,-.12,.915,0);return{lid,rod,grip,x:fx-.12}};
+const FA=feeder(1.05,mat.a),FB=feeder(1.55,mat.b);
+// rivet tubes: rebuilt when the machine moves
+const hoses=[[FA,'ya','za1'],[FB,'yb','zb1']].map(([f,y,z],i)=>{const o=mesh(sc,new T3.BufferGeometry(),mat.tube,0,0,0,0),riv=cyl(sc,mat.brass,.0075,.0075,.03,0,0,0);let key='',c;
+ return p=>{const k=[p.x,p[y],p[z]].join();if(k!==key){key=k;const gx=p.x-.085+INLET[0],gy=INLET[1]-p[z],gz=p[y]-OFF,tx=p.x-.02;
+  c=new T3.CatmullRomCurve3([[f.x,.92,-1.05],[f.x-.02,1.25,-1.04],[f.x+(tx-f.x)*.45,1.95+i*.05,-.75],[tx,2.12+i*.05,-.2],[tx-.06,2.13+i*.04,gz*.55],[gx-.05,1.95,gz],[gx-.05,gy+.18,gz],[gx,gy,gz]].map(q=>new T3.Vector3(...q)));o.geometry.dispose();o.geometry=new T3.TubeGeometry(c,72,.012,8)}
+  const u=(p.get-.3)/.7;riv.visible=p.seg.to.get===1&&u>0&&u<1;if(riv.visible){c.getPointAt(1-1+u,riv.position);const d=c.getTangentAt(u);riv.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0),d)}}});
+const lamps=['#ff3b30','#ffb300','#2ee06f'].map((c,i)=>{const m=new T3.MeshStandardMaterial({color:L(c),emissive:L(c),emissiveIntensity:.05,roughness:.4});cyl(G,m,.026,.026,.05,.04,BY+.33-i*.055,1.55);return m});cyl(G,mat.black,.01,.01,.12,.04,BY+.16,1.55);
+
+/* camera */
+const cm=new T3.PerspectiveCamera(36,1,.02,60),ct=new T3.OrbitControls(cm,r.domElement);ct.enableDamping=true;ct.dampingFactor=.09;ct.maxPolarAngle=1.54;ct.minDistance=.35;ct.maxDistance=9;
+const fit=()=>Math.max(1,1.45/cm.aspect); // step back on narrow screens
+const CAMS={'Whole machine':()=>[[1.45,1.06,.45],[-3.1,1.75,2.2]],'Tools close-up':p=>[[p.x-.15,1.24,.75],[-1.55,.32,.4],1],'Plate A':p=>[[p.x-.2,1.17,p.ya],[-.85,.12,-.42],1,'ya'],'From above':()=>[[1.5,.8,.75],[-.6,5.2,.001]],'Rivet machines':()=>[[1.35,.95,-.95],[-1.75,.75,-1.05]],'Side':()=>[[1.5,.95,.75],[-.05,.35,4.6]]};
+let follow=null,anim=null,prev=null;
+goCam=(n,now)=>{const p=pose(t),[g,o,f,k]=CAMS[n](p),q=fit(),to=new T3.Vector3(...g),ps=new T3.Vector3(...o).multiplyScalar(q).add(to);follow=f?{k}:null;prev=p;
+ if(now){ct.target.copy(to);cm.position.copy(ps);anim=null}else anim={u:0,a:ct.target.clone(),b:to,c:cm.position.clone(),d:ps}};
+r.domElement.addEventListener('pointerdown',()=>anim=null);r.domElement.addEventListener('wheel',()=>anim=null,{passive:true});
+/* labels */
+const v=new T3.Vector3(),TAG=[['Gantry, X axis','x',p=>[p.x,1.2,1.56],0,1],['Plate A','a',p=>[p.x-.1,BY+.42,p.ya],0,-1],['Plate B','b',p=>[p.x-.1,BY+.42,p.yb],0,1],['Rivet machine A','a',()=>[1.05,1.24,-1.05],2,-1],['Rivet machine B','b',()=>[1.55,1.24,-1.05],2],['Controllers','',()=>[2.35,1.6,-1.05],2],['X motor','x',p=>[p.x+.02,.96,-.3],0,-1],['Ladder','',()=>[.15,TOP,RB],0],
+['Spindle A · Z_A_2','a',p=>[p.x+TX,1.42-p.za2,p.ya+OFF],1,1],['Rivet gun A · Z_A_1','a',p=>[p.x+TX,1.62-p.za1,p.ya-OFF],1,-1],['Rivet gun B · Z_B_1','b',p=>[p.x+TX,1.62-p.zb1,p.yb-OFF],1,-1],['Spindle B · Z_B_2','b',p=>[p.x+TX,1.47-p.zb2,p.yb+OFF],1,1]].map(a=>{const e=document.createElement('div');e.className='tag '+a[1];e.textContent=a[0];view.insertBefore(e,$('cams'));return[e,...a.slice(2)]});
+let W=1,H=1;const size=()=>{W=view.clientWidth;H=view.clientHeight;r.setSize(W,H);cm.aspect=W/H;cm.updateProjectionMatrix()};
+const ro=new ResizeObserver(()=>{const w=W;size();if(Math.abs(w-W)>40)goCam(cam,true)});size();goCam(cam,true);ro.observe(view);
+draw=(p,dt)=>{G.position.x=p.x;A.P.position.z=p.ya;B.P.position.z=p.yb;scr[0].rotation.y=p.ya*300;scr[1].rotation.y=p.yb*300;
+ const homed=p.seg.stop>=0,spin=homed?t*38:0;
+ [[A,'a'],[B,'b']].forEach(([q,k])=>{const z1=p['z'+k+1],z2=p['z'+k+2],R=q.rg;R.Z.position.y=-z1;q.sp.Z.position.y=-z2;q.sp.S.rotation.y=spin;R.led.material.emissiveIntensity=z1<.002?1.6:0;q.sp.led.material.emissiveIntensity=z2<.002?1.6:0;
+  R.pun.position.y=-.05*p.punch;const f=k==='a'?FA:FB;f.lid.rotation.z=-1.7*p.lid;f.rod.position.x=-.12+.2*p.arm;f.grip.position.y=-.12*(p.get>0&&p.get<.3?Math.sin(p.get/.3*Math.PI):0)});hoses.forEach(h=>h(p));
+ holes.forEach(([o,i])=>o.visible=t>=drilled[i]);rivs.forEach(([o,i])=>{o.visible=t>=fired[i]});
+ const dr=p.seg.drill,hx=p.seg.stop>=0?HOLES[p.seg.stop]:0,age=t-p.seg.t;chips.forEach(([c,z,i])=>{const st=.1+i*.05,q=dr?(age-st):-1;c.visible=q>0&&q<.6;if(c.visible){const an=i*2.4,sp=.1+.05*(i%4);c.position.set(hx+Math.cos(an)*q*sp,Math.max(TOP+.002,TOP+q*(.45+.05*(i%3))-q*q*1.6),z+Math.sin(an)*q*sp);c.rotation.set(q*20,i,q*14)}});
+ const run=p.seg.stop>=0;lamps[0].emissiveIntensity=t<1.2?1.5:.05;lamps[1].emissiveIntensity=!run&&t>=1.2?1.5:.05;lamps[2].emissiveIntensity=run?1.5:.05;
+ if(follow){const dx=p.x-prev.x,dz=follow.k?p[follow.k]-prev[follow.k]:0;v.set(dx,0,dz);if(anim){anim.b.add(v);anim.d.add(v)}else{ct.target.add(v);cm.position.add(v)}}prev=p;
+ if(anim){anim.u=Math.min(1,anim.u+dt/.8);const e=ease(anim.u);ct.target.lerpVectors(anim.a,anim.b,e);cm.position.lerpVectors(anim.c,anim.d,e);if(anim.u===1)anim=null}
+ ct.update();r.render(sc,cm);
+ const near=cm.position.distanceTo(v.set(p.x-.2,1.2,.75))<2.3;TAG.forEach(([e,f,n,sd])=>{v.set(...f(p)).project(cm);const x=(v.x+1)*W/2,y=(1-v.y)*H/2,on=labels&&(n===2||!!n===near)&&v.z<1&&x>30&&x<W-30&&y>52&&y<H-66;e.style.visibility=on?'visible':'hidden';if(on)e.style.transform=`translate(${x}px,${y}px) translate(${sd===-1?'-112%':sd===1?'12%':'-50%'},-110%)`})}
+}
+/* ---------- controls ---------- */
+const set=(b,on)=>b.setAttribute('aria-pressed',on);
+const cams=['Whole machine','Tools close-up','Plate A','Rivet machines','From above','Side'];
+cams.forEach(n=>{const b=document.createElement('button');b.textContent=n;set(b,n===cam);b.onclick=()=>{cam=n;[...$('cams').children].forEach(c=>c.dataset.l||set(c,c===b));goCam(n)};$('cams').append(b)});
+{const b=document.createElement('button');b.textContent='Labels';b.dataset.l=1;set(b,true);b.onclick=()=>set(b,labels=!labels);$('cams').append(b)}
+[.5,1,2,4].forEach(n=>{const b=document.createElement('button');b.textContent=n+'×';set(b,n===1);b.onclick=()=>{speed=n;[...$('speed').children].forEach(c=>set(c,c===b))};$('speed').append(b)});
+$('play').onclick=()=>{if(t>=T)t=0,playing=true;else playing=!playing};
+$('bar').oninput=e=>{t=e.target.value/1000*T};
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}});
+try{scene3d();$('msg').remove()}catch(e){console.error(e);$('msg').textContent='This browser could not start 3D graphics (WebGL). The steps beside this still play.'}
+const start0=d=>{if(d&&d.t>=0){t=Math.min(d.t,T);playing=!!d.playing}};
+const hot=window.claude?.hot;if(hot?.snapshot)hot.snapshot(()=>({t,playing}));if(hot?.ready)hot.ready(start0);else start0(hot?.data);
+let lt=performance.now();const loop=n=>{const dt=Math.min(.1,(n-lt)/1000);lt=n;if(playing){t+=dt*speed;if(t>=T){t=T;playing=false}}const p=pose(t);panel(p);draw(p,dt);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+window.seek=(x,c)=>{t=x;playing=false;if(c){cam=c;goCam(c,true)}};window.job={segs,T};
+}</script></body></html>

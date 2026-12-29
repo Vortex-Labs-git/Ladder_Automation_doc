@@ -94,6 +94,7 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/power.md](docs/power.md) | Proposed distribution board, breakers and DC supplies |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
+| [docs/3d/ladder_machine_3d.html](docs/3d/ladder_machine_3d.html) | 3D animation of the machine. Layout approved by avi; part shapes and sizes are assumptions |
 | [docs/sheets/](docs/sheets/README.md) | CSV copies of avi's Google Sheet, and how to sync them |
 | [CNC_High_level_design.v1.3.png](CNC_High_level_design.v1.3.png) | avi's latest drawing |
 

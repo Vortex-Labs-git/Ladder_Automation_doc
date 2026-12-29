@@ -20,6 +20,14 @@ flowchart TB
     B --> T["2 rivet guns, 2 spindle VFDs<br/>lights, buzzer<br/>2 secondary pendants"]
 ```
 
+## 3D view
+
+[![3D model of the machine](docs/3d/ladder_machine_3d.jpg)](docs/3d/ladder_machine_3d.html)
+
+[docs/3d/ladder_machine_3d.html](docs/3d/ladder_machine_3d.html) is an animation of homing, drilling and riveting. GitHub shows only its code, so download the file and open it in a browser. It needs internet to load the 3D library.
+
+The layout and the event order follow the design. Part shapes, tool spacing, the ladder and the hole positions are assumptions, so do not take sizes from it.
+
 ## Boards
 
 | Name | Hardware | Job |
