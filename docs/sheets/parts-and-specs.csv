@@ -34,8 +34,8 @@ Power Supply for CNC",PSU_1,M_Driver_X, 70V 12A,,
 Power Supply for CNC",PSU_2,M_Driver_Y,48V 16A,,
 ,,Z_A motors power unit,power supply,,PSU_3,M_Driver_Z_A,70V 12A,,
 ,,Z_B motors power unit,power supply,,PSU_4,M_Driver_Z_B,70V 12A,,
-,,"Sensors, limit status contacts, pendant buttons, lights, buzzer",power supply,,PSU_5,,24V 10A,,
-,,"Safty relay, Rivert solenoids",power supply,,PSU_6,,24V 10A,,
+,,"Sensors, limit status contacts, safty relay. 2nd pendeny",power supply,,PSU_5,,24V 10A,,
+,,"indicators, buzzer, main pendent",power supply,,PSU_6,,24V 10A,,
 ,,MCU side 5v operations,power supply,,PSU 7,,12V 10 A,,
 ,,,,,,,,,
 ,,,,,,,,,
@@ -142,8 +142,27 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Secondary Pendent 2 emergency stop,Emergency Stop Button (NC),,PEND_2_ESTOP,"Ctrl_B, ES_RELAY",24V,,Separate contacts for Ctrl_B and the Emergency Stop relay
 ,,,,,,,,,
 ,,,,,,,,,
-,,Main power switch,AC Power,,AC_SW_MAIN,,220V AC,,
-,,Main breaker,AC Power,,CB_MAIN,AC_SW_MAIN,220V AC,,
-,,Motor power supplies breaker,AC Power,,CB_MOTOR,"PSU_1, PSU_2, PSU_3, PSU_4",220V AC,,
-,,VFD breaker,AC Power,,CB_VFD,"S_VFD_A, S_VFD_B, RVT_A_VFD, RVT_B_VFD",,,
-,,Control supplies breaker,AC Power,,CB_CTRL,"Master_Ctrl, PSU_5, PSU_6, PSU 7",220V AC,,
+,,4 pole lockable Main switch,Main Switch,,,,63 A,,
+,,"4 pole, C-curve Main MCB",MCB,,,,40A,,
+,,3 phase +N type 2 surge protector,SPD,,,,,,
+,,3 phase Energy Meter with RS485,Energy meter,,,,40A,,
+,,"K1 and K2, 3 pole with 24V DC",Contactor,,,,40A,,
+,,4 pole RCCB for spindles,RCCB,,RCCB_SPINDLE,"S_VFD_A, S_VFD_B","40A, 100 or 300mA",,Size to confirm
+,,4 pole RCCB for rivet guns,RCCB,,RCCB_RVT,"RVT_A_VFD, RVT_B_VFD","40A, 100 or 300mA",,Size to confirm
+,,2 pole RCCB for motor drivers,RCCB,,RCCB_M,"PSU_1, PSU_2, PSU_3, PSU_4","40A, 100 or 300mA",,Size to confirm
+,,2 pole RCCB for controls,RCCB,,RCCB_C,"Master_Ctrl, PSU_5, PSU_6, PSU 7","40A, 30mA",,"Before K1 and K2, stays on in an emergency stop"
+,,1 pole MCB for spindle A VFD,MCB,,CB_S_VFD_A,S_VFD_A,32A,,Phase L1. Confirm with the VFD input current
+,,1 pole MCB for spindle B VFD,MCB,,CB_S_VFD_B,S_VFD_B,32A,,Phase L2. Confirm with the VFD input current
+,,1 pole MCB for rivet gun A VFD,MCB,,CB_RVT_A,RVT_A_VFD,,,Phase L1. Size needs the VFD model
+,,1 pole MCB for rivet gun B VFD,MCB,,CB_RVT_B,RVT_B_VFD,,,Phase L2. Size needs the VFD model
+,,1 pole MCB for X motor supply,MCB,,CB_PSU_1,PSU_1,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Y motor supply,MCB,,CB_PSU_2,PSU_2,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Z_A motor supply,MCB,,CB_PSU_3,PSU_3,10A,,Phase L3. Size to confirm
+,,1 pole MCB for Z_B motor supply,MCB,,CB_PSU_4,PSU_4,10A,,Phase L3. Size to confirm
+,,1 pole MCB for PC and monitor,MCB,,CB_PC,Master_Ctrl,6A,,Phase L3. Size to confirm
+,,1 pole MCB for control supplies,MCB,,CB_CTRL,"PSU_5, PSU_6, PSU 7",10A,,Phase L3. Size to confirm
+,,EMI filter for spindle A VFD,EMI Filter,,EMI_A,S_VFD_A,32A,,Size to confirm
+,,EMI filter for spindle B VFD,EMI Filter,,EMI_B,S_VFD_B,32A,,Size to confirm
+,,,,,,,,,
+,,Emergency stop reset button,Push Button (NO),,RST_ES,ES_RELAY,24V,,
+,,16 channel relay module,Relay Module,,RLY_B,Ctrl_B,"5V coil, 3.3V signal",,"8 solenoids, 2 rivet VFD run signals, 5 lights, 1 buzzer"
