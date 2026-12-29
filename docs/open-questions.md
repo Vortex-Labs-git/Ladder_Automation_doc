@@ -41,7 +41,6 @@ These decide what to buy or can change the wiring.
 | 21 | Keep the safety relay status input on Ctrl_B (PB12)? | Recommended. PB12 becomes free without it |
 | 22 | Is the main pendant e-stop wired directly to the safety relay? | Drawing v1.2 shows both that line and an ESP32 input |
 | 23 | How does an axis move off a limit switch it has hit? | The open limit keeps the power off, so the relay cannot reset until the switch closes. Decide between moving it by hand with the power locked off and a supervised override |
-| 24 | Are P_ZA1, P_ZA3, P_ZB1 and P_ZB3 the upper sensors? | The parts list calls them "bottom range" sensors. These docs treat them as the sensors just below the top position |
 | 29 | Where does COM of each rivet VFD go: to 0 V or to the relay contact? | The Google Sheet now says 0 V, with no wire tag. [wiring.md](wiring.md#rivet-guns) still has `VFD_RVT_A_COM` and `VFD_RVT_B_COM` going to the relay contact, from the older parts list PDF |
 
 ## Mechanics and software

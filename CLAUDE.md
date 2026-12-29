@@ -42,6 +42,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | Rivet VFD run signals and solenoids go through a relay module | – |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
+| P_ZA1, P_ZA3, P_ZB1 and P_ZB3 are the upper (home) sensors, triggered while the plate is at home. P_ZA2, P_ZA4, P_ZB2 and P_ZB4 detect the maximum travel distance set by the user | Confirmed by avi. The parts sheet still calls the home sensors "bottom range" |
 
 ## Recommendations, not decisions
 
