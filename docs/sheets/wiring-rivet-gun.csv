@@ -1,7 +1,7 @@
 ,,,,,,,,
 ,Pinouts & Wiring Rivet Gun,,,,,,,
 ,Connection ID,Component Tag,Pin / Terminal,Pin / Wire Tag,Connected To,Destination Pin,Notes,Axis / Zone
-,,RVT_A_VFD,SIG / Y5,VFD_RVT_A_Y5,Ctrl_B,PC0,GPIO Write (start OFF): Rivet Gun A VFD SIG. The relay closes SIG/Y5 to COM. Connected to STM32 via relay module,"Z_A-Axis: punch solenoid, X0. Rivet machine A: Y2, Y3, Y4, X2"
+,,RVT_A_VFD,SIG / Y5,VFD_RVT_A_Y5,Ctrl_B,PC0,GPIO Write (start OFF): Rivet Gun A VFD SIG. The relay closes SIG/Y5 to COM. Connected to STM32 via relay module,"Z_A-Axis: punch solenoid, X0. Rivet machine A: VFD, Y2, Y3, Y4, X2"
 ,,,COM,VFD_RVT_A_COM,,Relay contact,"Rivet Gun A VFD COM: other side of the same relay contact as SIG/Y5. Not an MCU pin, not 0V",
 ,,SOL_RVT_A_1,Y2,SOL_RVT_A_Y2,,PC2,GPIO Write (start OFF): Rivet holder move forward and grabs rivet. Connected to STM32 via relay module,
 ,,,COM,-,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,
@@ -15,7 +15,7 @@
 ,,,COM,-,,0 V,Ground 0V: rivet sensor supply return to PSU_5. Not an MCU pin,
 ,,Sensor_RVT_A_2,X2,PS_RVT_A_X2,,PB1,Interrupt (EXTI1): Rivet load full detection sensor (NC). Proposed: connect to STM32 via optocoupler board (0 to 3.3V),
 ,,,COM,-,,0 V,Ground 0V: rivet sensor supply return to PSU_5. Not an MCU pin,
-,,RVT_B_VFD,SIG / Y5,VFD_RVT_B_Y5,Ctrl_B,PC5,GPIO Write (start OFF): Rivet Gun B VFD SIG. The relay closes SIG/Y5 to COM. Connected to STM32 via relay module,"Z_B-Axis: punch solenoid, X0. Rivet machine B: Y2, Y3, Y4, X2"
+,,RVT_B_VFD,SIG / Y5,VFD_RVT_B_Y5,Ctrl_B,PC5,GPIO Write (start OFF): Rivet Gun B VFD SIG. The relay closes SIG/Y5 to COM. Connected to STM32 via relay module,"Z_B-Axis: punch solenoid, X0. Rivet machine B: VFD, Y2, Y3, Y4, X2"
 ,,,COM,VFD_RVT_B_COM,,Relay contact,"Rivet Gun B VFD COM: other side of the same relay contact as SIG/Y5. Not an MCU pin, not 0V",
 ,,SOL_RVT_B_1,Y2,SOL_RVT_B_Y2,,PC7,GPIO Write (start OFF): Rivet holder move forward and grabs rivet. Connected to STM32 via relay module,
 ,,,COM,,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,

@@ -96,7 +96,7 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Z_A plate Rivet Gun,Rivet Gun,,RVT_A,RVT_A_VFD,,Z_A-Axis,
 ,,Z_B plate Rivet Gun,Rivet Gun,,RVT_B,RVT_B_VFD,,Z_B-Axis,
 ,,,,,,,,,
-,,Rivet Gun A VFD,VFD,,RVT_A_VFD,Ctrl_B,,Z_A-Axis,
+,,Rivet Gun A VFD,VFD,,RVT_A_VFD,Ctrl_B,,Rivet machine A,Inside the rivet machine. We only override its signal (SIG/Y5 to COM)
 ,,Rivet Gun A solenoid 1,Solenoid,,SOL_RVT_A_1,Ctrl_B,,Rivet machine A,Rivet holder move forward and grabs rivet
 ,,Rivet Gun A solenoid 2,Solenoid,,SOL_RVT_A_2,Ctrl_B,,Rivet machine A,Get rivet from chamber
 ,,Rivet Gun A solenoid 3,Solenoid,,SOL_RVT_A_3,Ctrl_B,,Rivet machine A,Open chamber
@@ -104,7 +104,7 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Rivet Gun A load sensor,Rivet Sensor (NC),,Sensor_RVT_A_2,Ctrl_B,,Rivet machine A,Rivet load full detection sensor
 ,,Rivet Gun A punch solenoid,Solenoid,,SOL_RVT_A_4,Ctrl_B,,Z_A-Axis,
 ,,,,,,,,,
-,,Rivet Gun B VFD,VFD,,RVT_B_VFD,Ctrl_B,,Z_B-Axis,
+,,Rivet Gun B VFD,VFD,,RVT_B_VFD,Ctrl_B,,Rivet machine B,Inside the rivet machine. We only override its signal (SIG/Y5 to COM)
 ,,Rivet Gun B solenoid 1,Solenoid,,SOL_RVT_B_1,Ctrl_B,,Rivet machine B,Rivet holder move forward and grabs rivet
 ,,Rivet Gun B solenoid 2,Solenoid,,SOL_RVT_B_2,Ctrl_B,,Rivet machine B,Get rivet from chamber
 ,,Rivet Gun B solenoid 3,Solenoid,,SOL_RVT_B_3,Ctrl_B,,Rivet machine B,Open chamber

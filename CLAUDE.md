@@ -45,9 +45,9 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
 | Each rivet gun has 4 solenoids, `SOL_RVT_A_1` to `_4` and `SOL_RVT_B_1` to `_4` | As in the parts sheet and drawing v1.3. Solenoid 4 is R_punch |
-| Solenoids 1 to 3 (Y2, Y3, Y4) and the load sensor (X2) are in the rivet machine near the controllers. The punch solenoid and the fired sensor (X0) are on the gun | Only those two need cables to the Z plate |
+| The rivet VFD, solenoids 1 to 3 (Y2, Y3, Y4) and the load sensor (X2) are in the rivet machine near the controllers. The punch solenoid and the fired sensor (X0) are on the gun | Only those two need cables to the Z plate |
 | The punch solenoid replaces the manual press in avi's rivet process note | For now. It may become a stepper motor later |
-| Rivet VFD signals and solenoids go through a relay module. For the VFD, the relay contact only closes SIG/Y5 to COM | COM goes to the relay contact, not to 0 V |
+| Rivet VFD signals and solenoids go through a relay module. For the VFD, the relay contact only closes SIG/Y5 to COM | The VFD is part of the rivet machine, which is one unit. We only override its signal. COM goes to the relay contact, not to 0 V |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
 | P_ZA1, P_ZA3, P_ZB1 and P_ZB3 are the upper (home) sensors, triggered while the plate is at home. P_ZA2, P_ZA4, P_ZB2 and P_ZB4 detect the maximum travel distance set by the user | X and Y move only when every Z plate is at home |
 | No separate travel limit in Z homing. If the home sensor never triggers, the top limit switch causes an emergency stop | The limit switches already cover this |

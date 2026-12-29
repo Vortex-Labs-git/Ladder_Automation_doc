@@ -199,7 +199,7 @@ draw=(p,dt)=>{G.position.x=p.x;A.P.position.z=p.ya;B.P.position.z=p.yb;scr[0].ro
  if(follow){const dx=p.x-prev.x,dz=follow.k?p[follow.k]-prev[follow.k]:0;v.set(dx,0,dz);if(anim){anim.b.add(v);anim.d.add(v)}else{ct.target.add(v);cm.position.add(v)}}prev=p;
  if(anim){anim.u=Math.min(1,anim.u+dt/.8);const e=ease(anim.u);ct.target.lerpVectors(anim.a,anim.b,e);cm.position.lerpVectors(anim.c,anim.d,e);if(anim.u===1)anim=null}
  ct.update();r.render(sc,cm);
- const near=cm.position.distanceTo(v.set(p.x-.2,1.2,.75))<2.3;TAG.forEach(([e,f,n,sd])=>{v.set(...f(p)).project(cm);const x=(v.x+1)*W/2,y=(1-v.y)*H/2,on=labels&&(n===2||!!n===near)&&v.z<1&&x>30&&x<W-30&&y>52&&y<H-66;e.style.visibility=on?'visible':'hidden';if(on)e.style.transform=`translate(${x}px,${y}px) translate(${sd===-1?'-112%':sd===1?'12%':'-50%'},-110%)`})}
+ const near=cm.position.distanceTo(v.set(p.x-.2,1.2,.75))<2.3;TAG.forEach(([e,f,n,sd])=>{v.set(...f(p)).project(cm);const x=(v.x+1)*W/2,y=(1-v.y)*H/2,on=labels&&(n===2||!!n===near)&&v.z<1&&x>30&&x<W-30&&y>52&&y<H-66;e.style.visibility=on?'visible':'hidden';if(on)e.style.transform=`translate(${x}px,${y}px) translate(${sd===-1&&x>135?'-112%':sd===-1?'12%':sd===1?'12%':'-50%'},-110%)`})}
 }
 /* ---------- controls ---------- */
 const set=(b,on)=>b.setAttribute('aria-pressed',on);

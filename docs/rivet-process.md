@@ -10,6 +10,9 @@ How one rivet gun loads and fires a rivet. It comes from avi's note, [rivet_mach
 | --- | --- |
 | Punch solenoid, solenoid 4 | Solenoids 1, 2 and 3 (Y2, Y3, Y4) |
 | Fired sensor X0 | Load sensor X2 |
+| – | Rivet VFD |
+
+The rivet machine is one unit with its own VFD inside. Ctrl_B only overrides the VFD signal, by closing SIG/Y5 to COM.
 
 ## Signals
 
