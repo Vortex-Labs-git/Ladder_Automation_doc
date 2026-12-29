@@ -12,8 +12,7 @@ These decide what to buy or can change the wiring.
 | 2 | Will the limit switches and e-stop buttons have 3 NC contacts? | The parts list shows fewer | 3 NC with a two-channel relay |
 | 3 | Will the Z axes get brakes? | A raised plate can fall when power is cut. A brake also needs a control output, and no pin is reserved | Recommended, not in the parts list |
 | 4 | What is the Y terminal number of the punch solenoid, `SOL_RVT_A_4` and `SOL_RVT_B_4`? | The other solenoids are on Y2, Y3 and Y4. Only the label is open, the pins PC4 and PC9 are settled | Called SIG for now |
-| 32 | Does Y5 shorted to COM stop the rivet VFD or run it? | The [process note](rivet-process.md) says "VFD off / short with common". If it stops the VFD, a relay that is off lets it run, and Ctrl_B cannot stop it by switching its outputs off | Run signal, not confirmed |
-| 33 | Is the rivet fired sensor, `Sensor_RVT_A_1` and `Sensor_RVT_B_1` (X0), NO or NC? | The process note says NO, a magnetic switch that shorts to COM. The parts sheet says NC. It decides the interrupt edge and what a broken wire looks like | NC, as in the parts sheet |
+| 32 | Does closing SIG/Y5 to COM stop the rivet VFD or run it? | The wiring is decided: the relay closes the two. The [process note](rivet-process.md) calls this "VFD off". If it stops the VFD, a relay that is off lets it run, so the firmware and the stop on lost serial must use the opposite level | Not confirmed, test it or read the VFD manual |
 | 5 | Is Y2 the same as R_L_handle, and Y3 the same as R_L_Gun? | Only the names. The pins are settled | Yes to both |
 | 6 | Are there 3 or 5 indicator lights, and what do IND_4 and IND_5 show? | The drawing says "PIN X5" with 3 lights and a buzzer, the parts list has 5 lights and a buzzer | 6 outputs, with IND_4 on PA8 and IND_5 on PA7 |
 | 7 | Should P_X2 and P_X3 be NO? | The bed rotation motor will be added at the end. If these sensors prove that the gantry is clear of the bed, a broken wire on an NC sensor would read as "clear" | NC, as in the parts list. NO is recommended |
@@ -45,7 +44,6 @@ These decide what to buy or can change the wiring.
 | 21 | Keep the safety relay status input on Ctrl_B (PB12)? | Recommended. PB12 becomes free without it |
 | 22 | Is the main pendant e-stop wired directly to the safety relay? | The parts sheet says yes. Drawing v1.3 shows both that line and an ESP32 input |
 | 23 | How does an axis move off a limit switch it has hit? | The open limit keeps the power off, so the relay cannot reset until the switch closes. Decide between moving it by hand with the power locked off and a supervised override |
-| 29 | Where does COM of each rivet VFD go: to 0 V or to the relay contact? | The process note says Y5 is shorted to common, which points to the relay contact. The Google Sheet now says 0 V, with no wire tag. [wiring.md](wiring.md#rivet-guns) still has `VFD_RVT_A_COM` and `VFD_RVT_B_COM` going to the relay contact, from an older parts list |
 
 ## Mechanics and software
 

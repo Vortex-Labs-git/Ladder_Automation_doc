@@ -18,8 +18,8 @@ The Connector column gives the position on the board’s two long outer pin rows
 
 - **Outputs:** all 10 go through a relay module, one relay each: 2 for the VFD run signals and 8 for the solenoids.
 - **Order and timing:** see [rivet-process.md](rivet-process.md).
-- **VFD run:** the relay gives a run/stop command only. avi's process note may mean that closing Y5 to COM **stops** the VFD, so check this before wiring. Speed is set on the VFD itself.
-- **Sensors:** RVT_1 and RVT_2 are normally closed (NC) in the parts sheet, but the process note says RVT_1 is NO. The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
+- **VFD signal:** the relay contact closes SIG/Y5 to COM of the rivet VFD. The process note calls this "VFD off", so test whether closing it stops or starts the VFD before the first run. Speed is set on the VFD itself.
+- **Sensors:** RVT_1 is a normally open (NO) magnetic switch that shorts to COM when the rivet is fired, so a broken wire reads as "not fired". RVT_2 is normally closed (NC), so a broken wire reads as triggered.
 
 Each gun has 4 solenoids, as in the parts sheet and drawing v1.3. Solenoid 4 is R_punch. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption, but it affects only the names, not the pins.
 
@@ -134,7 +134,7 @@ PA0, PA1, PA4, PA6, PA7, PA8 → relay module → 24 V to the + wire of the ligh
 - **Serial to the PC:** USART2 on PA2 and PA3, AF4, 115200 baud, 8N1. Receive with DMA and idle-line detection.
 - **RS485:** USART1 in asynchronous mode with hardware flow control set to RS485, and DE polarity High. Copy the baud rate and parity from the VFD manual.
 - **Output pins:** push-pull, no pull. Start level is the module’s off level: Low for a high-trigger module, High for a low-trigger one.
-- **Input pins:** hold, relay status and rivet sensors in external interrupt mode. Read start and e-stop status with a 1 ms timer. With opto-isolators that pull the pin low while the sensor is on, an NC rivet sensor triggers on the rising edge.
+- **Input pins:** hold, relay status and rivet sensors in external interrupt mode. Read start and e-stop status with a 1 ms timer. With opto-isolators that pull the pin low while the sensor is on, RVT_2 (NC) triggers on the rising edge and RVT_1 (NO) on the falling edge.
 - **Interrupt lines:** every input here has a different pin number, so any of them can be an interrupt.
 
 | Handler | Lines | Inputs |
@@ -156,7 +156,7 @@ The details and the reasons are in [open-questions.md](open-questions.md).
 - [ ] Rivet VFD model: whether one run/stop signal is enough.
 - [ ] Spindle VFD model: that it supports RS485, plus its address, baud rate and parity settings.
 - [ ] Relay module: model, 3.3 V input, high or low trigger, and contact rating.
-- [ ] Rivet sensor type: NPN or PNP. They are normally closed.
+- [ ] Rivet sensor type: RVT_2 is NPN or PNP. RVT_1 is a magnetic switch with a resistor, so check that it switches the opto-isolator fully.
 - [ ] Solenoids: voltage and current.
 - [ ] E-stop buttons: 3 contacts each, 2 NC for the safety relay and 1 for Ctrl_B.
 - [ ] CubeIDE: enter this map in a project once. The pins were checked against ST’s data files, not in CubeIDE itself.

@@ -89,7 +89,7 @@ Ctrl_A and Ctrl_B never talk directly. The Emergency Stop relay module sits outs
 | Ctrl_B ↔ S_VFD_A, S_VFD_B | RS-485 Modbus, one shared bus, addresses 1 and 2 | Spindle run/stop, speed, read-back and fault codes |
 | S_VFD_A/B → Spindle_A/B, W_Pump_A/B | Power | Spindle 3-phase power; pump power |
 | Ctrl_B → rivet gun setups A, B | Relay module | R_VFD run signal and solenoids per gun |
-| RVT_1, RVT_2 per gun → Ctrl_B | 24 V NC through opto-isolators | Gun click detected; rivet load full |
+| RVT_1 (NO), RVT_2 (NC) per gun → Ctrl_B | 24 V through opto-isolators | Gun click detected; rivet load full |
 | Ctrl_B → lights and buzzer | Relay module | Red, yellow, green lights, buzzer, indicators 4 and 5 (provisional) |
 | 2 secondary control pendants → Ctrl_B | 24 V through opto-isolators | Start, hold, e-stop status |
 | E-stop buttons, limit switches → Emergency Stop relay module | Hardwired | Cuts the AC side directly; no software involved |

@@ -138,14 +138,14 @@ Each gun has 4 solenoids, and solenoid 4 is `R_punch` in the drawing.
 | SOL_RVT_A_1 | Rivet Gun A solenoid 1 | Solenoid | Ctrl_B | Rivet holder move forward and grabs rivet |
 | SOL_RVT_A_2 | Rivet Gun A solenoid 2 | Solenoid | Ctrl_B | Get rivet from chamber |
 | SOL_RVT_A_3 | Rivet Gun A solenoid 3 | Solenoid | Ctrl_B | Open chamber |
-| Sensor_RVT_A_1 | Rivet Gun A click sensor | Rivet Sensor (NC) | Ctrl_B | Rivet gun click detection sensor |
+| Sensor_RVT_A_1 | Rivet Gun A click sensor | Rivet Sensor (NO) | Ctrl_B | Rivet gun click detection sensor |
 | Sensor_RVT_A_2 | Rivet Gun A load sensor | Rivet Sensor (NC) | Ctrl_B | Rivet load full detection sensor |
 | SOL_RVT_A_4 | Rivet Gun A punch solenoid | Solenoid | Ctrl_B | – |
 | RVT_B_VFD | Rivet Gun B VFD | VFD | Ctrl_B | – |
 | SOL_RVT_B_1 | Rivet Gun B solenoid 1 | Solenoid | Ctrl_B | Rivet holder move forward and grabs rivet |
 | SOL_RVT_B_2 | Rivet Gun B solenoid 2 | Solenoid | Ctrl_B | Get rivet from chamber |
 | SOL_RVT_B_3 | Rivet Gun B solenoid 3 | Solenoid | Ctrl_B | Open chamber |
-| Sensor_RVT_B_1 | Rivet Gun B click sensor | Rivet Sensor (NC) | Ctrl_B | Rivet gun click detection sensor |
+| Sensor_RVT_B_1 | Rivet Gun B click sensor | Rivet Sensor (NO) | Ctrl_B | Rivet gun click detection sensor |
 | Sensor_RVT_B_2 | Rivet Gun B load sensor | Rivet Sensor (NC) | Ctrl_B | Rivet load full detection sensor |
 | SOL_RVT_B_4 | Rivet Gun B punch solenoid | Solenoid | Ctrl_B | – |
 

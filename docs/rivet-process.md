@@ -13,10 +13,10 @@ How one rivet gun loads and fires a rivet. It comes from avi's note, [rivet_mach
 | Y2 | Solenoid 1 | Moves the rivet grab arm forward and grabs the rivet | PC2 | PC7 |
 | Y3 | Solenoid 2 | Gets the rivet from the chamber | PC3 | PC8 |
 | Y4 | Solenoid 3 | Opens the chamber | PC1 | PC6 |
-| Y5 | Rivet VFD | "VFD off / short with common" | PC0 | PC5 |
+| Y5 | Rivet VFD | The relay closes Y5 to COM. The note calls this "VFD off / short with common" | PC0 | PC5 |
 | SIG | Solenoid 4, punch | Fires the rivet, in place of the manual press | PC4 | PC9 |
 | X2 | Load sensor, RVT_2 | Rivet full, proximity sensor, NC | PB1 | PB10 |
-| X0 | Fired sensor, RVT_1 | Rivet fired, magnetic switch with resistor, shorts to COM. **NO in the note, NC in the parts sheet** | PB0 | PB2 |
+| X0 | Fired sensor, RVT_1 | Rivet fired, magnetic switch with resistor, shorts to COM, NO | PB0 | PB2 |
 
 ## Order
 
@@ -47,9 +47,9 @@ The X2 and X0 checks and the fault path are proposals. The note lists the sensor
 
 The note also says "All outputs must be synced to trigger". The docs read this as: the whole sequence starts from one event.
 
-## Check before wiring
+## Check before the first run
 
-- **Y5 may stop the VFD, not run it.** If shorting Y5 to COM means "VFD off", then a relay that is off, or a broken wire, lets the VFD run. Switching all outputs off would then not stop it. Read the VFD manual first. See question 32 in [open-questions.md](open-questions.md).
+- **Test what closing Y5 to COM does.** The wiring is decided, but the note calls it "VFD off". If it stops the VFD, then a relay that is off, or a broken wire, lets the VFD run, and switching all outputs off does not stop it. The firmware must then use the opposite level. See question 32 in [open-questions.md](open-questions.md).
 - **X0 as NO:** a broken wire reads as "not fired", so the cycle ends in a timeout fault. That is safe.
 - **X2 as NC:** a broken wire reads as "rivet loaded", so it does not show a missing rivet.
 
