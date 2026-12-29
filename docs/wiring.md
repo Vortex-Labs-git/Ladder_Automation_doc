@@ -238,7 +238,7 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 | Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Interrupt (EXTI2) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 | Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Interrupt (EXTI10) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 
-Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. The Y number of solenoid 4 is not known, so its terminal is called SIG.
+Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. The order they switch in is in [rivet-process.md](rivet-process.md), which also raises two open points: whether Y5 runs or stops the VFD, and whether X0 is NO or NC. The Y number of solenoid 4 is not known, so its terminal is called SIG.
 
 ## Lights and buzzer
 

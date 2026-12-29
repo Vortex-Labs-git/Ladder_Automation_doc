@@ -17,8 +17,9 @@ The Connector column gives the position on the board’s two long outer pin rows
 | RVT_2, rivet load full | PS_RVT_x_X2 | PB1 | CN10-24 | PB10 | CN10-25 | Input |
 
 - **Outputs:** all 10 go through a relay module, one relay each: 2 for the VFD run signals and 8 for the solenoids.
-- **VFD run:** the relay gives a run/stop command only. Speed is set on the VFD itself.
-- **Sensors:** RVT_1 and RVT_2 are normally closed (NC). The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
+- **Order and timing:** see [rivet-process.md](rivet-process.md).
+- **VFD run:** the relay gives a run/stop command only. avi's process note may mean that closing Y5 to COM **stops** the VFD, so check this before wiring. Speed is set on the VFD itself.
+- **Sensors:** RVT_1 and RVT_2 are normally closed (NC) in the parts sheet, but the process note says RVT_1 is NO. The signal is on at rest and goes off when the sensor triggers, so a broken wire also reads as triggered.
 
 Each gun has 4 solenoids, as in the parts sheet and drawing v1.3. Solenoid 4 is R_punch. The parts list describes Y4 as “open chamber”, which matches R_L_chamber. Matching Y2 to R_L_handle and Y3 to R_L_Gun is an assumption, but it affects only the names, not the pins.
 

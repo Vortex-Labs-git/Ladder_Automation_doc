@@ -42,6 +42,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
 | Each rivet gun has 4 solenoids, `SOL_RVT_A_1` to `_4` and `SOL_RVT_B_1` to `_4` | As in the parts sheet and drawing v1.3. Solenoid 4 is R_punch |
+| The punch solenoid replaces the manual press in avi's rivet process note | For now. It may become a stepper motor later |
 | Rivet VFD run signals and solenoids go through a relay module | – |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
 | P_ZA1, P_ZA3, P_ZB1 and P_ZB3 are the upper (home) sensors, triggered while the plate is at home. P_ZA2, P_ZA4, P_ZB2 and P_ZB4 detect the maximum travel distance set by the user | X and Y move only when every Z plate is at home |
@@ -84,6 +85,7 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/ctrl-a-pins.md](docs/ctrl-a-pins.md) | Ctrl_A pin map and CubeIDE settings |
 | [docs/ctrl-b-pins.md](docs/ctrl-b-pins.md) | Ctrl_B pin map and CubeIDE settings |
 | [docs/parts.md](docs/parts.md) | Readable parts list, and parts missing from the sheet |
+| [docs/rivet-process.md](docs/rivet-process.md) | Rivet cycle order and timing, from avi's note |
 | [docs/wiring.md](docs/wiring.md) | Wire tags, pins and pin types, by axis |
 | [docs/power.md](docs/power.md) | Proposed distribution board, breakers and DC supplies |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
