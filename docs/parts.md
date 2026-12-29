@@ -128,7 +128,7 @@ Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spin
 
 ## Rivet guns
 
-Each gun has 4 solenoids, and solenoid 4 is `R_punch` in the drawing.
+Each gun has 4 solenoids, and solenoid 4 is `R_punch` in the drawing. Solenoids 1 to 3 and the load sensor are in the rivet machine near the controllers. The punch solenoid and the click sensor are on the gun.
 
 | Tag | Part | Type | Connects to | Notes |
 | --- | --- | --- | --- | --- |

@@ -309,4 +309,6 @@ Runs from the control box to the motors are up to 10 m. These sizes came from th
 | 2.2 kW spindles | 4-core 1.5 mm² screened VFD cable is the first choice. The 1.0 mm² screened cable already available can work if it is rated at least 300/500 V for a 220 V spindle and the run is 10 m or less |
 | Proximity sensors | 3-core 0.25 to 0.34 mm², screened, flexible |
 
+Only the punch solenoid and the fired sensor (X0) of each rivet gun need cables to the Z plate. Y2, Y3, Y4 and the load sensor (X2) are in the rivet machine near the controllers, so their cables are short and do not move.
+
 Use drag-chain rated cable where it moves, and keep sensor and encoder cables away from motor and spindle cables.

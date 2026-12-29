@@ -6,6 +6,11 @@ How one rivet gun loads and fires a rivet. It comes from avi's note, [rivet_mach
 
 **Where the parts are:** the solenoid rivet gun is on its Z plate. The rivet machine stands near the controllers, and the rivets go to the gun through a tube.
 
+| On the gun, Z plate | In the rivet machine |
+| --- | --- |
+| Punch solenoid, solenoid 4 | Solenoids 1, 2 and 3 (Y2, Y3, Y4) |
+| Fired sensor X0 | Load sensor X2 |
+
 ## Signals
 
 "To COM" in the note means the wire is shorted to COM, which switches that output on. "To OPEN" switches it off.
