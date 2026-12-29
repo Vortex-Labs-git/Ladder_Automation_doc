@@ -121,7 +121,8 @@ A broken wire is safe on both sensors. The NO upper sensor then reads â€œnot upâ
 - **Test at start:** if the upper sensor is already triggered, move down a few millimetres and check that it releases. Then move up until it triggers, and set that point as Z zero. If it never releases, report a sensor fault and keep X and Y locked.
 - **Test on every cycle:** the upper sensor must release when the plate goes down. If it does not, stop and report a fault.
 - **Two conditions for X and Y:** the upper sensor is triggered, and the step count says the plate is at or above Z zero.
-- **Travel limit:** if the upper sensor does not trigger within the full Z travel, stop and report a fault. Home slowly, because a broken wire would otherwise drive the plate into the top limit switch.
+
+**Decided by avi:** no separate travel limit for homing. If the upper sensor never triggers, the plate reaches the top limit switch, which causes an emergency stop. Home slowly for this reason.
 
 The upper sensor must stay triggered all the way from its position to the top, so the metal target has to be long enough.
 

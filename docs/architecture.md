@@ -184,8 +184,8 @@ Each event from the master maps to one firmware function that runs to completion
 flowchart TD
     S([Start]) --> R{"Upper sensor<br/>triggered?"}
     R -->|No| U["Move plate up slowly"]
-    U --> C{"Triggered within<br/>full Z travel?"}
-    C -->|No| F["Stop, report fault"]
+    U --> C{"Triggers before the<br/>top limit switch?"}
+    C -->|No| F["Limit switch causes<br/>an emergency stop"]
     C -->|Yes| K["Plate is out of the critical zone"]
     R -->|Yes| K
     K --> A4{"All four Z units up?"}
@@ -201,7 +201,7 @@ The Z checks that are still proposals, such as testing that the upper sensor rel
 | --- | --- | --- |
 | home_all() | /ctrl_a/home, axis=ALL | All four Z units up to their upper sensors, then Y_A and Y_B to P_YA1 and P_YB1, then X to P_X1. This order avoids crashes |
 | home_axis(axis) | /ctrl_a/home, one axis | Fast seek to the home sensor, back off, slow re-approach, set zero. Fault if a limit switch trips first |
-| home_z(unit) | home_all(), /ctrl_a/home | Moves up slowly until the upper sensor triggers; fault if it never triggers within full Z travel |
+| home_z(unit) | home_all(), /ctrl_a/home | Moves up slowly until the upper sensor triggers; if it never triggers, the top limit switch causes an emergency stop |
 | move_xy(x, y_a, y_b, feed) | /ctrl_a/move_xy | Check homed, soft limits, Y gap and Z interlock; plan one profile so X, Y_A and Y_B arrive together; run; report position |
 | move_z(unit, target) | /ctrl_a/move_z | Check X and Y stopped; move down to target (stop at the lower sensor) or up until the upper sensor triggers |
 | jog(axis, dir, speed or step) | /ctrl_a/jog_cmd | Same checks as a move; stops if no jog message arrives for about 200 ms |
