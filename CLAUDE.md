@@ -40,7 +40,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Limit switches also connect to Ctrl_A | The log must show which limit was hit |
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
 | Emergency stop cuts power on the AC side | Shown on drawing v1.3 |
-| Limit switches are ME-8111. Both NC wires of each switch come to the control box, where all 15 NC contacts are joined in one series line to the safety relay for K1 and K2. Each NO contact goes through an optocoupler to Ctrl_A, on = limit hit | NC cuts the power even when a wire breaks |
+| Limit switches are ME-8111, with 4 terminals: one NO and one NC contact. Both NC wires of each switch come to the control box, where all 15 NC contacts are joined in one series line to the safety relay for K1 and K2. Each NO contact goes through an optocoupler to Ctrl_A, on = limit hit | NC cuts the power even when a wire breaks |
 | All proximity and rivet sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3 and the rivet fired sensors `Sensor_RVT_A_1` and `Sensor_RVT_B_1`, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
 | The 4 Z home sensors are SN04-P (PNP NO) and the other 11 proximity sensors are SN04-P2 (PNP NC) | With PNP, a signal wire that touches the frame reads as off |
 | The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |

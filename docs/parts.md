@@ -73,7 +73,7 @@ PSU 7 gives 12 V. The PCB converts it to **5 V** for the driver buffers and the 
 
 ## Limit switches
 
-All 15 are **ME-8111** plunger switches with NO and NC contacts. NC goes to the safety line, NO to Ctrl_A. avi says the switch is 2 NO + 2 NC. The number of screw terminals is still to be confirmed.
+All 15 are **ME-8111** plunger switches with 4 screw terminals: one NO contact and one NC contact. NC goes to the safety line, NO to Ctrl_A.
 
 | Tag | Part | Type | Notes |
 | --- | --- | --- | --- |

@@ -41,7 +41,7 @@ The diagram shows the recommended circuit. Drawing v1.3 shows an "Emergency Stop
 | Secondary pendant e-stop | 2 NC | 1 NC to Ctrl_B | 3 NC |
 | Main pendant e-stop | 2 NC | Optional | 2 NC or more |
 
-The limit switches are ME-8111, chosen by avi. The wiring uses one NC and one NO contact of each. The e-stop rows are for a two-channel safety relay, and the parts list shows only 2 NC contacts on each pendant e-stop.
+The limit switches are ME-8111, chosen by avi. Each has 4 screw terminals: one NC contact and one NO contact. The e-stop rows are for a two-channel safety relay, and the parts list shows only 2 NC contacts on each pendant e-stop.
 
 **All 15 NC contacts go in one series line.** The switches are not joined inside the machine: both NC wires of each switch come to the control box, and the terminals are linked there.
 
@@ -52,7 +52,7 @@ flowchart LR
 
 - **Only the first NC contact gets 24 V.** Each next one is fed by the one before it. If every NC had its own 24 V and the outputs were joined, one hit switch would not cut the power.
 - Every NO contact gets 24 V directly, and its other side goes to its own optocoupler channel.
-- With one NC per switch, the limit line has one channel. A short circuit in that cable can hide a limit hit, so the safety relay needs an input that accepts one channel. avi says the switch is 2 NO + 2 NC. If that means two separate NC contacts (8 screw terminals), a second line in the same way gives two channels.
+- With one NC per switch, the limit line has one channel. A short circuit in that cable can hide a limit hit, so the safety relay needs an input that accepts one channel.
 - A broken NO wire is not noticed. The power is still cut, but the log cannot name the switch, so test all 15 regularly.
 - **Travel:** the ME-8111 switches after about 1.5 mm and allows about 4 mm more, according to [DigiKey](https://www.digikey.co.uk/en/products/detail/moujen/ME-8111/14008414). An axis that coasts further after the power cut can damage it. Recommended: a rubber stop that takes the load within that 4 mm, or a roller lever switch such as the ME-8108 on X and Y.
 

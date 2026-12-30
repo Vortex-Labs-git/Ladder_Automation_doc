@@ -9,7 +9,7 @@ These decide what to buy or can change the wiring.
 | # | Question | Why it matters | Current assumption |
 | --- | --- | --- | --- |
 | 1 | Which safety relay and contactors will be used? | Sets how many contacts each switch needs, and the terminals for `PEND_1_ES_CH` and `PEND_2_ES_CH` | Two-channel relay with K1 and K2 |
-| 2 | Does the ME-8111 have 4 or 8 screw terminals, and will the e-stop buttons have 3 NC contacts? | The parts list shows 2 NC. 4 terminals mean one NC contact, so a one-channel limit line. 8 mean two NC contacts, so two channels are possible, see [safety.md](safety.md#contacts) | 3 NC on the e-stops |
+| 2 | Will the e-stop buttons have 3 NC contacts, and does the safety relay accept a one-channel limit line? | The parts list shows 2 NC on the e-stops. The ME-8111 limit switches have one NC each, see [safety.md](safety.md#contacts) | 3 NC on the e-stops |
 | 3 | How will the 4 Z lock solenoids work? | avi wants 4 solenoids to lock the Z plates, because a raised plate can fall when power is cut. They must lock when power is lost, and catch the plate at any height. Pins are set: PA3, PC0, PA4 and PA5 on Ctrl_A. Type, voltage and current are open | Power on = unlocked |
 | 4 | What is the Y terminal number of the punch solenoid, `SOL_RVT_A_4` and `SOL_RVT_B_4`? | The other solenoids are on Y2, Y3 and Y4. Only the label is open, the pins PC4 and PC9 are settled | Called SIG for now |
 | 32 | Does closing SIG/Y5 to COM stop the rivet VFD or run it? | The wiring is decided: the relay closes the two. The [process note](rivet-process.md) calls this "VFD off". If it stops the VFD, a relay that is off lets it run, so the firmware and the stop on lost serial must use the opposite level | Not confirmed, test it or read the VFD manual |
