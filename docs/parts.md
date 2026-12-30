@@ -49,17 +49,17 @@ PUL-, DIR- and ENA- of every driver connect to Ctrl_A through a 74ACT245 buffer,
 
 | Tag | Part | Product name | Connects to |
 | --- | --- | --- | --- |
-| M_Driver_X | X axis motor driver | ZDM-2HA865 | Ctrl_A |
+| M_Driver_X | X axis motor driver | ZDM-2HA865, 18-80VAC or 48-110VDC | Ctrl_A |
 | M_Driver_Y_A | Y_A plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
 | M_Driver_Y_B | Y_B plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
-| M_Driver_Z_A_1 | Z_A Rivet Gun plate motor driver | DM860 Stepper Motor Driver 7.2A | Ctrl_A |
-| M_Driver_Z_A_2 | Z_A Spindle plate motor driver | Not chosen | Ctrl_A |
-| M_Driver_Z_B_1 | Z_B Rivet Gun plate motor driver | DM860 Stepper Motor Driver 7.2A | Ctrl_A |
-| M_Driver_Z_B_2 | Z_B Spindle plate motor driver | Not chosen | Ctrl_A |
+| M_Driver_Z_A_1 | Z_A Rivet Gun plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
+| M_Driver_Z_A_2 | Z_A Spindle plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
+| M_Driver_Z_B_1 | Z_B Rivet Gun plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
+| M_Driver_Z_B_2 | Z_B Spindle plate motor driver | YAKO YKD2608MH-DK Stepper Motor Driver 18-80VAC 24-110VDC 7.2A | Ctrl_A |
 
 ## DC power supplies
 
-PSU 7 must give **5 V** for the driver buffers and the + side of the driver inputs. The sheet still says 12 V.
+PSU 7 gives 12 V. The PCB converts it to **5 V** for the driver buffers and the + side of the driver inputs.
 
 | Tag | Part | Product name | Connects to | Specs |
 | --- | --- | --- | --- | --- |
@@ -180,8 +180,8 @@ Each gun has 4 solenoids, and solenoid 4 is `R_punch` in the drawing. Solenoids 
 | IND_RED | Red light | 24V | – |
 | IND_YELLOW | Yellow light | 24V | – |
 | IND_GREEN | Green light | 24V | – |
-| IND_4 | Indicator light 4 | 24V | To confirm: not in the drawing |
-| IND_5 | Indicator light 5 | 24V | To confirm: not in the drawing |
+| IND_4 | Indicator light 4 | 24V | Additional light, not in the drawing |
+| IND_5 | Indicator light 5 | 24V | Additional light, not in the drawing |
 | Buzzer 1 | Buzzer | 24V | – |
 
 ## Emergency stop

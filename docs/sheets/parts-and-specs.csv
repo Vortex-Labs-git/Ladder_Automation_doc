@@ -36,20 +36,28 @@ Power Supply for CNC",PSU_2,M_Driver_Y,48V 16A,,
 ,,Z_B motors power unit,power supply,,PSU_4,M_Driver_Z_B,70V 12A,,
 ,,"Sensors, limit status contacts, safty relay. 2nd pendeny",power supply,,PSU_5,,24V 10A,,
 ,,"indicators, buzzer, main pendent",power supply,,PSU_6,,24V 10A,,
-,,MCU side 5v operations,power supply,,PSU 7,,12V 10 A,,
+,,MCU side 5v operations,power supply,,PSU 7,,12V 10 A,,12V input. Converted to 5V on the PCB for the MCU side and the driver buffers
 ,,,,,,,,,
 ,,,,,,,,,
-,,X axis motor driver,Stepper driver,ZDM-2HA865,M_Driver_X,Ctrl_A,,,
+,,X axis motor driver,Stepper driver,ZDM-2HA865,M_Driver_X,Ctrl_A,18-80VAC or 48-110VDC,,
 ,,Y_A plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
 Motor Driver 18-80VAC 24-110VDC
 7.2A",M_Driver_Y_A,Ctrl_A,,,
 ,,Y_B plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
 Motor Driver 18-80VAC 24-110VDC
 7.2A",M_Driver_Y_B,Ctrl_A,,,
-,,Z_A Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_A_1,Ctrl_A,,,
-,,Z_A Spindle plate motor driver,Stepper driver,,M_Driver_Z_A_2,Ctrl_A,,,
-,,Z_B Rivert Gun plate motor driver,Stepper driver,DM860 Stepper Motor Driver 7.2A,M_Driver_Z_B_1,Ctrl_A,,,
-,,Z_B Spindle plate motor driver,Stepper driver,,M_Driver_Z_B_2,Ctrl_A,,,
+,,Z_A Rivert Gun plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
+Motor Driver 18-80VAC 24-110VDC
+7.2A",M_Driver_Z_A_1,Ctrl_A,,,
+,,Z_A Spindle plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
+Motor Driver 18-80VAC 24-110VDC
+7.2A",M_Driver_Z_A_2,Ctrl_A,,,
+,,Z_B Rivert Gun plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
+Motor Driver 18-80VAC 24-110VDC
+7.2A",M_Driver_Z_B_1,Ctrl_A,,,
+,,Z_B Spindle plate motor driver,Stepper driver,"YAKO YKD2608MH-DK Stepper
+Motor Driver 18-80VAC 24-110VDC
+7.2A",M_Driver_Z_B_2,Ctrl_A,,,
 ,,,,,,,,,
 ,,X axis start limit switch,Limit Switch (NC),,Sensor_L_X1,Ctrl_A,,,X aixs min limit
 ,,X axis end limit switch,Limit Switch (NC),,Sensor_L_X2,Ctrl_A,,,X aixs max limit
@@ -130,8 +138,8 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Red light,Indicator,,IND_RED,Ctrl_B,24V,,
 ,,Yellow light,Indicator,,IND_YELLOW,Ctrl_B,24V,,
 ,,Green light,Indicator,,IND_GREEN,Ctrl_B,24V,,
-,,Indicator light 4,Indicator,,IND_4,Ctrl_B,24V,,To confirm: not in the drawing
-,,Indicator light 5,Indicator,,IND_5,Ctrl_B,24V,,To confirm: not in the drawing
+,,Indicator light 4,Indicator,,IND_4,Ctrl_B,24V,,"Additional light, not in the drawing"
+,,Indicator light 5,Indicator,,IND_5,Ctrl_B,24V,,"Additional light, not in the drawing"
 ,,Buzzer,Buzzer,,Buzzer 1,Ctrl_B,24V,,
 ,,,,,,,,,
 ,,Secondary Pendent 1 start button,Push Button (NO),,PEND_1_START,Ctrl_B,24V,,

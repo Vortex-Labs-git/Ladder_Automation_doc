@@ -73,7 +73,8 @@ Each spindle plate weighs about 20 kg and rides on a T10 leadscrew with 8 mm lea
 - **Recommended:** a 24 V power-off (spring-applied) brake of 1 to 2 Nm on each Z axis that can drop. It locks when power is lost. A "power-on" brake does the opposite.
 - The emergency stop must cut the brake's 24 V directly.
 - To start, enable the driver, wait about 200 ms, then release the brake. To stop, lock the brake, wait about 200 ms, then disable the driver.
-- No brake is in the parts list, and no pin is reserved for one.
+- avi wants 4 lock solenoids, one per Z plate, for this job. Their type and pins are open, see question 3 in [open-questions.md](open-questions.md).
+- A lock must hold when power is lost, and catch the plate at any height. A pin that drops into a hole catches it only at the holes.
 - Until brakes are fitted, never put hands under a raised plate, and support it before cutting power.
 
 ## Rivet guns

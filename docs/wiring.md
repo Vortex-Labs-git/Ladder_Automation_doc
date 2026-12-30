@@ -9,7 +9,7 @@ The tables follow the wiring tabs of avi's Google Sheet, copied in [sheets](shee
 
 | Signal | Path |
 | --- | --- |
-| Driver PUL-, DIR-, ENA- | STM32 pin → 74ACT245 buffer with 5 V supply → driver. PUL+, DIR+ and ENA+ go to 5 V from PSU 7, not to an STM32 pin |
+| Driver PUL-, DIR-, ENA- | STM32 pin → 74ACT245 buffer with 5 V supply → driver. PUL+, DIR+ and ENA+ go to the 5 V made on the PCB from PSU 7 (12 V), not to an STM32 pin |
 | 24 V sensors, limit status contacts, pendant buttons | 24 V side of an opto-isolator → 3.3 V output side → STM32 pin |
 | Solenoids, rivet VFD run, lights, buzzer | STM32 pin → relay module → load |
 | Spindle VFDs | STM32 USART → 3.3 V RS485 module → both VFDs on one cable |
@@ -59,7 +59,7 @@ Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 
 | Sensor_P_X2 | `PS_X2_OUT` | PC2 | EXTI2 | NC | Gantry at end of bed from start side |
 | Sensor_P_X3 | `PS_X3_OUT` | PC3 | EXTI3 | NC | Gantry at end of bed from end side |
 
-**X encoder:** EB+, EB-, EA+, EA-, VCC and EGND go from M_Driver_X to the encoder plug on Motor_X, under the wire tag `DRV_X_ENCODER`. They do not go to an STM32 pin. The plug pinout is still to be filled in.
+**X encoder:** EB+, EB-, EA+, EA-, VCC and EGND go from M_Driver_X to the encoder plug on Motor_X, under the wire tag `DRV_X_ENCODER`. They do not go to an STM32 pin. Follow the plug pinout in the motor and driver manuals.
 
 ## Y axes
 
@@ -253,7 +253,7 @@ Each + terminal is switched to 24 V by one relay channel, and each - terminal go
 | IND_5 | `IND_5_SIG` | PA7 (CN10-15) | GPIO Write (start OFF) |
 | Buzzer 1 | `BUZ_1_SIG` | PA6 (CN10-13) | GPIO Write (start OFF) |
 
-IND_4 and IND_5 are in the parts list but not in the drawing.
+IND_4 and IND_5 are additional lights. They are in the parts list but not in the drawing.
 
 ## Secondary pendants
 
@@ -293,7 +293,7 @@ The module must accept 3.3 V signals and need 4 mA or less per input.
 | PSU_4 | M_Driver_Z_B_1, M_Driver_Z_B_2 | 70 V 12 A, model not chosen |
 | PSU_5 | Sensors, limit status contacts, safety relay, secondary pendants | 24 V 10 A, model not chosen |
 | PSU_6 | Lights, buzzer, main Pendent | 24 V 10 A, model not chosen |
-| PSU 7 | Ctrl_A, 74ACT245 buffers, + side of the driver inputs | Must be 5 V. The sheet says 12 V 10 A |
+| PSU 7 | Ctrl_A, 74ACT245 buffers, + side of the driver inputs | 12 V 10 A, converted to 5 V on the PCB |
 
 PSU_5, PSU_6 and PSU 7 must stay on during an emergency stop, see [power.md](power.md#dc-supplies).
 

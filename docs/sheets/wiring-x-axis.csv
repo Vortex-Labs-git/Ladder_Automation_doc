@@ -11,7 +11,7 @@
 ,,,DIR-,DRV_X_DIR,,PD0,GPIO Write (start High): X-axis driver direction signal. Connected to STM32 via 74ACT245 buffer (5V),
 ,,,PUL+,-,,5 V,Power 5V: common + for the pulse signal. Not an MCU pin,
 ,,,PUL-,DRV_X_PUL,,PA8,"PWM Output (TIM1_CH1, polarity Low): X-axis driver step pulse signal. Connected to STM32 via 74ACT245 buffer (5V)",
-,,,EB+,DRV_X_ENCODER,Motor_X,,,
+,,,EB+,DRV_X_ENCODER,Motor_X,Encoder plug,Motor_X encoder goes to M_Driver_X only (closed loop inside the driver). Not an MCU pin,
 ,,,EB-,,,,,
 ,,,EA+,,,,,
 ,,,EA-,,,,,

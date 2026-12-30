@@ -58,9 +58,9 @@ Hold goes over serial: Ctrl_B → master PC → Ctrl_A. It works only while the 
 | Green light | IND_GRN_SIG | PA4 | CN7-32 |
 | Buzzer | BUZ_1_SIG | PA6 | CN10-13 |
 | Indicator 5 | IND_5_SIG | PA7 | CN10-15 |
-| Indicator 4 (provisional) | IND_4_SIG | PA8 | CN10-23 |
+| Indicator 4 | IND_4_SIG | PA8 | CN10-23 |
 
-The parts list has 6 of these outputs, but the drawing says “PIN X5”. PA8 becomes free if 5 is right.
+All 6 outputs are used. Lights 4 and 5 are additional and not in the drawing.
 
 ## Proposed signal, not in the drawing (1 pin)
 

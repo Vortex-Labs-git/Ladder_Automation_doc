@@ -168,7 +168,7 @@ STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−
 - Fit a 10 kΩ pull-up to 3.3 V on every buffer input. The STM32 pins float during reset, and this keeps all driver inputs off.
 - PUL is active low: the pin rests high and pulses low.
 - **Never connect PUL−, DIR− or ENA− directly to an STM32 pin.** At low, the pin would sink about 16 mA per signal, up to 21 signals at once. At high, 3.3 V against the 5 V on the + side may not switch the driver input fully off.
-- **ENA low releases the motor**, according to the YKD2608MH and DM860 manuals. Never pull a Z ENA low while that Z axis is up, because the head can drop.
+- **ENA low releases the motor**, according to the YKD2608MH manual. Never pull a Z ENA low while that Z axis is up, because the head can drop.
 
 **Start-up (proposed).** The STM32 pins float during power-up and reset, so three things keep the drivers quiet:
 
@@ -180,10 +180,8 @@ With the driver inputs off, the motor gets no pulses, but a powered driver still
 
 | Driver | Motors | PUL and DIR input | Shortest pulse | ENA low |
 | --- | --- | --- | --- | --- |
-| YKD2608MH-DK | Y_A, Y_B | 4 to 5 V, about 16 mA | More than 2.5 µs | Motor released |
-| DM860 | Z_A_1, Z_B_1 | 4.5 to 5 V, 7 to 16 mA | 2.5 µs | Motor released |
+| YKD2608MH-DK | Y_A, Y_B and all four Z | 4 to 5 V, about 16 mA | More than 2.5 µs | Motor released |
 | ZDM-2HA865 | X | To confirm | To confirm | To confirm |
-| Model not chosen | Z_A_2, Z_B_2 | To confirm | To confirm | To confirm |
 
 Use pulses of at least 5 µs, set DIR at least 5 µs before the first pulse, and set ENA at least 5 µs before DIR.
 
@@ -195,6 +193,15 @@ Use pulses of at least 5 µs, set DIR at least 5 µs before the first pulse, and
 
 - Power the output side from 3.3 V and fit a pull-up to 3.3 V on each signal.
 - Give every sensor and switch its own opto-isolator channel.
+
+**PNP sensors (recommended).** A PNP sensor puts +24 V on its signal wire while it is on.
+
+| Fault on the signal wire | PNP | NPN |
+| --- | --- | --- |
+| Wire broken | Reads off | Reads off |
+| Wire touches the frame (0 V) | Reads off, and a 24 V fuse may blow | **Reads on** |
+
+With NPN, a home sensor wire that touches the frame would wrongly read as “plate at home” and unlock X and Y. Use PNP for all 15, with 24 V optocoupler inputs whose common goes to 0 V.
 
 If P_X2 and P_X3 will prove that the gantry is clear of the bed before it rotates, use normally open sensors for those two. A broken wire on a normally closed sensor would wrongly read as “clear”.
 
@@ -236,16 +243,15 @@ In the sensor interrupt, stop the motor and save the step count first, then read
 The details and the reasons are in [open-questions.md](open-questions.md).
 
 - [ ] Exact F407VET6 board: a photo or shop link is enough to check its onboard parts and headers.
-- [ ] Proximity sensor output: NPN or PNP. All sensors are 24 V, and the opto-isolator board must match.
+- [ ] Proximity sensor output: PNP is recommended, see below. All sensors are 24 V, and the opto-isolator board must match.
 - [ ] X driver (ZDM-2HA865): input voltage and ENA behaviour. Its manual could not be opened.
-- [ ] Y and Z rivet driver labels: the figures here come from the base YKD2608MH manual and Leadshine’s DM860 manual. Other brands also sell a DM860.
-- [ ] Z spindle driver model, for Z_A_2 and Z_B_2.
-- [ ] ENA polarity of the X and Z spindle drivers: which level releases the motor.
+- [ ] Y and Z driver labels: the figures here come from the base YKD2608MH manual, not the DK version.
+- [ ] ENA polarity of the X driver: which level releases the motor.
 
 ## Sources
 
 - Pin functions and timers: [ST pin data for STM32F407V](https://github.com/STMicroelectronics/STM32_open_pin_data)
 - 5 V tolerance: [STM32F407 datasheet](https://www.cse.chalmers.se/edu/resources/mop/documents/STM32F407-Datasheet.pdf)
 - Boards: [STM32 F4VE V2.0](https://stm32-base.org/boards/STM32F407VET6-STM32-F4VE-V2.0.html), [FK407M1](https://stm32-base.org/boards/STM32F407VET6-FK407M1-V1.0.html), [VCC-GND mini](https://stm32-base.org/boards/STM32F407VET6-VCC-GND-Small), [STM32F4XX-M](https://stm32-base.org/boards/STM32F407VET6-STM32F4XX-M)
-- Driver inputs: [DM860 manual](https://manuals.plus/microrostep/leadshine-microstep-dm860-user-s-manual), [YKD2608MH manual](https://cnc-tehnologi.ru/files/ykd2608mh_en.pdf)
+- Driver inputs: [YKD2608MH manual](https://cnc-tehnologi.ru/files/ykd2608mh_en.pdf)
 - Buffers: [SN74ACT245](https://ti.com/lit/pdf/SCAS452), [SN74HCT245](https://ti.com/document-viewer/SN54HCT245/datasheet/GUID-BE0C73AB-EB2C-4038-8CC6-22AAE1B27492)

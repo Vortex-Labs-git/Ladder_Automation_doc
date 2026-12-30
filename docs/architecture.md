@@ -13,8 +13,8 @@ The ROS interfaces, function names, serial protocol and database below are the p
 | X axis (main) | about 2.5 m (see note) | The gantry | Motor_X NEMA34 12.5 Nm closed loop, M_Driver_X ZDM-2HA865, PSU_1 (70 V) |
 | Y_A axis | 1 m, left side of gantry | Plate A | Motor_Y_A NEMA23 2.6–3 Nm, M_Driver_Y_A YKD2608MH-DK, PSU_2 (48 V) |
 | Y_B axis | 1 m, right side of gantry | Plate B | Motor_Y_B NEMA23 2.6–3 Nm, M_Driver_Y_B YKD2608MH-DK, PSU_2 (48 V) |
-| Plate A | – | Rivet gun A on Z_A_1, Spindle_A on Z_A_2 | NEMA34 3 Nm each; M_Driver_Z_A_1 DM860, M_Driver_Z_A_2 model not chosen; PSU_3 |
-| Plate B | – | Rivet gun B on Z_B_1, Spindle_B on Z_B_2 | NEMA34 3 Nm each; M_Driver_Z_B_1 DM860, M_Driver_Z_B_2 model not chosen; PSU_4 |
+| Plate A | – | Rivet gun A on Z_A_1, Spindle_A on Z_A_2 | NEMA34 3 Nm each; Z drivers YKD2608MH-DK, as on Y; PSU_3 |
+| Plate B | – | Rivet gun B on Z_B_1, Spindle_B on Z_B_2 | NEMA34 3 Nm each; Z drivers YKD2608MH-DK, as on Y; PSU_4 |
 
 **Layout:** X has one motor, on the left side, with two rails on the left and one on the right. On both plates the rivet gun is on the left and the spindle on the right. The rivet machines stand near the controllers and send rivets to the guns through tubes, see [rivet-process.md](rivet-process.md).
 

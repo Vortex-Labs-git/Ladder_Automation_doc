@@ -110,10 +110,10 @@ flowchart LR
 | PSU_3, PSU_4 | 70 V in the parts sheet | Z drivers | Off |
 | PSU_5 | 24 V | Sensors, limit status, safety relay, secondary pendants, K1 and K2 coils | **On** |
 | PSU_6 | 24 V | Lights, buzzer, main Pendent | **On** |
-| PSU 7 | 5 V | Ctrl_A, driver signal buffers, relay module coils | **On** |
+| PSU 7 | 12 V, converted to 5 V on the PCB | Ctrl_A, driver signal buffers, relay module coils | **On** |
 | PSU_8 (proposed) | 24 V | Rivet solenoids only, through the relay module contacts | Off |
 
-PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the rivet solenoids now. They need a 24 V supply that the emergency stop cuts, so they cannot share PSU_5 or PSU_6. The sheet still rates PSU 7 at 12 V, although it is described as 5 V.
+PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the rivet solenoids now. They need a 24 V supply that the emergency stop cuts, so they cannot share PSU_5 or PSU_6.
 
 **DC fuses, in the control box:** one 10 A slow fuse per stepper driver, rated for at least 100 V DC, and 1 to 4 A fuses for each 24 V group.
 

@@ -44,6 +44,10 @@ Treat these as settled. Do not reopen them unless avi asks.
 | The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
+| All four Z drivers are the same as the Y drivers, YKD2608MH-DK | 24 to 110 V DC, so 70 V from PSU_3 and PSU_4 is in range |
+| PSU 7 gives 12 V, and the PCB converts it to 5 V | For the MCU side and the driver buffers |
+| 4 solenoids will lock the Z plates | Type and pins are still open |
+| IND_4 and IND_5 are additional lights | Not in the drawing |
 | Each rivet gun has 4 solenoids, `SOL_RVT_A_1` to `_4` and `SOL_RVT_B_1` to `_4` | As in the parts sheet and drawing v1.3. Solenoid 4 is R_punch |
 | The rivet VFD, solenoids 1 to 3 (Y2, Y3, Y4) and the load sensor (X2) are in the rivet machine near the controllers. The punch solenoid and the fired sensor (X0) are on the gun | Only those two need cables to the Z plate |
 | The punch solenoid replaces the manual press in avi's rivet process note | For now. It may become a stepper motor later |
@@ -59,7 +63,8 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - A two-channel safety relay with contactors K1 and K2, instead of a plain relay module.
 - Three NC contacts on every limit switch and pendant e-stop: two for the relay, one for status.
 - A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
-- 24 V power-off brakes on the Z axes.
+- Z locks that hold when power is lost, driven by Ctrl_A.
+- PNP output for all proximity sensors.
 - The buffer start-up circuit on Ctrl_A: 10 kΩ pull-ups, and /OE held off until the firmware is ready.
 - Opto-isolators for the 24 V inputs on Ctrl_B.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
