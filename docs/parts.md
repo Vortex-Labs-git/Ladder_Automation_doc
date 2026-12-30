@@ -73,7 +73,7 @@ PSU 7 gives 12 V. The PCB converts it to **5 V** for the driver buffers and the 
 
 ## Limit switches
 
-All 15 are **ME-8111** plunger switches with 1 NO and 1 NC contact. NC goes to the safety line, NO to Ctrl_A. Some shops list 2 NO + 2 NC, so check the part before wiring.
+All 15 are **ME-8111** plunger switches with NO and NC contacts. NC goes to the safety line, NO to Ctrl_A. avi says the switch is 2 NO + 2 NC. The number of screw terminals is still to be confirmed.
 
 | Tag | Part | Type | Notes |
 | --- | --- | --- | --- |
@@ -84,18 +84,18 @@ All 15 are **ME-8111** plunger switches with 1 NO and 1 NC contact. NC goes to t
 | Sensor_L_YA2 | Y_A axis end limit switch | Limit Switch (NO + NC) | Y_A axis max limit |
 | Sensor_L_YB1 | Y_B axis start limit switch | Limit Switch (NO + NC) | Y_B axis min limit |
 | Sensor_L_YB2 | Y_B axis end limit switch | Limit Switch (NO + NC) | Y_B axis max limit |
-| Sensor_L_ZA1 | Z_A plate spindle top end limit switch | Limit Switch (NO + NC) | Z_A spindle plate min limit |
-| Sensor_L_ZA2 | Z_A plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_A spindle plate max limit |
-| Sensor_L_ZA3 | Z_A plate rivet top end limit switch | Limit Switch (NO + NC) | Z_A rivet plate min limit |
-| Sensor_L_ZA4 | Z_A plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_A rivet plate max limit |
-| Sensor_L_ZB1 | Z_B plate spindle top end limit switch | Limit Switch (NO + NC) | Z_B spindle plate min limit |
-| Sensor_L_ZB2 | Z_B plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_B spindle plate max limit |
-| Sensor_L_ZB3 | Z_B plate rivet top end limit switch | Limit Switch (NO + NC) | Z_B rivet plate min limit |
-| Sensor_L_ZB4 | Z_B plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_B rivet plate max limit |
+| Sensor_L_ZA1 | Z_A plate rivet top end limit switch | Limit Switch (NO + NC) | Z_A rivet plate min limit |
+| Sensor_L_ZA2 | Z_A plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_A rivet plate max limit |
+| Sensor_L_ZA3 | Z_A plate spindle top end limit switch | Limit Switch (NO + NC) | Z_A spindle plate min limit |
+| Sensor_L_ZA4 | Z_A plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_A spindle plate max limit |
+| Sensor_L_ZB1 | Z_B plate rivet top end limit switch | Limit Switch (NO + NC) | Z_B rivet plate min limit |
+| Sensor_L_ZB2 | Z_B plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_B rivet plate max limit |
+| Sensor_L_ZB3 | Z_B plate spindle top end limit switch | Limit Switch (NO + NC) | Z_B spindle plate min limit |
+| Sensor_L_ZB4 | Z_B plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_B spindle plate max limit |
 
 ## Proximity sensors
 
-Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spindle**, 3 and 4 on the **rivet gun**. The four Z home sensors are NO and all others are NC.
+Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **rivet gun**, 3 and 4 on the **spindle**. The four Z home sensors are NO, model **SN04-P**. The other 11 are NC, model **SN04-P2**. Both are PNP, 10 to 30 V DC, 4 mm range.
 
 | Tag | Part | Type | Notes |
 | --- | --- | --- | --- |
@@ -106,14 +106,14 @@ Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spin
 | Sensor_P_YA2 | Y_A axis end proximity sensor | Proximity Sensor (NC) | Y axis left screw travel end position |
 | Sensor_P_YB1 | Y_B axis home proximity sensor | Proximity Sensor (NC) | Y axis right screw travel start position |
 | Sensor_P_YB2 | Y_B axis end proximity sensor | Proximity Sensor (NC) | Y axis right screw travel end position |
-| Sensor_P_ZA1 | Z_A spindle plate home position sensor | Proximity Sensor (NO) | Triggered = Z_A spindle plate is at home (top). Not triggered = plate is down, X and Y must not move |
-| Sensor_P_ZA2 | Z_A spindle plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_A spindle plate reached the max distance set by the user. Stop moving down |
-| Sensor_P_ZA3 | Z_A rivet plate home position sensor | Proximity Sensor (NO) | Triggered = Z_A rivet plate is at home (top). Not triggered = plate is down, X and Y must not move |
-| Sensor_P_ZA4 | Z_A rivet plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_A rivet plate reached the max distance set by the user. Stop moving down |
-| Sensor_P_ZB1 | Z_B spindle plate home position sensor | Proximity Sensor (NO) | Triggered = Z_B spindle plate is at home (top). Not triggered = plate is down, X and Y must not move |
-| Sensor_P_ZB2 | Z_B spindle plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_B spindle plate reached the max distance set by the user. Stop moving down |
-| Sensor_P_ZB3 | Z_B rivet plate home position sensor | Proximity Sensor (NO) | Triggered = Z_B rivet plate is at home (top). Not triggered = plate is down, X and Y must not move |
-| Sensor_P_ZB4 | Z_B rivet plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_B rivet plate reached the max distance set by the user. Stop moving down |
+| Sensor_P_ZA1 | Z_A rivet plate home position sensor | Proximity Sensor (NO) | Triggered = Z_A rivet plate is at home (top). Not triggered = plate is down, X and Y must not move |
+| Sensor_P_ZA2 | Z_A rivet plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_A rivet plate reached the max distance set by the user. Stop moving down |
+| Sensor_P_ZA3 | Z_A spindle plate home position sensor | Proximity Sensor (NO) | Triggered = Z_A spindle plate is at home (top). Not triggered = plate is down, X and Y must not move |
+| Sensor_P_ZA4 | Z_A spindle plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_A spindle plate reached the max distance set by the user. Stop moving down |
+| Sensor_P_ZB1 | Z_B rivet plate home position sensor | Proximity Sensor (NO) | Triggered = Z_B rivet plate is at home (top). Not triggered = plate is down, X and Y must not move |
+| Sensor_P_ZB2 | Z_B rivet plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_B rivet plate reached the max distance set by the user. Stop moving down |
+| Sensor_P_ZB3 | Z_B spindle plate home position sensor | Proximity Sensor (NO) | Triggered = Z_B spindle plate is at home (top). Not triggered = plate is down, X and Y must not move |
+| Sensor_P_ZB4 | Z_B spindle plate max travel sensor | Proximity Sensor (NC) | Triggered = Z_B spindle plate reached the max distance set by the user. Stop moving down |
 
 ## Spindles, VFDs and pumps
 
@@ -123,7 +123,7 @@ Used for homing and positions. Sensors 1 and 2 on each Z plate are on the **spin
 | Spindle_B | Z_B plate spindle | 2.2kW ER20 water cooled 4 bearing spindle | S_VFD_B |
 | S_VFD_A | Spindle A VFD | 2.2 KW 220v HS320 | Ctrl_B |
 | W_Pump_A | Spindle A Water pump | 220V 80W | S_VFD_A |
-| S_VFD_B | Spindle B VFD | 2.2 KW 220v HS321 | Ctrl_B |
+| S_VFD_B | Spindle B VFD | 2.2 KW 220v HS320 | Ctrl_B |
 | W_Pump_B | Spindle B Water pump | 220V 80W | S_VFD_B |
 
 ## Rivet guns

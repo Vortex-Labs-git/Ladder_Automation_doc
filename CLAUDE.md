@@ -11,7 +11,7 @@ A gantry CNC, called "Automated Ladder Machine" on the drawing, that drills alum
 - On both plates the rivet gun is on the left and the spindle on the right.
 - The rivet guns are solenoid guns. Each gun is on its Z plate, but the rivet machine stands near the controllers and sends rivets to the gun through a tube.
 - Each Y axis carries a plate with two **Z** units. That makes 7 stepper motors: X, Y_A, Y_B, Z_A_1, Z_A_2, Z_B_1, Z_B_2.
-- **Motor 1 is the rivet gun and motor 2 is the spindle. Sensors and limits 1 and 2 are on the spindle, and 3 and 4 on the rivet gun.** The numbers do not line up, which makes this the easiest mistake to make in this project.
+- **On each Z plate, motor 1 and sensors and limits 1 and 2 are the rivet gun. Motor 2 and sensors and limits 3 and 4 are the spindle.** avi changed the sensor order. Before, 1 and 2 were on the spindle, so older notes can be wrong.
 - Spindles are 2.2 kW, water cooled, each with its own VFD and pump.
 
 ## Who does what
@@ -40,8 +40,9 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Limit switches also connect to Ctrl_A | The log must show which limit was hit |
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
 | Emergency stop cuts power on the AC side | Shown on drawing v1.3 |
-| Limit switches are ME-8111, 1 NO + 1 NC. All 15 NC contacts are in one series line to the safety relay for K1 and K2. Each NO contact goes through an optocoupler to Ctrl_A, on = limit hit | NC cuts the power even when a wire breaks |
+| Limit switches are ME-8111. Both NC wires of each switch come to the control box, where all 15 NC contacts are joined in one series line to the safety relay for K1 and K2. Each NO contact goes through an optocoupler to Ctrl_A, on = limit hit | NC cuts the power even when a wire breaks |
 | All proximity and rivet sensors are NC, except P_ZA1, P_ZA3, P_ZB1 and P_ZB3 and the rivet fired sensors `Sensor_RVT_A_1` and `Sensor_RVT_B_1`, which are NO | In the latest parts list. With NO, a broken wire on an upper Z sensor reads as "plate not up" |
+| The 4 Z home sensors are SN04-P (PNP NO) and the other 11 proximity sensors are SN04-P2 (PNP NC) | With PNP, a signal wire that touches the frame reads as off |
 | The machine uses the workshop's three-phase supply. 220 V loads connect to one phase and neutral | A three-phase bed rotation motor will be added at the end |
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
@@ -66,7 +67,6 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - Three NC contacts on every pendant e-stop: two for the relay, one for status.
 - A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
 - A rubber stop within the 4 mm overtravel of each limit switch, or roller lever switches on X and Y.
-- PNP output for all proximity sensors.
 - The buffer start-up circuit on Ctrl_A: 10 kΩ pull-ups, and /OE held off until the firmware is ready.
 - Opto-isolators for the 24 V inputs on Ctrl_B.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.

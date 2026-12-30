@@ -42,14 +42,14 @@ The STM32F407 has 16 interrupt lines for pins, numbered 0 to 15. The line number
 
 Sensor and limit switch names follow the Automated Ladder Machine design v1.3 drawing and the [parts list](parts.md).
 
-**Z motor and sensor numbers do not match: motor 1 is the rivet gun and motor 2 is the spindle, but sensors 1 and 2 are on the spindle.** Use this table when writing the stop logic:
+**On each Z plate, motor 1 and sensors 1 and 2 are the rivet gun. Motor 2 and sensors 3 and 4 are the spindle.** Use this table when writing the stop logic:
 
 | Z unit | Motor | Proximity sensors | Limit switches |
 | --- | --- | --- | --- |
-| Rivet A | Z_A_1 | P_ZA3, P_ZA4 | L_ZA3, L_ZA4 |
-| Spindle A | Z_A_2 | P_ZA1, P_ZA2 | L_ZA1, L_ZA2 |
-| Rivet B | Z_B_1 | P_ZB3, P_ZB4 | L_ZB3, L_ZB4 |
-| Spindle B | Z_B_2 | P_ZB1, P_ZB2 | L_ZB1, L_ZB2 |
+| Rivet A | Z_A_1 | P_ZA1, P_ZA2 | L_ZA1, L_ZA2 |
+| Spindle A | Z_A_2 | P_ZA3, P_ZA4 | L_ZA3, L_ZA4 |
+| Rivet B | Z_B_1 | P_ZB1, P_ZB2 | L_ZB1, L_ZB2 |
+| Spindle B | Z_B_2 | P_ZB3, P_ZB4 | L_ZB3, L_ZB4 |
 
 Lines 5 to 9 share one handler, and so do lines 10 to 15. The code still knows which sensor triggered, because each line has its own flag.
 
@@ -115,10 +115,10 @@ Each Z unit has an upper sensor just below its top position and a lower sensor a
 
 | Z unit | Motor | Upper sensor (home), NO | Lower sensor (deepest point), NC |
 | --- | --- | --- | --- |
-| Rivet A | Z_A_1 | P_ZA3 (PE10) | P_ZA4 (PE11) |
-| Spindle A | Z_A_2 | P_ZA1 (PE8) | P_ZA2 (PE9) |
-| Rivet B | Z_B_1 | P_ZB3 (PE14) | P_ZB4 (PE15) |
-| Spindle B | Z_B_2 | P_ZB1 (PE12) | P_ZB2 (PE13) |
+| Rivet A | Z_A_1 | P_ZA1 (PE8) | P_ZA2 (PE9) |
+| Spindle A | Z_A_2 | P_ZA3 (PE10) | P_ZA4 (PE11) |
+| Rivet B | Z_B_1 | P_ZB1 (PE12) | P_ZB2 (PE13) |
+| Spindle B | Z_B_2 | P_ZB3 (PE14) | P_ZB4 (PE15) |
 
 At start, before X or Y may move:
 
@@ -206,14 +206,14 @@ Use pulses of at least 5 µs, set DIR at least 5 µs before the first pulse, and
 - Power the output side from 3.3 V and fit a pull-up to 3.3 V on each signal.
 - Give every sensor and switch its own opto-isolator channel.
 
-**PNP sensors (recommended).** A PNP sensor puts +24 V on its signal wire while it is on.
+**PNP sensors.** The 4 Z home sensors are SN04-P (PNP NO) and the other 11 are SN04-P2 (PNP NC). A PNP sensor puts +24 V on its signal wire while it is on.
 
 | Fault on the signal wire | PNP | NPN |
 | --- | --- | --- |
 | Wire broken | Reads off | Reads off |
 | Wire touches the frame (0 V) | Reads off, and a 24 V fuse may blow | **Reads on** |
 
-With NPN, a home sensor wire that touches the frame would wrongly read as “plate at home” and unlock X and Y. Use PNP for all 15, with 24 V optocoupler inputs whose common goes to 0 V.
+With NPN, a home sensor wire that touches the frame would wrongly read as “plate at home” and unlock X and Y. The 24 V optocoupler inputs must have their common on 0 V. Use a steel target: the 4 mm range is for steel, and aluminium usually gives less than half.
 
 If P_X2 and P_X3 will prove that the gantry is clear of the bed before it rotates, use normally open sensors for those two. A broken wire on a normally closed sensor would wrongly read as “clear”.
 
@@ -255,7 +255,7 @@ In the sensor interrupt, stop the motor and save the step count first, then read
 The details and the reasons are in [open-questions.md](open-questions.md).
 
 - [ ] Exact F407VET6 board: a photo or shop link is enough to check its onboard parts and headers.
-- [ ] Proximity sensor output: PNP is recommended, see below. All sensors are 24 V, and the opto-isolator board must match.
+- [ ] Proximity sensors: check that the SN04-P2 label says PNP NC, and that the opto-isolator board takes PNP inputs.
 - [ ] X driver (ZDM-2HA865): input voltage and ENA behaviour. Its manual could not be opened.
 - [ ] Y and Z driver labels: the figures here come from the base YKD2608MH manual, not the DK version.
 - [ ] ENA polarity of the X driver: which level releases the motor.

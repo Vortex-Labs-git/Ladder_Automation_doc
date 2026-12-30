@@ -20,7 +20,7 @@ The ROS interfaces, function names, serial protocol and database below are the p
 
 **X length:** the design was first described with about 2.5 m of X travel. A later description gives a 4 m axis: a 3 m bed with 0.5 m of free space at each end, so the gantry can leave the bed. The final travel is an [open question](open-questions.md).
 
-The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own VFD (S_VFD_A HS320, S_VFD_B HS321) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor will be added at the end, see [power.md](power.md).
+The gantry is 1.5 m wide, so the Y_A and Y_B travel zones overlap by about 0.5 m in the middle; the L_Y1 impact limit switch trips if the plates touch. Each spindle has its own VFD (S_VFD_A HS320, S_VFD_B HS320) on one shared RS-485 bus, and its water pump (W_Pump_A, W_Pump_B) is powered from that VFD. Each rivet gun setup has a rivet VFD (R_VFD) run signal, solenoids and two sensors (RVT_1 click detection, RVT_2 rivet load full). The 180° table rotation motor will be added at the end, see [power.md](power.md).
 
 **Design principles**
 
@@ -166,14 +166,14 @@ Each event from the master maps to one firmware function that runs to completion
 
 **Coordinate frame (proposed):** X = 0 at P_X1 (gantry at bed start), positive along the 2.5 m travel. Y_A = 0 at P_YA1 (left home) and Y_B = 0 at P_YB1 (right home), both positive toward the centre, so the plate gap is 1500 mm − (Y_A + Y_B + plate widths). Z = 0 where the upper sensor triggers, positive downward.
 
-**Z units and their sensors.** Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors 1 and 2 belong to the spindle.
+**Z units and their sensors.** On each plate, motor 1 and sensors 1 and 2 belong to the rivet gun. Motor 2 and sensors 3 and 4 belong to the spindle.
 
 | Z unit | Motor | Upper sensor (home), NO | Lower sensor (deepest point), NC | Limit switches |
 | --- | --- | --- | --- | --- |
-| Rivet A | Z_A_1 | P_ZA3 | P_ZA4 | L_ZA3, L_ZA4 |
-| Spindle A | Z_A_2 | P_ZA1 | P_ZA2 | L_ZA1, L_ZA2 |
-| Rivet B | Z_B_1 | P_ZB3 | P_ZB4 | L_ZB3, L_ZB4 |
-| Spindle B | Z_B_2 | P_ZB1 | P_ZB2 | L_ZB1, L_ZB2 |
+| Rivet A | Z_A_1 | P_ZA1 | P_ZA2 | L_ZA1, L_ZA2 |
+| Spindle A | Z_A_2 | P_ZA3 | P_ZA4 | L_ZA3, L_ZA4 |
+| Rivet B | Z_B_1 | P_ZB1 | P_ZB2 | L_ZB1, L_ZB2 |
+| Spindle B | Z_B_2 | P_ZB3 | P_ZB4 | L_ZB3, L_ZB4 |
 
 **Z homing and travel.** The upper sensor sits just below the top position and the lower sensor at the deepest allowed point; both are adjustable.
 

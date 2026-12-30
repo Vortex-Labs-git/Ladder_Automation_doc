@@ -17,7 +17,7 @@ The tables follow the wiring tabs of avi's Google Sheet, copied in [sheets](shee
 
 Every proximity sensor below also has VIN on 24 V and GND on 0 V, both from PSU_5.
 
-Every limit switch is an ME-8111 with two separate contacts. The NO contact goes from 24 V (PSU_5) to the wire tag below, so the signal is on when the limit is hit. The NC contacts of all 15 switches are in **one series line** to the safety relay, see [safety.md](safety.md#contacts).
+Every limit switch is an ME-8111 with two separate contacts. The NO contact goes from 24 V (PSU_5) to the wire tag below, so the signal is on when the limit is hit. Both NC wires of every switch come to the control box, where all 15 contacts are joined in **one series line** to the safety relay, see [safety.md](safety.md#contacts).
 
 **Optocoupler board tags:** both sides use the sensor's name, with `_OPTO_IN` on the 24 V side and `_OPTO_OUT` on the 3.3 V side. For example, `PS_X3_OPTO_IN` and `PS_X3_OPTO_OUT`. The Google Sheet does not list these tags.
 
@@ -117,7 +117,7 @@ Every limit switch is an ME-8111 with two separate contacts. The NO contact goes
 
 ## Z axes
 
-Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors and limits 1 and 2 belong to the **spindle**, and 3 and 4 to the **rivet gun**.
+On each plate, motor 1 and sensors and limits 1 and 2 belong to the **rivet gun**. Motor 2 and sensors and limits 3 and 4 belong to the **spindle**.
 
 **Motors to drivers**
 
@@ -170,27 +170,27 @@ Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors a
 
 | Tag | Wire tag | Ctrl_A pin | Contact | Detects |
 | --- | --- | --- | --- | --- |
-| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NO | Z_A spindle plate min limit (top end) |
-| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NO | Z_A spindle plate max limit (bottom end) |
-| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NO | Z_A rivet plate min limit (top end) |
-| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NO | Z_A rivet plate max limit (bottom end) |
-| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NO | Z_B spindle plate min limit (top end) |
-| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NO | Z_B spindle plate max limit (bottom end) |
-| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NO | Z_B rivet plate min limit (top end) |
-| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NO | Z_B rivet plate max limit (bottom end) |
+| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NO | Z_A rivet plate min limit (top end) |
+| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NO | Z_A rivet plate max limit (bottom end) |
+| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NO | Z_A spindle plate min limit (top end) |
+| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NO | Z_A spindle plate max limit (bottom end) |
+| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NO | Z_B rivet plate min limit (top end) |
+| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NO | Z_B rivet plate max limit (bottom end) |
+| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NO | Z_B spindle plate min limit (top end) |
+| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NO | Z_B spindle plate max limit (bottom end) |
 
 **Proximity sensors**, on interrupt lines
 
 | Tag | Wire tag | Ctrl_A pin | Interrupt | Type | Detects |
 | --- | --- | --- | --- | --- | --- |
-| Sensor_P_ZA1 | `PS_ZA1_OUT` | PE8 | EXTI8 | NO | Z_A spindle plate home position |
-| Sensor_P_ZA2 | `PS_ZA2_OUT` | PE9 | EXTI9 | NC | Z_A spindle plate max travel distance |
-| Sensor_P_ZA3 | `PS_ZA3_OUT` | PE10 | EXTI10 | NO | Z_A rivet plate home position |
-| Sensor_P_ZA4 | `PS_ZA4_OUT` | PE11 | EXTI11 | NC | Z_A rivet plate max travel distance |
-| Sensor_P_ZB1 | `PS_ZB1_OUT` | PE12 | EXTI12 | NO | Z_B spindle plate home position |
-| Sensor_P_ZB2 | `PS_ZB2_OUT` | PE13 | EXTI13 | NC | Z_B spindle plate max travel distance |
-| Sensor_P_ZB3 | `PS_ZB3_OUT` | PE14 | EXTI14 | NO | Z_B rivet plate home position |
-| Sensor_P_ZB4 | `PS_ZB4_OUT` | PE15 | EXTI15 | NC | Z_B rivet plate max travel distance |
+| Sensor_P_ZA1 | `PS_ZA1_OUT` | PE8 | EXTI8 | NO | Z_A rivet plate home position |
+| Sensor_P_ZA2 | `PS_ZA2_OUT` | PE9 | EXTI9 | NC | Z_A rivet plate max travel distance |
+| Sensor_P_ZA3 | `PS_ZA3_OUT` | PE10 | EXTI10 | NO | Z_A spindle plate home position |
+| Sensor_P_ZA4 | `PS_ZA4_OUT` | PE11 | EXTI11 | NC | Z_A spindle plate max travel distance |
+| Sensor_P_ZB1 | `PS_ZB1_OUT` | PE12 | EXTI12 | NO | Z_B rivet plate home position |
+| Sensor_P_ZB2 | `PS_ZB2_OUT` | PE13 | EXTI13 | NC | Z_B rivet plate max travel distance |
+| Sensor_P_ZB3 | `PS_ZB3_OUT` | PE14 | EXTI14 | NO | Z_B spindle plate home position |
+| Sensor_P_ZB4 | `PS_ZB4_OUT` | PE15 | EXTI15 | NC | Z_B spindle plate max travel distance |
 
 **Z lock solenoids**, through a relay module with 3.3 V inputs. The - terminal goes to 0 V of the solenoid supply.
 
