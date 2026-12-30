@@ -73,25 +73,25 @@ PSU 7 gives 12 V. The PCB converts it to **5 V** for the driver buffers and the 
 
 ## Limit switches
 
-All 15 are end limits tied to the emergency stop, and also report to Ctrl_A.
+All 15 are **ME-8111** plunger switches with 1 NO and 1 NC contact. NC goes to the safety line, NO to Ctrl_A. Some shops list 2 NO + 2 NC, so check the part before wiring.
 
 | Tag | Part | Type | Notes |
 | --- | --- | --- | --- |
-| Sensor_L_X1 | X axis start limit switch | Limit Switch (NC) | X axis min limit |
-| Sensor_L_X2 | X axis end limit switch | Limit Switch (NC) | X axis max limit |
-| Sensor_L_Y1 | Y axis impact limit switch | Limit Switch (NC) | Y axis 2 plate impact trigger limit switch |
-| Sensor_L_YA1 | Y_A axis start limit switch | Limit Switch (NC) | Y_A axis min limit |
-| Sensor_L_YA2 | Y_A axis end limit switch | Limit Switch (NC) | Y_A axis max limit |
-| Sensor_L_YB1 | Y_B axis start limit switch | Limit Switch (NC) | Y_B axis min limit |
-| Sensor_L_YB2 | Y_B axis end limit switch | Limit Switch (NC) | Y_B axis max limit |
-| Sensor_L_ZA1 | Z_A plate spindle top end limit switch | Limit Switch (NC) | Z_A spindle plate min limit |
-| Sensor_L_ZA2 | Z_A plate spindle bottom end limit switch | Limit Switch (NC) | Z_A spindle plate max limit |
-| Sensor_L_ZA3 | Z_A plate rivet top end limit switch | Limit Switch (NC) | Z_A rivet plate min limit |
-| Sensor_L_ZA4 | Z_A plate rivet bottom end limit switch | Limit Switch (NC) | Z_A rivet plate max limit |
-| Sensor_L_ZB1 | Z_B plate spindle top end limit switch | Limit Switch (NC) | Z_B spindle plate min limit |
-| Sensor_L_ZB2 | Z_B plate spindle bottom end limit switch | Limit Switch (NC) | Z_B spindle plate max limit |
-| Sensor_L_ZB3 | Z_B plate rivet top end limit switch | Limit Switch (NC) | Z_B rivet plate min limit |
-| Sensor_L_ZB4 | Z_B plate rivet bottom end limit switch | Limit Switch (NC) | Z_B rivet plate max limit |
+| Sensor_L_X1 | X axis start limit switch | Limit Switch (NO + NC) | X axis min limit |
+| Sensor_L_X2 | X axis end limit switch | Limit Switch (NO + NC) | X axis max limit |
+| Sensor_L_Y1 | Y axis impact limit switch | Limit Switch (NO + NC) | Y axis 2 plate impact trigger limit switch |
+| Sensor_L_YA1 | Y_A axis start limit switch | Limit Switch (NO + NC) | Y_A axis min limit |
+| Sensor_L_YA2 | Y_A axis end limit switch | Limit Switch (NO + NC) | Y_A axis max limit |
+| Sensor_L_YB1 | Y_B axis start limit switch | Limit Switch (NO + NC) | Y_B axis min limit |
+| Sensor_L_YB2 | Y_B axis end limit switch | Limit Switch (NO + NC) | Y_B axis max limit |
+| Sensor_L_ZA1 | Z_A plate spindle top end limit switch | Limit Switch (NO + NC) | Z_A spindle plate min limit |
+| Sensor_L_ZA2 | Z_A plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_A spindle plate max limit |
+| Sensor_L_ZA3 | Z_A plate rivet top end limit switch | Limit Switch (NO + NC) | Z_A rivet plate min limit |
+| Sensor_L_ZA4 | Z_A plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_A rivet plate max limit |
+| Sensor_L_ZB1 | Z_B plate spindle top end limit switch | Limit Switch (NO + NC) | Z_B spindle plate min limit |
+| Sensor_L_ZB2 | Z_B plate spindle bottom end limit switch | Limit Switch (NO + NC) | Z_B spindle plate max limit |
+| Sensor_L_ZB3 | Z_B plate rivet top end limit switch | Limit Switch (NO + NC) | Z_B rivet plate min limit |
+| Sensor_L_ZB4 | Z_B plate rivet bottom end limit switch | Limit Switch (NO + NC) | Z_B rivet plate max limit |
 
 ## Proximity sensors
 

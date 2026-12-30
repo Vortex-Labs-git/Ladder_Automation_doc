@@ -55,7 +55,7 @@ Lines 5 to 9 share one handler, and so do lines 10 to 15. The code still knows w
 
 ## Limit switches (15 pins)
 
-The limit switches cut motor power through the safety relay, with no software involved. A second, separate NC contact on each switch goes to Ctrl_A, so the PC knows which switch was hit.
+The limit switches cut motor power through the safety relay, with no software involved. The separate NO contact on each switch goes to Ctrl_A, so the PC knows which switch was hit.
 
 | Switch | Pin |
 | --- | --- |
@@ -77,7 +77,7 @@ The limit switches cut motor power through the safety relay, with no software in
 
 A timer reads all 15 every 0.1 ms, because the proximity sensors use 15 of the 16 interrupt lines. The code saves the first switch that changes, then sends its name and the axis position to the PC.
 
-**An open contact means the limit was hit.** A broken signal wire reads the same way. If any limit input opens, Ctrl_A stops all pulses and reports that switch, even if the relay still has power on.
+**A closed NO contact means the limit was hit.** A broken signal wire reads as “not hit”, so Ctrl_A cannot notice it, but the NC line still cuts the power. If any limit input switches on, Ctrl_A stops all pulses and reports that switch, even if the relay still has power on.
 
 PC7 to PC12, PD2, PD3 and PD8 go to the microSD slot on some boards. **Never insert a card**, because it would disturb these inputs.
 
@@ -217,15 +217,14 @@ With NPN, a home sensor wire that touches the frame would wrongly read as “pla
 
 If P_X2 and P_X3 will prove that the gantry is clear of the bed before it rotates, use normally open sensors for those two. A broken wire on a normally closed sensor would wrongly read as “clear”.
 
-**Limit switches: use separate NC contacts for the relay and for Ctrl_A.** Never join the safety relay circuit to the STM32 circuit.
+**Limit switches (ME-8111): NC contact for the relay, NO contact for Ctrl_A.** Never join the safety relay circuit to the STM32 circuit.
 
 ```
-NC contact 1 → safety relay → cuts motor and VFD power
-NC contact 2 (24 V) → opto-isolator → STM32 pin → PC log
+NC contact, all 15 in series → safety relay → K1, K2 cut motor and VFD power
+24 V → NO contact → opto-isolator → STM32 pin → PC log
 ```
 
-- The sheet now shows switches with VIN, GND and one OUT. One OUT cannot safely do both jobs, see [safety.md](safety.md#contacts).
-- Each switch needs at least 2 separate NC contacts. A two-channel safety relay uses 2 NC by itself, so the switch then needs 3 NC.
+- Never give each NC contact its own 24 V and join the outputs. That is a parallel line, and one hit switch would not cut the power. See [safety.md](safety.md#contacts).
 - Power the STM32 and the 24 V sensor supply from a source that stays on during an emergency stop. Otherwise the board cannot report which switch was hit.
 
 ## CubeIDE settings
@@ -243,7 +242,7 @@ Input levels with an active-low opto-isolator board:
 
 | Input | Pin low | Pin high |
 | --- | --- | --- |
-| Limit switches (NC) | Normal | Limit hit or broken wire |
+| Limit switches (NO) | Limit hit | Normal, or broken wire |
 | 11 NC proximity sensors | No metal detected | Triggered or broken wire |
 | 4 NO upper Z sensors | Plate is up | Plate is not up, or broken wire |
 

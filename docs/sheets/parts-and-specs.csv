@@ -59,21 +59,21 @@ Motor Driver 18-80VAC 24-110VDC
 Motor Driver 18-80VAC 24-110VDC
 7.2A",M_Driver_Z_B_2,Ctrl_A,,,
 ,,,,,,,,,
-,,X axis start limit switch,Limit Switch (NC),,Sensor_L_X1,Ctrl_A,,,X aixs min limit
-,,X axis end limit switch,Limit Switch (NC),,Sensor_L_X2,Ctrl_A,,,X aixs max limit
-,,Y axis impact limit switch,Limit Switch (NC),,Sensor_L_Y1,Ctrl_A,,,Y axis 2 plate impact trigger limit switch
-,,Y_A axis start limit switch ,Limit Switch (NC),,Sensor_L_YA1,Ctrl_A,,,Y_A axis min limit
-,,Y_A axis end limit switch ,Limit Switch (NC),,Sensor_L_YA2,Ctrl_A,,,Y_A axis max limit
-,,Y_B axis start limit switch ,Limit Switch (NC),,Sensor_L_YB1,Ctrl_A,,,Y_B axis min limit
-,,Y_B axis end limit switch ,Limit Switch (NC),,Sensor_L_YB2,Ctrl_A,,,Y_B axis max limit
-,,Z_A plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZA1,Ctrl_A,,,Z_A spindle plate min limit
-,,Z_A plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA2,Ctrl_A,,,Z_A spindle plate max limit
-,,Z_A plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZA3,Ctrl_A,,,Z_A rivert plate min limit
-,,Z_A plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZA4,Ctrl_A,,,Z_A rivert plate  max limit
-,,Z_B plate spindle top end limit switch,Limit Switch (NC),,Sensor_L_ZB1,Ctrl_A,,,Z_B spindle plate min limit
-,,Z_B plate spindle bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB2,Ctrl_A,,,Z_B spindle plate max limit
-,,Z_B plate rivert top end limit switch,Limit Switch (NC),,Sensor_L_ZB3,Ctrl_A,,,Z_B rivert plate min limit
-,,Z_B plate rivert bottom end limit switch,Limit Switch (NC),,Sensor_L_ZB4,Ctrl_A,,,Z_B rivert plate  max limit
+,,X axis start limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_X1,Ctrl_A,,,X aixs min limit
+,,X axis end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_X2,Ctrl_A,,,X aixs max limit
+,,Y axis impact limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_Y1,Ctrl_A,,,Y axis 2 plate impact trigger limit switch
+,,Y_A axis start limit switch ,Limit Switch (NO + NC),ME-8111,Sensor_L_YA1,Ctrl_A,,,Y_A axis min limit
+,,Y_A axis end limit switch ,Limit Switch (NO + NC),ME-8111,Sensor_L_YA2,Ctrl_A,,,Y_A axis max limit
+,,Y_B axis start limit switch ,Limit Switch (NO + NC),ME-8111,Sensor_L_YB1,Ctrl_A,,,Y_B axis min limit
+,,Y_B axis end limit switch ,Limit Switch (NO + NC),ME-8111,Sensor_L_YB2,Ctrl_A,,,Y_B axis max limit
+,,Z_A plate spindle top end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZA1,Ctrl_A,,,Z_A spindle plate min limit
+,,Z_A plate spindle bottom end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZA2,Ctrl_A,,,Z_A spindle plate max limit
+,,Z_A plate rivert top end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZA3,Ctrl_A,,,Z_A rivert plate min limit
+,,Z_A plate rivert bottom end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZA4,Ctrl_A,,,Z_A rivert plate  max limit
+,,Z_B plate spindle top end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZB1,Ctrl_A,,,Z_B spindle plate min limit
+,,Z_B plate spindle bottom end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZB2,Ctrl_A,,,Z_B spindle plate max limit
+,,Z_B plate rivert top end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZB3,Ctrl_A,,,Z_B rivert plate min limit
+,,Z_B plate rivert bottom end limit switch,Limit Switch (NO + NC),ME-8111,Sensor_L_ZB4,Ctrl_A,,,Z_B rivert plate  max limit
 ,,,,,,,,,
 ,,X axis home proximity sensor,Proximity Sensor (NC),,Sensor_P_X1,Ctrl_A,,,X axis gantry at bed start position
 ,,X axis start proximity sensor,Proximity Sensor (NC),,Sensor_P_X2,Ctrl_A,,,"X axis gantry at end of bed from start dir, "

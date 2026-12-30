@@ -7,7 +7,7 @@ How the machine stops, and the rules to follow before wiring or powering it. Thi
 | Decided | Recommended, not yet confirmed |
 | --- | --- |
 | The emergency stop cuts power on the AC side | A two-channel safety relay with contactors K1 and K2, not a plain relay module |
-| Pendant e-stops and all 15 limit switches trigger it | Three NC contacts on each e-stop button and limit switch |
+| Pendant e-stops and all 15 limit switches trigger it | Three NC contacts on each e-stop button |
 | Limit switches also report to Ctrl_A | Relay status input to Ctrl_B (PB12) |
 | No relay status wire to Ctrl_A | Power-off brakes on the Z axes |
 
@@ -37,18 +37,24 @@ The diagram shows the recommended circuit. Drawing v1.3 shows an "Emergency Stop
 
 | Device | For the safety relay | For status | Total |
 | --- | --- | --- | --- |
-| Limit switch | 2 NC | 1 NC to Ctrl_A | 3 NC |
+| Limit switch, ME-8111 | 1 NC | 1 NO to Ctrl_A | 1 NC + 1 NO |
 | Secondary pendant e-stop | 2 NC | 1 NC to Ctrl_B | 3 NC |
 | Main pendant e-stop | 2 NC | Optional | 2 NC or more |
 
-This is for a two-channel safety relay. The parts list currently shows only the status contact on the limit switches, and 2 NC contacts on each pendant e-stop. **Choose the safety relay before buying the switches.**
+The limit switches are ME-8111, chosen by avi, with one NC and one NO contact. The e-stop rows are for a two-channel safety relay, and the parts list shows only 2 NC contacts on each pendant e-stop.
 
-**The sheet shows limit switches with VIN, GND and one OUT.** One OUT cannot be a series contact for the safety relay and a status signal at the same time.
+**All 15 NC contacts go in one series line:**
 
-| Option | How | Note |
-| --- | --- | --- |
-| Mechanical switches with separate NC contacts | One contact in the safety line, one to the optocoupler | Recommended |
-| Keep the one-OUT switches | OUT feeds the optocoupler input and the coil of a small 24 V relay, on while the limit is free. Its NO contact goes in the safety line | 15 more relays. A stuck relay or a sensor output stuck on hides a limit hit |
+```mermaid
+flowchart LR
+    P["24 V"] --> A["L_X1 NC"] --> B["L_X2 NC"] --> C["... 12 more NC ..."] --> D["L_ZB4 NC"] --> R["Safety relay"] --> K["K1 + K2"]
+```
+
+- **Only the first NC contact gets 24 V.** Each next one is fed by the one before it. If every NC had its own 24 V and the outputs were joined, one hit switch would not cut the power.
+- Every NO contact gets 24 V directly, and its other side goes to its own optocoupler channel.
+- With one NC per switch, the limit line has one channel. A short circuit in that cable can hide a limit hit, so the safety relay needs an input that accepts one channel.
+- A broken NO wire is not noticed. The power is still cut, but the log cannot name the switch, so test all 15 regularly.
+- **Travel:** the ME-8111 switches after about 1.5 mm and allows about 4 mm more, according to [DigiKey](https://www.digikey.co.uk/en/products/detail/moujen/ME-8111/14008414). An axis that coasts further after the power cut can damage it. Recommended: a rubber stop that takes the load within that 4 mm, or a roller lever switch such as the ME-8108 on X and Y.
 
 - With NC contacts, a broken wire reads the same as a pressed button or a hit limit.
 - Never join the safety relay circuit to the STM32 circuit. Each status contact needs its own pair of wires.
@@ -56,7 +62,7 @@ This is for a two-channel safety relay. The parts list currently shows only the 
 ## What happens after a stop
 
 1. The relay cuts the motor and VFD power.
-2. For a limit, Ctrl_A sees the open contact, stops all pulses and reports the switch and the axis position. For a pendant e-stop, Ctrl_B reports which button was pressed.
+2. For a limit, Ctrl_A sees the NO contact close, stops all pulses and reports the switch and the axis position. For a pendant e-stop, Ctrl_B reports which button was pressed.
 3. The PC tells Ctrl_A to stop pulses and mark every axis as not homed, and tells Ctrl_B to switch its outputs off.
 4. The machine must home again before any job.
 

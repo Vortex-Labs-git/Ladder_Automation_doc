@@ -15,7 +15,9 @@ The tables follow the wiring tabs of avi's Google Sheet, copied in [sheets](shee
 | Spindle VFDs | STM32 USART → 3.3 V RS485 module → both VFDs on one cable |
 | E-stop and limit safety contacts | Own wires to the safety relay, never joined to the STM32 circuit |
 
-Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 V, both from PSU_5. The limit switch signal uses the NC and COM terminals.
+Every proximity sensor below also has VIN on 24 V and GND on 0 V, both from PSU_5.
+
+Every limit switch is an ME-8111 with two separate contacts. The NO contact goes from 24 V (PSU_5) to the wire tag below, so the signal is on when the limit is hit. The NC contacts of all 15 switches are in **one series line** to the safety relay, see [safety.md](safety.md#contacts).
 
 **Optocoupler board tags:** both sides use the sensor's name, with `_OPTO_IN` on the 24 V side and `_OPTO_OUT` on the 3.3 V side. For example, `PS_X3_OPTO_IN` and `PS_X3_OPTO_OUT`. The Google Sheet does not list these tags.
 
@@ -48,8 +50,8 @@ Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 
 
 | Tag | Wire tag | Ctrl_A pin | Contact | Detects |
 | --- | --- | --- | --- | --- |
-| Sensor_L_X1 | `LS_X1_OUT` | PC7 | NC | X-axis min limit |
-| Sensor_L_X2 | `LS_X2_OUT` | PC8 | NC | X-axis max limit |
+| Sensor_L_X1 | `LS_X1_OUT` | PC7 | NO | X-axis min limit |
+| Sensor_L_X2 | `LS_X2_OUT` | PC8 | NO | X-axis max limit |
 
 **Proximity sensors**, on interrupt lines
 
@@ -98,11 +100,11 @@ Every proximity sensor and limit switch below also has VIN on 24 V and GND on 0 
 
 | Tag | Wire tag | Ctrl_A pin | Contact | Detects |
 | --- | --- | --- | --- | --- |
-| Sensor_L_Y1 | `LS_Y1_OUT` | PC9 | NC | Y-axis plate impact limit |
-| Sensor_L_YA1 | `LS_YA1_OUT` | PC10 | NC | Y_A-axis min limit |
-| Sensor_L_YA2 | `LS_YA2_OUT` | PC11 | NC | Y_A-axis max limit |
-| Sensor_L_YB1 | `LS_YB1_OUT` | PC12 | NC | Y_B-axis min limit |
-| Sensor_L_YB2 | `LS_YB2_OUT` | PD2 | NC | Y_B-axis max limit |
+| Sensor_L_Y1 | `LS_Y1_OUT` | PC9 | NO | Y-axis plate impact limit |
+| Sensor_L_YA1 | `LS_YA1_OUT` | PC10 | NO | Y_A-axis min limit |
+| Sensor_L_YA2 | `LS_YA2_OUT` | PC11 | NO | Y_A-axis max limit |
+| Sensor_L_YB1 | `LS_YB1_OUT` | PC12 | NO | Y_B-axis min limit |
+| Sensor_L_YB2 | `LS_YB2_OUT` | PD2 | NO | Y_B-axis max limit |
 
 **Proximity sensors**, on interrupt lines
 
@@ -168,14 +170,14 @@ Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors a
 
 | Tag | Wire tag | Ctrl_A pin | Contact | Detects |
 | --- | --- | --- | --- | --- |
-| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NC | Z_A spindle plate min limit (top end) |
-| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NC | Z_A spindle plate max limit (bottom end) |
-| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NC | Z_A rivet plate min limit (top end) |
-| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NC | Z_A rivet plate max limit (bottom end) |
-| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NC | Z_B spindle plate min limit (top end) |
-| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NC | Z_B spindle plate max limit (bottom end) |
-| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NC | Z_B rivet plate min limit (top end) |
-| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NC | Z_B rivet plate max limit (bottom end) |
+| Sensor_L_ZA1 | `LS_ZA1_OUT` | PD3 | NO | Z_A spindle plate min limit (top end) |
+| Sensor_L_ZA2 | `LS_ZA2_OUT` | PD8 | NO | Z_A spindle plate max limit (bottom end) |
+| Sensor_L_ZA3 | `LS_ZA3_OUT` | PB8 | NO | Z_A rivet plate min limit (top end) |
+| Sensor_L_ZA4 | `LS_ZA4_OUT` | PB11 | NO | Z_A rivet plate max limit (bottom end) |
+| Sensor_L_ZB1 | `LS_ZB1_OUT` | PB15 | NO | Z_B spindle plate min limit (top end) |
+| Sensor_L_ZB2 | `LS_ZB2_OUT` | PE0 | NO | Z_B spindle plate max limit (bottom end) |
+| Sensor_L_ZB3 | `LS_ZB3_OUT` | PE1 | NO | Z_B rivet plate min limit (top end) |
+| Sensor_L_ZB4 | `LS_ZB4_OUT` | PE2 | NO | Z_B rivet plate max limit (bottom end) |
 
 **Proximity sensors**, on interrupt lines
 

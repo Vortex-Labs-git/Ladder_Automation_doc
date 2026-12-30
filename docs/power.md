@@ -98,7 +98,7 @@ flowchart LR
 - The coils and the buttons use 24 V DC, never 220 V, because the pendants are handheld and the limit switch cables move.
 - No STM32 pin or ordinary relay module drives K1 or K2.
 - The auxiliary contacts stop a reset if a contactor is stuck closed.
-- A two-channel relay needs two separate NC contacts per switch, see [safety.md](safety.md#contacts).
+- A two-channel relay needs two separate NC contacts per e-stop button. The ME-8111 limit switches have one, so the limit line is one channel, see [safety.md](safety.md#contacts).
 - Resetting only gives power back. The machine must still home before a job.
 
 ## DC supplies

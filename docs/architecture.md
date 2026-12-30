@@ -87,7 +87,7 @@ Ctrl_A and Ctrl_B never talk directly. The Emergency Stop relay module sits outs
 | Ctrl_A → 7 stepper drivers | ENA, DIR, PUL at 5 V through 74ACT245 buffers | Motion commands; one hardware timer per PUL |
 | Motor_X → M_Driver_X | Encoder | Closed loop inside the driver only |
 | 15 proximity sensors → Ctrl_A | 24 V through opto-isolators | X and Y home/end, Z upper (home) and lower (max travel) sensors; all NC except the four Z upper sensors, which are NO |
-| 15 limit switches → Ctrl_A | 24 V NC contact through opto-isolators | Which switch was hit (separate NC contacts go to the safety relay) |
+| 15 limit switches → Ctrl_A | 24 V NO contact through opto-isolators | Which switch was hit (the NC contacts go to the safety relay) |
 | Ctrl_B ↔ S_VFD_A, S_VFD_B | RS-485 Modbus, one shared bus, addresses 1 and 2 | Spindle run/stop, speed, read-back and fault codes |
 | S_VFD_A/B → Spindle_A/B, W_Pump_A/B | Power | Spindle 3-phase power; pump power |
 | Ctrl_B → rivet gun setups A, B | Relay module | R_VFD run signal and solenoids per gun |
@@ -214,7 +214,7 @@ The Z checks that are still proposals, such as testing that the upper sensor rel
 | motion_planner() | Internal | Builds acceleration and deceleration profiles from feed and limits |
 | step_generator() | Internal, one hardware timer per PUL | Each motor runs at its own speed at the same time |
 | proximity_isr() | Internal, input interrupts | Latches home, end and Z sensor edges for homing and Z moves |
-| limit_scan() | Internal, timer every 0.1 ms | Any limit switch opens: stop all pulses, latch the first switch, report it with the axis position |
+| limit_scan() | Internal, timer every 0.1 ms | Any limit switch NO contact closes: stop all pulses, latch the first switch, report it with the axis position |
 | collision_guard() | Internal, every cycle | Keeps the Y_A to Y_B gap above min_gap during moves and jogs; L_Y1 is the hardware backup |
 | z_lock(motor, locked) | Internal, power cut, lost heartbeat | Switches the lock solenoid of one Z plate. Unlocks only after the driver is on, locks after the motor stops |
 | z_interlock() | Internal | Allows XY motion only when all four upper sensors are triggered and step counts agree |
