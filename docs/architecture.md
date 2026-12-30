@@ -216,6 +216,7 @@ The Z checks that are still proposals, such as testing that the upper sensor rel
 | proximity_isr() | Internal, input interrupts | Latches home, end and Z sensor edges for homing and Z moves |
 | limit_scan() | Internal, timer every 0.1 ms | Any limit switch opens: stop all pulses, latch the first switch, report it with the axis position |
 | collision_guard() | Internal, every cycle | Keeps the Y_A to Y_B gap above min_gap during moves and jogs; L_Y1 is the hardware backup |
+| z_lock(motor, locked) | Internal, power cut, lost heartbeat | Switches the lock solenoid of one Z plate. Unlocks only after the driver is on, locks after the motor stops |
 | z_interlock() | Internal | Allows XY motion only when all four upper sensors are triggered and step counts agree |
 | z_sensor_check() | Internal | The upper sensor must release when its plate goes down; if not, stop and report a sensor fault |
 | publish_state() | Internal, periodic | Sends axis and I/O state frames |

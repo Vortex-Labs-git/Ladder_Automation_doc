@@ -149,6 +149,17 @@ Each gun has 4 solenoids, and solenoid 4 is `R_punch` in the drawing. Solenoids 
 | Sensor_RVT_B_2 | Rivet Gun B load sensor | Rivet Sensor (NC) | Ctrl_B | Rivet load full detection sensor |
 | SOL_RVT_B_4 | Rivet Gun B punch solenoid | Solenoid | Ctrl_B | – |
 
+## Z lock solenoids
+
+Power on = unlocked, power off = locked.
+
+| Tag | Part | Type | Connects to | Zone |
+| --- | --- | --- | --- | --- |
+| SOL_LOCK_Z_A_1 | Z_A rivet gun plate lock solenoid | Solenoid | Ctrl_A | Z_A-Axis |
+| SOL_LOCK_Z_A_2 | Z_A spindle plate lock solenoid | Solenoid | Ctrl_A | Z_A-Axis |
+| SOL_LOCK_Z_B_1 | Z_B rivet gun plate lock solenoid | Solenoid | Ctrl_A | Z_B-Axis |
+| SOL_LOCK_Z_B_2 | Z_B spindle plate lock solenoid | Solenoid | Ctrl_A | Z_B-Axis |
+
 ## Main Pendent
 
 | Tag | Part | Type | Product name | Notes |
@@ -231,7 +242,8 @@ The docs use these parts, but the sheet has no row for them.
 | Optocoupler board, 24 V in and 3.3 V out | 30 channels | 15 proximity sensors and 15 limit switches on Ctrl_A | Decided, model not chosen |
 | Opto-isolator channels for Ctrl_B | 10 | 4 rivet sensors and 6 pendant contacts | Recommended |
 | Relay module, 3.3 V input | 16 channels | Rivet VFD run, solenoids, lights and buzzer | Decided, model not chosen |
+| Relay module, 3.3 V input | 4 channels | Z lock solenoids on Ctrl_A | Decided, model not chosen |
 | RS485 module, 3.3 V | 1 | Spindle VFDs | Model not chosen |
 | USB-serial adapter | 1 | Ctrl_A to the PC | Model not chosen |
 | Reset button | 1 | Emergency Stop relay | Recommended |
-| PSU_8, 24 V, with its MCB | 1 | Rivet solenoids, cut by the emergency stop | Proposed |
+| PSU_8, 24 V, with its MCB | 1 | Punch and Z lock solenoids, cut by the emergency stop | Proposed |

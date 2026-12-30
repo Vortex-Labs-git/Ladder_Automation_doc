@@ -27,7 +27,7 @@ flowchart TB
     RB --> B1["MCB 32 A, EMI filter<br/>S_VFD_B + W_Pump_B"]
     RB --> B2["MCB, size open<br/>RVT_B_VFD"]
     RM --> M1["4 x MCB 10 A<br/>PSU_1, PSU_2, PSU_3, PSU_4"]
-    RM --> M2["MCB 6 A<br/>PSU_8, rivet solenoids<br/>(proposed)"]
+    RM --> M2["MCB 6 A<br/>PSU_8, punch and Z locks<br/>(proposed)"]
     RC --> C1["MCB 6 A<br/>Master_Ctrl PC, monitor"]
     RC --> C2["MCB 10 A<br/>PSU_5, PSU_6, PSU 7"]
 ```
@@ -50,7 +50,7 @@ K1 and K2 switch only the phases. Neutral goes from the meter to the RCCBs direc
 | CB_S_VFD_A, CB_S_VFD_B | MCB | 1 | 32 A | Spindle VFDs, which also power the pumps |
 | CB_RVT_A, CB_RVT_B | MCB | 1 | Open, needs the input current | Rivet VFDs |
 | CB_PSU_1 to CB_PSU_4 | MCB | 1 | 10 A | One motor supply each |
-| CB_PSU_8 | MCB | 1 | 6 A | PSU_8, proposed 24 V supply for the rivet solenoids |
+| CB_PSU_8 | MCB | 1 | 6 A | PSU_8, proposed 24 V supply for the punch and Z lock solenoids |
 | CB_PC | MCB | 1 | 6 A | PC and monitor |
 | CB_CTRL | MCB | 1 | 10 A | PSU_5, PSU_6 and PSU 7 |
 | EMI_A, EMI_B | EMI filter | – | At least the MCB size | Fitted next to each spindle VFD |
@@ -111,9 +111,9 @@ flowchart LR
 | PSU_5 | 24 V | Sensors, limit status, safety relay, secondary pendants, K1 and K2 coils | **On** |
 | PSU_6 | 24 V | Lights, buzzer, main Pendent | **On** |
 | PSU 7 | 12 V, converted to 5 V on the PCB | Ctrl_A, driver signal buffers, relay module coils | **On** |
-| PSU_8 (proposed) | 24 V | Rivet solenoids only, through the relay module contacts | Off |
+| PSU_8 (proposed) | 24 V | Punch and Z lock solenoids, through the relay module contacts | Off |
 
-PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the rivet solenoids now. They need a 24 V supply that the emergency stop cuts, so they cannot share PSU_5 or PSU_6.
+PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the punch and Z lock solenoids now. They need a supply that the emergency stop cuts, so they cannot share PSU_5 or PSU_6. Solenoids 1 to 3 are switched inside the rivet machine, so they should use its own supply. Check that this supply still works without the PLC.
 
 **DC fuses, in the control box:** one 10 A slow fuse per stepper driver, rated for at least 100 V DC, and 1 to 4 A fuses for each 24 V group.
 

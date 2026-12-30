@@ -109,7 +109,8 @@ This is a suggestion and still needs a decision. If it is not wanted, PB12 becom
 
 ```
 PC0, PC5 → relay module → contact between SIG and COM of the rivet VFD
-PC1 to PC4, PC6 to PC9 → relay module → solenoid supply → solenoid
+PC1 to PC3, PC6 to PC8 → relay module → contact between Y2, Y3 or Y4 and COM of the rivet machine
+PC4, PC9 → relay module → solenoid supply → punch solenoid
 PA0, PA1, PA4, PA6, PA7, PA8 → relay module → 24 V to the + wire of the light or buzzer
 ```
 

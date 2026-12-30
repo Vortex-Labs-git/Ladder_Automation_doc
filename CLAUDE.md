@@ -19,7 +19,7 @@ A gantry CNC, called "Automated Ladder Machine" on the drawing, that drills alum
 | Board | Role | Toolchain |
 | --- | --- | --- |
 | Master_Ctrl (PC) | ROS 2, job sequence, UI, database. One Python script per board owns its serial port and sets up its ROS node | ROS 2, Python |
-| Ctrl_A (STM32F407VET6) | 7 motors, 15 proximity sensors, 15 limit switches | STM32CubeIDE, ST-LINK |
+| Ctrl_A (STM32F407VET6) | 7 motors, 15 proximity sensors, 15 limit switches, 4 Z lock solenoids | STM32CubeIDE, ST-LINK |
 | Ctrl_B (NUCLEO-L073RZ) | Rivet guns, spindle VFDs over RS485, lights, buzzer, 2 secondary pendants | STM32CubeIDE |
 | Pendent (ESP32 WROOM) | Main hand control, USB serial to the PC | Not decided |
 
@@ -35,7 +35,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | STM32F407VET6 for motion | Faster, with more pins and timers than the Nucleo, and cheaper |
 | Keep the Nucleo L073RZ, used as Ctrl_B | It was already bought, and its pins are enough for this job |
 | **No wire between Ctrl_A and Ctrl_B** | All data goes through Master_Ctrl |
-| **No safety relay status input and no hold input on Ctrl_A** | Ctrl_A has only driver and sensor signals, plus serial and debug |
+| **No safety relay status input and no hold input on Ctrl_A** | Ctrl_A has only driver, sensor and Z lock signals, plus serial and debug |
 | Limit switches are end limits tied to the emergency stop. Homing and positions use the proximity sensors | A limit hit must stop the whole system |
 | Limit switches also connect to Ctrl_A | The log must show which limit was hit |
 | Secondary pendants, lights and buzzer are on Ctrl_B | Leaves Ctrl_A for motion |
@@ -46,12 +46,13 @@ Treat these as settled. Do not reopen them unless avi asks.
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
 | All four Z drivers are the same as the Y drivers, YKD2608MH-DK | 24 to 110 V DC, so 70 V from PSU_3 and PSU_4 is in range |
 | PSU 7 gives 12 V, and the PCB converts it to 5 V | For the MCU side and the driver buffers |
-| 4 solenoids will lock the Z plates | Type and pins are still open |
+| 4 solenoids lock the Z plates, `SOL_LOCK_Z_A_1`, `_A_2`, `_B_1` and `_B_2`, on Ctrl_A pins PA3, PC0, PA4 and PA5. Pin off = locked | Ctrl_A moves the Z motors, so it can lock without waiting for the PC. The solenoid type is still open |
+| avi removed the PLC of the rivet machine. Ctrl_B uses the same terminals, and relay contacts close Y2 to Y5 to the machine's COM | We override the PLC signals. COM is not 0 V |
 | IND_4 and IND_5 are additional lights | Not in the drawing |
 | Each rivet gun has 4 solenoids, `SOL_RVT_A_1` to `_4` and `SOL_RVT_B_1` to `_4` | As in the parts sheet and drawing v1.3. Solenoid 4 is R_punch |
 | The rivet VFD, solenoids 1 to 3 (Y2, Y3, Y4) and the load sensor (X2) are in the rivet machine near the controllers. The punch solenoid and the fired sensor (X0) are on the gun | Only those two need cables to the Z plate |
 | The punch solenoid replaces the manual press in avi's rivet process note | For now. It may become a stepper motor later |
-| Rivet VFD signals and solenoids go through a relay module. For the VFD, the relay contact only closes SIG/Y5 to COM | The VFD is part of the rivet machine, which is one unit. We only override its signal. COM goes to the relay contact, not to 0 V |
+| Rivet VFD signals and solenoids go through a relay module. For the VFD, the relay contact only closes SIG/Y5 to COM | The VFD is part of the rivet machine, which is one unit. We only override its signal. COM goes to the relay contact, not to 0 V. The same holds for Y2, Y3 and Y4 |
 | Z homing: if the upper sensor is not triggered, move up until it is. The lower sensor sets the deepest point. Both are adjustable | Puts the plate out of the critical zone before X or Y moves |
 | P_ZA1, P_ZA3, P_ZB1 and P_ZB3 are the upper (home) sensors, triggered while the plate is at home. P_ZA2, P_ZA4, P_ZB2 and P_ZB4 detect the maximum travel distance set by the user | X and Y move only when every Z plate is at home |
 | No separate travel limit in Z homing. If the home sensor never triggers, the top limit switch causes an emergency stop | The limit switches already cover this |
@@ -63,7 +64,7 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - A two-channel safety relay with contactors K1 and K2, instead of a plain relay module.
 - Three NC contacts on every limit switch and pendant e-stop: two for the relay, one for status.
 - A safety relay status input on Ctrl_B, PB12. The same signal on Ctrl_A was also recommended, but avi decided against it.
-- Z locks that hold when power is lost, driven by Ctrl_A.
+- Limit switches with separate NC contacts, instead of the one OUT shown in the sheet.
 - PNP output for all proximity sensors.
 - The buffer start-up circuit on Ctrl_A: 10 kΩ pull-ups, and /OE held off until the firmware is ready.
 - Opto-isolators for the 24 V inputs on Ctrl_B.

@@ -1,6 +1,6 @@
 # Ctrl_A pin map (STM32F407VET6)
 
-All 7 motor drivers, 15 proximity sensors and 15 limit switches fit on one STM32F407VET6. The map uses 55 pins and keeps 5 free, and the microSD slot must stay empty. Ctrl_A connects only to the master PC; the external pendants, indicators and buzzers are on Ctrl_B.
+All 7 motor drivers, 15 proximity sensors, 15 limit switches and 4 Z lock solenoids fit on one STM32F407VET6. The map uses 59 pins and keeps 1 free, and the microSD slot must stay empty. Ctrl_A connects only to the master PC; the external pendants, indicators and buzzers are on Ctrl_B.
 
 ## Motor drivers (21 pins)
 
@@ -81,6 +81,20 @@ A timer reads all 15 every 0.1 ms, because the proximity sensors use 15 of the 1
 
 PC7 to PC12, PD2, PD3 and PD8 go to the microSD slot on some boards. **Never insert a card**, because it would disturb these inputs.
 
+## Z lock solenoids (4 pins)
+
+| Solenoid | Plate | Pin |
+| --- | --- | --- |
+| SOL_LOCK_Z_A_1 | Z_A rivet gun | PA3 |
+| SOL_LOCK_Z_A_2 | Z_A spindle | PC0 |
+| SOL_LOCK_Z_B_1 | Z_B rivet gun | PA4 |
+| SOL_LOCK_Z_B_2 | Z_B spindle | PA5 |
+
+**Pin off = locked, pin on = unlocked**, so the plate stays locked during reset and in a power cut. Use GPIO output push-pull, start level Low, with a 10 kΩ pull-down on each pin.
+
+- PA4 and PA5 accept only 3.3 V. Drive the solenoids through a relay module with 3.3 V inputs that switches on with a high signal, never one that pulls its inputs up to 5 V.
+- Order: driver on, wait, unlock, move Z, stop, lock. Times are in [safety.md](safety.md#z-axes-can-drop).
+
 ## Serial and debug (4 pins)
 
 | Signal | Pin | Setting | Connects to |
@@ -128,13 +142,11 @@ The upper sensor must stay triggered all the way from its position to the top, s
 
 ## Free pins for more sensors
 
-Five pins stay free. PC0 can use the last interrupt line, and a timer reads sensors on the other four.
+One pin stays free, PB1. More signals need Ctrl_B or an I/O expander.
 
 | Free pins | Note |
 | --- | --- |
-| PA3, PB1 | 5 V tolerant, use these first. PB1 is proposed for the /OE pins of the driver buffers |
-| PC0 | 5 V tolerant. Recommended for a status wire from the emergency stop relay, if that is ever added. The current decision is no such wire |
-| PA4, PA5 | 3.3 V only, never connect 5 V |
+| PB1 | 5 V tolerant. Proposed for the /OE pins of the driver buffers |
 
 Reading them 10,000 times a second (every 0.1 ms) is fast enough. At 25 mm/s, an axis moves only 0.0025 mm between two reads. Keep the interrupt lines for homing sensors and use the timer for sensors that only confirm a position.
 
@@ -173,7 +185,7 @@ STM32 pin (3.3 V) → 74ACT245 (5 V supply) → PUL−, DIR−, ENA−
 **Start-up (proposed).** The STM32 pins float during power-up and reset, so three things keep the drivers quiet:
 
 1. The 10 kΩ pull-ups hold every buffer input high, so no step pulse is sent.
-2. Join the /OE pins of the three buffers, fit a 10 kΩ pull-up to 5 V, and drive them from a free 5 V tolerant pin, such as PB1, set as open-drain. The buffers stay off until the firmware has set all driver pins high and pulls /OE low. This also covers the 5 V supply rising before the 3.3 V supply, and a reset or a firmware upload.
+2. Join the /OE pins of the three buffers, fit a 10 kΩ pull-up to 5 V, and drive them from PB1, set as open-drain. The buffers stay off until the firmware has set all driver pins high and pulls /OE low. This also covers the 5 V supply rising before the 3.3 V supply, and a reset or a firmware upload.
 3. Start Ctrl_A first. PSU_1 to PSU_4 get power only after the emergency stop circuit is reset.
 
 With the driver inputs off, the motor gets no pulses, but a powered driver still holds its position. This is what the Z axes need. It does not release the motor.
@@ -212,6 +224,7 @@ NC contact 1 → safety relay → cuts motor and VFD power
 NC contact 2 (24 V) → opto-isolator → STM32 pin → PC log
 ```
 
+- The sheet now shows switches with VIN, GND and one OUT. One OUT cannot safely do both jobs, see [safety.md](safety.md#contacts).
 - Each switch needs at least 2 separate NC contacts. A two-channel safety relay uses 2 NC by itself, so the switch then needs 3 NC.
 - Power the STM32 and the 24 V sensor supply from a source that stays on during an emergency stop. Otherwise the board cannot report which switch was hit.
 

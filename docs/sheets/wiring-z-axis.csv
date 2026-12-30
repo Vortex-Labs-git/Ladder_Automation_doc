@@ -97,3 +97,11 @@
 ,,Sensor_P_ZB4,VIN,-,Ctrl_A,24 V,Power 24V: proximity sensor supply from PSU_5. Not an MCU pin,
 ,,,GND,-,,0 V,Ground 0V: proximity sensor supply return to PSU_5. Not an MCU pin,
 ,,,OUT ,PS_ZB4_OUT,,PE15,"Interrupt (EXTI15): Z_B rivet plate max travel distance (NC), PS-ZB4 signal. Connected to STM32 via optocoupler board (0 to 3.3V)",
+,,SOL_LOCK_Z_A_1,+,SOL_LOCK_Z_A_1_SIG,Ctrl_A,PA3,GPIO Write (start OFF = locked): Z_A rivet gun plate lock solenoid. ON = unlocked. Connected to STM32 via relay module (3.3V input),Z_A-Axis
+,,,-,-,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,
+,,SOL_LOCK_Z_A_2,+,SOL_LOCK_Z_A_2_SIG,,PC0,GPIO Write (start OFF = locked): Z_A spindle plate lock solenoid. ON = unlocked. Connected to STM32 via relay module (3.3V input),
+,,,-,-,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,
+,,SOL_LOCK_Z_B_1,+,SOL_LOCK_Z_B_1_SIG,,PA4,GPIO Write (start OFF = locked): Z_B rivet gun plate lock solenoid. ON = unlocked. Connected to STM32 via relay module (3.3V input),Z_B-Axis
+,,,-,-,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,
+,,SOL_LOCK_Z_B_2,+,SOL_LOCK_Z_B_2_SIG,,PA5,GPIO Write (start OFF = locked): Z_B spindle plate lock solenoid. ON = unlocked. Connected to STM32 via relay module (3.3V input),
+,,,-,-,,0 V,Ground 0V: solenoid supply return. Not an MCU pin,

@@ -43,6 +43,13 @@ The diagram shows the recommended circuit. Drawing v1.3 shows an "Emergency Stop
 
 This is for a two-channel safety relay. The parts list currently shows only the status contact on the limit switches, and 2 NC contacts on each pendant e-stop. **Choose the safety relay before buying the switches.**
 
+**The sheet shows limit switches with VIN, GND and one OUT.** One OUT cannot be a series contact for the safety relay and a status signal at the same time.
+
+| Option | How | Note |
+| --- | --- | --- |
+| Mechanical switches with separate NC contacts | One contact in the safety line, one to the optocoupler | Recommended |
+| Keep the one-OUT switches | OUT feeds the optocoupler input and the coil of a small 24 V relay, on while the limit is free. Its NO contact goes in the safety line | 15 more relays. A stuck relay or a sensor output stuck on hides a limit hit |
+
 - With NC contacts, a broken wire reads the same as a pressed button or a hit limit.
 - Never join the safety relay circuit to the STM32 circuit. Each status contact needs its own pair of wires.
 
@@ -73,7 +80,7 @@ Each spindle plate weighs about 20 kg and rides on a T10 leadscrew with 8 mm lea
 - **Recommended:** a 24 V power-off (spring-applied) brake of 1 to 2 Nm on each Z axis that can drop. It locks when power is lost. A "power-on" brake does the opposite.
 - The emergency stop must cut the brake's 24 V directly.
 - To start, enable the driver, wait about 200 ms, then release the brake. To stop, lock the brake, wait about 200 ms, then disable the driver.
-- avi wants 4 lock solenoids, one per Z plate, for this job. Their type and pins are open, see question 3 in [open-questions.md](open-questions.md).
+- avi chose 4 lock solenoids for this job, one per Z plate, on Ctrl_A pins PA3, PC0, PA4 and PA5. Their type is open, see question 3 in [open-questions.md](open-questions.md).
 - A lock must hold when power is lost, and catch the plate at any height. A pin that drops into a hole catches it only at the holes.
 - Until brakes are fitted, never put hands under a raised plate, and support it before cutting power.
 

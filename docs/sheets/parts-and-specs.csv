@@ -120,6 +120,11 @@ Motor Driver 18-80VAC 24-110VDC
 ,,Rivet Gun B load sensor,Rivet Sensor (NC),,Sensor_RVT_B_2,Ctrl_B,,Rivet machine B,Rivet load full detection sensor
 ,,Rivet Gun B punch solenoid,Solenoid,,SOL_RVT_B_4,Ctrl_B,,Z_B-Axis,
 ,,,,,,,,,
+,,Z_A rivet gun plate lock solenoid,Solenoid,,SOL_LOCK_Z_A_1,Ctrl_A,,Z_A-Axis,"Locks the plate. Power ON = unlocked, power OFF = locked"
+,,Z_A spindle plate lock solenoid,Solenoid,,SOL_LOCK_Z_A_2,Ctrl_A,,Z_A-Axis,"Locks the plate. Power ON = unlocked, power OFF = locked"
+,,Z_B rivet gun plate lock solenoid,Solenoid,,SOL_LOCK_Z_B_1,Ctrl_A,,Z_B-Axis,"Locks the plate. Power ON = unlocked, power OFF = locked"
+,,Z_B spindle plate lock solenoid,Solenoid,,SOL_LOCK_Z_B_2,Ctrl_A,,Z_B-Axis,"Locks the plate. Power ON = unlocked, power OFF = locked"
+,,,,,,,,,
 ,,,,,,,,,
 ,,Main Pendent controller,MCU,ESP32 WROOM,Pendent,Master_Ctrl,,,USB serial to the PC
 ,,Main Pendent display,Display,3.5 inch TFT,PEND_M_TFT,Pendent,,,

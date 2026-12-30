@@ -190,6 +190,15 @@ Motor 1 on each plate is the rivet gun and motor 2 is the spindle, but sensors a
 | Sensor_P_ZB3 | `PS_ZB3_OUT` | PE14 | EXTI14 | NO | Z_B rivet plate home position |
 | Sensor_P_ZB4 | `PS_ZB4_OUT` | PE15 | EXTI15 | NC | Z_B rivet plate max travel distance |
 
+**Z lock solenoids**, through a relay module with 3.3 V inputs. The - terminal goes to 0 V of the solenoid supply.
+
+| Component | Wire tag | Ctrl_A pin | Pin type | Purpose |
+| --- | --- | --- | --- | --- |
+| SOL_LOCK_Z_A_1 | `SOL_LOCK_Z_A_1_SIG` | PA3 | GPIO Write (start OFF = locked) | Z_A rivet gun plate lock, ON = unlocked |
+| SOL_LOCK_Z_A_2 | `SOL_LOCK_Z_A_2_SIG` | PC0 | GPIO Write (start OFF = locked) | Z_A spindle plate lock, ON = unlocked |
+| SOL_LOCK_Z_B_1 | `SOL_LOCK_Z_B_1_SIG` | PA4 | GPIO Write (start OFF = locked) | Z_B rivet gun plate lock, ON = unlocked |
+| SOL_LOCK_Z_B_2 | `SOL_LOCK_Z_B_2_SIG` | PA5 | GPIO Write (start OFF = locked) | Z_B spindle plate lock, ON = unlocked |
+
 ## Spindles and pumps
 
 | Component | Terminal | Wire tag | Connects to | Terminal |
@@ -238,7 +247,7 @@ The parts list sends the pump A neutral to T but the pump B neutral to N. Both a
 | Sensor_RVT_B_1 | X0 | `PS_RVT_B_X0` | PB2 (CN10-22) | Interrupt (EXTI2) | Rivet gun click detection sensor | Opto-isolator, 3.3 V output side (NO sensor) |
 | Sensor_RVT_B_2 | X2 | `PS_RVT_B_X2` | PB10 (CN10-25) | Interrupt (EXTI10) | Rivet load full detection sensor | Opto-isolator, 3.3 V output side (NC sensor) |
 
-Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. The order they switch in is in [rivet-process.md](rivet-process.md). The Y number of solenoid 4 is not known, so its terminal is called SIG.
+Each gun has 4 solenoids, as in the parts sheet. Solenoid 4 is R_punch in the drawing. For Y2, Y3 and Y4 the relay contact closes the terminal to COM of the rivet machine, as its removed PLC did. This COM is not 0 V. The order they switch in is in [rivet-process.md](rivet-process.md). The Y number of solenoid 4 is not known, so its terminal is called SIG.
 
 ## Lights and buzzer
 

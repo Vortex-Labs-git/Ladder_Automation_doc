@@ -12,7 +12,10 @@ How one rivet gun loads and fires a rivet. It comes from avi's note, [rivet_mach
 | Fired sensor X0 | Load sensor X2 |
 | – | Rivet VFD |
 
-The rivet machine is one unit with its own VFD inside. Ctrl_B only overrides the VFD signal, by closing SIG/Y5 to COM.
+The rivet machine is one unit with its own VFD inside. avi removed its PLC, and Ctrl_B takes the PLC's place on the same terminals:
+
+- **Outputs Y2 to Y5:** a relay contact closes each one to COM of the rivet machine. COM is not 0 V of our supplies.
+- **Inputs X0 and X2:** they go to Ctrl_B through opto-isolators. The PLC may have supplied these inputs, so check the sensor supply and whether X2 is NPN or PNP.
 
 ## Signals
 
@@ -65,7 +68,7 @@ The note also says "All outputs must be synced to trigger". The docs read this a
 
 ## If the punch becomes a stepper motor
 
-Each stepper needs PUL, DIR and ENA, so two guns need 6 signals, 2 drivers and a motor supply. Ctrl_A has only 5 free pins, so 6 do not fit there. Ctrl_B has 13 free pins. Nothing is reserved or decided yet.
+Each stepper needs PUL, DIR and ENA, so two guns need 6 signals, 2 drivers and a motor supply. Ctrl_A has only 1 free pin, so 6 do not fit there. Ctrl_B has 13 free pins. Nothing is reserved or decided yet.
 
 ## Cable lengths in the note
 
