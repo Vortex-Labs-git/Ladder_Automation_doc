@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1480" width="900" height="1480" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Board 2: control cabinet, 800 x 1200 x 300 mm"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><rect width="900" height="1480" fill="#fff"/>
+<text x="40" y="52" font-size="32" text-anchor="start" fill="#1b1f23" font-weight="700">Board 2: control cabinet, 800 x 1200 x 300 mm</text>
+<rect x="40" y="75" width="26" height="20" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="74" y="92" font-size="18" text-anchor="start" fill="#1b1f23">Off after emergency stop</text>
+<rect x="323.20000000000005" y="75" width="26" height="20" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="357.20000000000005" y="92" font-size="18" text-anchor="start" fill="#1b1f23">Stays on after emergency stop</text>
+<rect x="50" y="125" width="800" height="1200" rx="3" fill="#fafafa" stroke="#1b1f23" stroke-width="5"/>
+<rect x="95" y="167" width="710" height="1115" rx="3" fill="#fff" stroke="#9aa1a8" stroke-width="1"/>
+<text x="450" y="157" font-size="20" text-anchor="middle" fill="#1b1f23" font-weight="700">MOTOR DRIVERS: 48 V AND 70 V DC</text>
+<rect x="102" y="185" width="42" height="300" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="129" y="335" font-size="16" text-anchor="middle" fill="#555c63" transform="rotate(-90 129 335)">DC in from Board 1</text>
+<rect x="756" y="185" width="42" height="300" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="783" y="335" font-size="16" text-anchor="middle" fill="#555c63" transform="rotate(-90 783 335)">motor cables out</text>
+<rect x="155" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="182" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 182 320)">M_Driver_X</text>
+<text x="205" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 205 320)">ZDM-2HA865</text>
+<rect x="242" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="269" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 269 320)">M_Driver_Y_A</text>
+<text x="292" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 292 320)">YKD2608MH-DK</text>
+<rect x="329" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="356" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 356 320)">M_Driver_Y_B</text>
+<text x="379" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 379 320)">YKD2608MH-DK</text>
+<rect x="416" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="443" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 443 320)">M_Driver_Z_A_1</text>
+<text x="466" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 466 320)">YKD2608MH-DK</text>
+<rect x="503" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="530" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 530 320)">M_Driver_Z_A_2</text>
+<text x="553" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 553 320)">YKD2608MH-DK</text>
+<rect x="590" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="617" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 617 320)">M_Driver_Z_B_1</text>
+<text x="640" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 640 320)">YKD2608MH-DK</text>
+<rect x="677" y="235" width="64" height="170" rx="3" fill="#f6c9b8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="704" y="320" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700" transform="rotate(-90 704 320)">M_Driver_Z_B_2</text>
+<text x="727" y="320" font-size="14" text-anchor="middle" fill="#555c63" transform="rotate(-90 727 320)">YKD2608MH-DK</text>
+<rect x="155" y="435" width="590" height="38" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="450.0" y="459.0" font-size="15" text-anchor="middle" fill="#555c63">cable duct</text>
+<rect x="53" y="500" width="794" height="10" rx="3" fill="#8b939b" stroke="#1b1f23" stroke-width="2"/>
+<text x="450" y="535" font-size="20" text-anchor="middle" fill="#1b1f23" font-weight="700">CONTROL: 24 V, 12 V, 5 V AND 3.3 V</text>
+<rect x="102" y="550" width="42" height="620" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="129" y="860" font-size="16" text-anchor="middle" fill="#555c63" transform="rotate(-90 129 860)">24 V switched outputs</text>
+<rect x="756" y="550" width="42" height="620" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="783" y="860" font-size="16" text-anchor="middle" fill="#555c63" transform="rotate(-90 783 860)">sensor cables</text>
+<rect x="155" y="555" width="90" height="150" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="200.0" y="625.75" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">12 to 5 V</text>
+<text x="200.0" y="646.15" font-size="14" text-anchor="middle" fill="#1b1f23">on the PCB</text>
+<rect x="257" y="555" width="130" height="150" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="322.0" y="613.85" font-size="19" text-anchor="middle" fill="#1b1f23" font-weight="700">74ACT245</text>
+<text x="322.0" y="636.65" font-size="16" text-anchor="middle" fill="#1b1f23">3 buffers</text>
+<text x="322.0" y="659.45" font-size="16" text-anchor="middle" fill="#1b1f23">21 signals</text>
+<rect x="399" y="555" width="190" height="150" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="494.0" y="609.6" font-size="24" text-anchor="middle" fill="#1b1f23" font-weight="700">Ctrl_A</text>
+<text x="494.0" y="638.4" font-size="21" text-anchor="middle" fill="#1b1f23">STM32F407VET6</text>
+<text x="494.0" y="667.2" font-size="21" text-anchor="middle" fill="#1b1f23">motion</text>
+<rect x="601" y="555" width="144" height="150" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="673.0" y="609.6" font-size="24" text-anchor="middle" fill="#1b1f23" font-weight="700">Ctrl_B</text>
+<text x="673.0" y="638.4" font-size="21" text-anchor="middle" fill="#1b1f23">L073RZ</text>
+<text x="673.0" y="667.2" font-size="21" text-anchor="middle" fill="#1b1f23">tools</text>
+<rect x="155" y="730" width="590" height="36" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="450.0" y="753.0" font-size="15" text-anchor="middle" fill="#555c63">cable duct</text>
+<rect x="155" y="790" width="390" height="110" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="350.0" y="840.0" font-size="20" text-anchor="middle" fill="#1b1f23" font-weight="700">Optocoupler board for Ctrl_A</text>
+<text x="350.0" y="864.0" font-size="17" text-anchor="middle" fill="#1b1f23">30 channels: 15 proximity + 15 limit NO</text>
+<rect x="560" y="790" width="185" height="110" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="652.5" y="840.75" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">Optocouplers Ctrl_B</text>
+<text x="652.5" y="861.15" font-size="14" text-anchor="middle" fill="#1b1f23">10 channels</text>
+<rect x="155" y="925" width="590" height="36" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="450.0" y="948.0" font-size="15" text-anchor="middle" fill="#555c63">cable duct</text>
+<rect x="155" y="985" width="275" height="120" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="292.5" y="1040.5" font-size="18" text-anchor="middle" fill="#1b1f23" font-weight="700">Relay module for Ctrl_B</text>
+<text x="292.5" y="1062.1" font-size="15" text-anchor="middle" fill="#1b1f23">16 channels: rivet, lights, buzzer</text>
+<rect x="440" y="985" width="125" height="120" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="502.5" y="1040.75" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">Relays Ctrl_A</text>
+<text x="502.5" y="1061.15" font-size="14" text-anchor="middle" fill="#1b1f23">4 Z locks</text>
+<rect x="575" y="985" width="66" height="120" rx="3" fill="#bfdcf5" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="608.0" y="1041.0" font-size="16" text-anchor="middle" fill="#1b1f23" font-weight="700">RS485</text>
+<text x="608.0" y="1060.2" font-size="13" text-anchor="middle" fill="#1b1f23">module</text>
+<rect x="651" y="985" width="94" height="120" rx="3" fill="#f0a99a" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="698.0" y="1041.0" font-size="16" text-anchor="middle" fill="#1b1f23" font-weight="700">ES_RELAY</text>
+<text x="698.0" y="1060.2" font-size="13" text-anchor="middle" fill="#1b1f23">safety</text>
+<rect x="155" y="1125" width="590" height="36" rx="3" fill="#f3f4f5" stroke="#9aa1a8" stroke-width="1"/>
+<text x="450.0" y="1148.0" font-size="15" text-anchor="middle" fill="#555c63">cable duct</text>
+<rect x="155" y="1183" width="190" height="75" rx="3" fill="#e4e6e8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="250.0" y="1216.25" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">Solenoids, lights</text>
+<text x="250.0" y="1236.65" font-size="14" text-anchor="middle" fill="#1b1f23">with 24 V fuses</text>
+<rect x="355" y="1183" width="190" height="75" rx="3" fill="#e4e6e8" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="450.0" y="1216.25" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">Sensors</text>
+<text x="450.0" y="1236.65" font-size="14" text-anchor="middle" fill="#1b1f23">15 proximity, 15 NO</text>
+<rect x="555" y="1183" width="190" height="75" rx="3" fill="#f6d4cc" stroke="#1b1f23" stroke-width="1.5"/>
+<text x="650.0" y="1216.25" font-size="17" text-anchor="middle" fill="#1b1f23" font-weight="700">Safety line</text>
+<text x="650.0" y="1236.65" font-size="14" text-anchor="middle" fill="#1b1f23">15 NC pairs, e-stops</text>
+<text x="450" y="1355" font-size="19" text-anchor="middle" fill="#1b1f23">Bottom: machine cables.  Left side: DC from Board 1.  Right side: motor cables.</text>
+<text x="450" y="1387" font-size="19" text-anchor="middle" fill="#1b1f23">Door: reset button, filter below the drivers, fan at the top.  No 220 V here.</text>
+<text x="50" y="1455" font-size="18" text-anchor="start" fill="#555c63">Part sizes are assumed, so check them on the real parts.</text></svg>

@@ -47,6 +47,7 @@ Treat these as settled. Do not reopen them unless avi asks.
 | Sensor signals reach the STM32 through an optocoupler board, at 0 to 3.3 V. The sheet says so only in the Notes column, with no separate rows for the board | Keeps 24 V away from the STM32 pins |
 | For now, PUL-, DIR- and ENA- of all 7 drivers go through 74ACT245 buffers with a 5 V supply. The sheet says so only in the Notes column | The driver current then flows through the buffer, not the STM32 pin |
 | All four Z drivers are the same as the Y drivers, YKD2608MH-DK | 24 to 110 V DC, so 70 V from PSU_3 and PSU_4 is in range |
+| Two boards. Board 1 is the power cabinet: AC parts at the top, DC supplies at the bottom, with a metal plate between them. Board 2 has the drivers and MCUs | Keeps power and control apart |
 | PSU 7 gives 12 V, and the PCB converts it to 5 V | For the MCU side and the driver buffers |
 | 4 solenoids lock the Z plates, `SOL_LOCK_Z_A_1`, `_A_2`, `_B_1` and `_B_2`, on Ctrl_A pins PA3, PC0, PA4 and PA5. Pin off = locked | Ctrl_A moves the Z motors, so it can lock without waiting for the PC. The solenoid type is still open |
 | avi removed the PLC of the rivet machine. Ctrl_B uses the same terminals, and relay contacts close Y2 to Y5 to the machine's COM | We override the PLC signals. COM is not 0 V |
@@ -71,7 +72,7 @@ avi has not confirmed these. Keep them labelled as recommendations or proposals 
 - Opto-isolators for the 24 V inputs on Ctrl_B.
 - ROS interface names, firmware function names, the serial frame format, the 50 ms / 200 ms heartbeat and SQLite.
 - The Z sensor self-checks and the cable sizes.
-- The distribution board in [docs/power.md](docs/power.md), including all breaker sizes.
+- The distribution board in [docs/power.md](docs/power.md), including all breaker sizes, the cabinet sizes and the position of each part.
 
 ## Safety rules
 
@@ -99,6 +100,7 @@ These hold for any firmware, software or wiring work here. Details are in [docs/
 | [docs/rivet-process.md](docs/rivet-process.md) | Rivet cycle order and timing, from avi's note |
 | [docs/wiring.md](docs/wiring.md) | Wire tags, pins and pin types, by axis |
 | [docs/power.md](docs/power.md) | Proposed distribution board, breakers and DC supplies |
+| [docs/cabinet/](docs/power.md#cabinet-layout) | Cabinet drawings, made by `draw.py`. Part sizes are assumed |
 | [docs/safety.md](docs/safety.md) | Emergency stop, limits, Z axes |
 | [docs/open-questions.md](docs/open-questions.md) | Unanswered questions |
 | [docs/3d/ladder_machine_3d.html](docs/3d/ladder_machine_3d.html) | 3D animation of the machine. Layout approved by avi; part shapes and sizes are assumptions |

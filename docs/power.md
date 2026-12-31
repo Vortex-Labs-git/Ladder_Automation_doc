@@ -72,17 +72,36 @@ K1 and K2 switch only the phases. Neutral goes from the meter to the RCCBs direc
 
 The spindle and rivet gun of one plate do not normally run at the same time, so they share a phase. Recalculate CB_MAIN when the VFD nameplates and the bed motor power are known.
 
-## Box layout
+## Cabinet layout
 
-A 54-module box with 3 rows of 18 holds everything, including the bed motor later, but row 3 is then full. Choose 72 modules for spare space. Module counts vary by brand.
+avi's idea: two boards. Board 1 is a power cabinet with the AC parts at the top and the DC supplies at the bottom, divided by a metal plate. Board 2 has the drivers and the MCUs. The positions, the cabinet sizes and everything else in the drawings are proposals.
 
-| Row | Content | Modules |
-| --- | --- | --- |
-| 1 | CB_MAIN (4), SPD_MAIN (4), EM_MAIN (4 to 7) | 12 to 15 |
-| 2 | RCCB_C (2), CB_PC, CB_CTRL (2), K1 and K2 (about 6), RCCB_A and RCCB_B (4) | 14 |
-| 3 | RCCB_M (2), spindle and rivet MCBs (4), PSU MCBs (5), space for RCCB_BED (4) and its MCB (3) | 18 |
+![The two cabinets and their connections](cabinet/overview.svg)
 
-AC_SW_MAIN goes on the outside of the box.
+![Board 1, power cabinet](cabinet/board-1-power.svg)
+
+![Board 2, control cabinet](cabinet/board-2-control.svg)
+
+The drawings are to scale, but **the part sizes are assumed**, because no reliable sizes were found for the HS320, the power supplies or the drivers. Measure the real parts before buying the cabinets. The drawings come from [cabinet/draw.py](cabinet/draw.py).
+
+| Choice | Why |
+| --- | --- |
+| All 220 V parts, including the spindle VFDs, are in Board 1 | Board 2 then has no 220 V, and the VFD noise stays away from the MCUs |
+| VFDs at the very top | They are hot, and their heat leaves without passing the breakers |
+| Each section of Board 1 has its own air inlet and fan | The metal plate blocks the heat of the supplies, so it needs its own way out |
+| Safety relay in Board 2 | All 15 limit switches and the e-stops end there. Only 24 V coil and feedback wires go to K1 and K2 |
+| Driver fuses in Board 1, at the supplies | They also protect the cables between the boards |
+| 220 V cables on the left, DC and signals on the right | Keeps noise out of the signal cables |
+
+- **The bottom section is not a low voltage area.** Every supply has 220 V on its input, and 70 V DC is also dangerous. Cover all terminals.
+- **PSU_5, PSU_6, PSU 7 and everything before K1 stay live after an emergency stop.** Switch off and lock AC_SW_MAIN before working inside. Its input terminals stay live even then, so cover them.
+- Earth the metal plate, both mounting plates and both doors. Put a rubber edge or gland in every cable hole.
+- After power off, wait until the lights on the drivers and VFDs are off, and measure before touching. Their capacitors stay charged.
+- AC_SW_MAIN goes on the Board 1 door, with a window for EM_MAIN. The reset button goes on the Board 2 door.
+- Space is kept for RCCB_BED and its MCB, but not for the bed motor VFD.
+- The breakers use about 26 modules in one row, plus the main row above them.
+
+**Not in the parts sheet yet:** the two cabinets, PSU_8 and CB_PSU_8, 2 fans with filters for Board 1, a fan and filter for Board 2, the SPD backup fuse if its manual asks for one, 4 neutral bars, an earth bar, 7 DC fuse holders, terminals, DIN rail, cable duct, cable glands and the reset button.
 
 ## Emergency stop circuit
 
@@ -115,7 +134,7 @@ flowchart LR
 
 PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the punch and Z lock solenoids now. They need a supply that the emergency stop cuts, so they cannot share PSU_5 or PSU_6. Solenoids 1 to 3 are switched inside the rivet machine, so they should use its own supply. Check that this supply still works without the PLC.
 
-**DC fuses, in the control box:** one 10 A slow fuse per stepper driver, rated for at least 100 V DC, and 1 to 4 A fuses for each 24 V group.
+**DC fuses:** one 10 A slow fuse per stepper driver, rated for at least 100 V DC, in Board 1. 1 to 4 A fuses for each 24 V group, in Board 2.
 
 ## Wiring rules
 
@@ -144,3 +163,4 @@ PSU_5 and PSU_6 follow avi's sheet. No supply in the sheet feeds the punch and Z
 - [ ] Bed rotation motor power and voltage.
 - [ ] Rating of the workshop supply, and its earthing system.
 - [ ] Current of the solenoids.
+- [ ] Real size of the VFDs, power supplies and drivers, and the free space their manuals ask for.
